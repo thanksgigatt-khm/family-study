@@ -1,0 +1,371 @@
+{
+  "scene": "S1-2",
+  "title": "솔의 잔치 준비",
+  "status": "draft",
+  "note": "역사 내용은 facts에 적힌 verified 사실만. 인물 이름(솔)·잔치·말투는 상상 설정(setting: true). 배경 그림의 그물·강은 대사에서 다루지 않음(사실표에 없음).",
+  "cast": {
+    "haechi": {
+      "name": "해치",
+      "art": "char_guide_haechi"
+    },
+    "sol": {
+      "name": "솔",
+      "art": "char_neolithic_villager",
+      "role": "신석기 마을 사람 (상상 인물)"
+    }
+  },
+  "explore": {
+    "intro": {
+      "who": "haechi",
+      "text": "여기는 신석기 마을이야! 마을을 한 바퀴 둘러보자. 반짝이는 곳을 눌러 봐.",
+      "facts": [],
+      "setting": true
+    },
+    "start": {
+      "x": 66,
+      "y": 82
+    },
+    "spots": [
+      {
+        "id": "house",
+        "label": "둥근 지붕 집",
+        "x": 20,
+        "y": 30,
+        "line": {
+          "who": "haechi",
+          "text": "둥근 지붕 집이 여러 채 있어. 움집이야! 여기 사람들은 옮겨 다니지 않고 한곳에 머물러 사나 봐.",
+          "facts": [
+            "F06"
+          ]
+        }
+      },
+      {
+        "id": "pots",
+        "label": "그릇",
+        "x": 11,
+        "y": 48,
+        "line": {
+          "who": "haechi",
+          "text": "그릇 겉에 빗살 같은 줄무늬가 새겨져 있어. 빗살무늬 토기다!",
+          "facts": [
+            "F05"
+          ]
+        }
+      },
+      {
+        "id": "field",
+        "label": "밭",
+        "x": 12,
+        "y": 80,
+        "line": {
+          "who": "haechi",
+          "text": "작고 둥근 알갱이가 고개를 숙이고 있어. 조라는 곡식이야. 이 마을은 곡식을 길러 먹는구나!",
+          "facts": [
+            "F06"
+          ]
+        }
+      }
+    ],
+    "hidden": [
+      {
+        "id": "relic-spindle",
+        "name": "가락바퀴",
+        "x": 90,
+        "y": 40,
+        "icon": "spindle",
+        "line": {
+          "who": "haechi",
+          "text": "풀숲에 뭔가 숨어 있었어! 가락바퀴야. 실을 만들 때 쓰는 도구지. 도감에 넣어 둘게!",
+          "facts": [
+            "F07"
+          ],
+          "mood": "surprised"
+        }
+      }
+    ],
+    "allSeen": {
+      "who": "haechi",
+      "text": "마을을 다 둘러봤어! 어? 저기 누가 손을 흔들어. 가까이 가 보자!",
+      "facts": [],
+      "setting": true,
+      "mood": "surprised"
+    },
+    "meet": {
+      "who": "sol",
+      "x": 52,
+      "y": 62
+    }
+  },
+  "dialogue": [
+    {
+      "who": "sol",
+      "text": "어, 털이 복슬복슬한 손님이네? 우리 마을에 온 걸 환영해! 나는 솔이야.",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "안녕, 솔! 나는 시간 여행 중인 해치야. 지난번 구석기 사람들은 먹을 것을 찾아 옮겨 다녔는데, 너희는 집을 짓고 사네?",
+      "facts": [
+        "F03",
+        "F06"
+      ]
+    },
+    {
+      "who": "sol",
+      "text": "응, 우리는 움집을 짓고 여기 머물러 살아. 밭에서 조도 기르지.",
+      "facts": [
+        "F06"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "그럼 거둔 곡식은 어디에 담아?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "sol",
+      "text": "빗살무늬 토기에 담지! 겉에 빗살 같은 무늬를 새긴 그릇이야.",
+      "facts": [
+        "F05"
+      ]
+    },
+    {
+      "who": "sol",
+      "text": "그런데 큰일이야. 내일 마을 잔치인데 준비를 하나도 못 했어. 해치야, 도와줄래?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "물론이지! 뭐부터 하면 돼?",
+      "facts": [],
+      "setting": true,
+      "mood": "proud"
+    }
+  ],
+  "quest": {
+    "title": "솔의 잔치 준비",
+    "tasks": [
+      {
+        "id": "millet",
+        "kind": "tap",
+        "label": "조 거두기",
+        "goal": 5,
+        "ask": {
+          "who": "sol",
+          "text": "먼저 밭에서 조 이삭을 다섯 개 거둬 줘. 고개 숙인 이삭을 눌러!",
+          "facts": [
+            "F06"
+          ]
+        },
+        "targets": [
+          [
+            6,
+            78
+          ],
+          [
+            11,
+            86
+          ],
+          [
+            16,
+            76
+          ],
+          [
+            19,
+            88
+          ],
+          [
+            9,
+            70
+          ]
+        ],
+        "done": {
+          "who": "sol",
+          "text": "고마워! 올해 조가 잘 여물었네.",
+          "facts": [],
+          "setting": true
+        }
+      },
+      {
+        "id": "pot",
+        "kind": "choose",
+        "label": "그릇 고르기",
+        "ask": {
+          "who": "sol",
+          "text": "거둔 조를 담을 그릇을 골라 줘.",
+          "facts": [],
+          "setting": true
+        },
+        "options": [
+          {
+            "text": "빗살무늬 토기",
+            "ok": true
+          },
+          {
+            "text": "주먹도끼",
+            "ok": false,
+            "reply": {
+              "who": "haechi",
+              "text": "앗, 그건 구석기 사람들이 돌을 깨서 만든 뗀석기야. 곡식은 못 담아!",
+              "facts": [
+                "F02"
+              ],
+              "mood": "surprised"
+            }
+          },
+          {
+            "text": "가락바퀴",
+            "ok": false,
+            "reply": {
+              "who": "haechi",
+              "text": "그건 실을 만드는 도구야. 그릇이 아니야!",
+              "facts": [
+                "F07"
+              ],
+              "mood": "surprised"
+            }
+          }
+        ],
+        "done": {
+          "who": "sol",
+          "text": "맞아, 빗살무늬 토기! 조를 가득 담았어.",
+          "facts": [
+            "F05"
+          ]
+        }
+      },
+      {
+        "id": "thread",
+        "kind": "repeat",
+        "label": "가락바퀴로 실 만들기",
+        "goal": 6,
+        "button": "가락바퀴 돌리기",
+        "visual": "spindle",
+        "ask": {
+          "who": "sol",
+          "text": "이번엔 잔치 장식에 쓸 실이 필요해. 가락바퀴를 돌려서 실을 만들어 줘!",
+          "facts": [
+            "F07"
+          ]
+        },
+        "done": {
+          "who": "sol",
+          "text": "실이 길게 생겼다! 가락바퀴를 돌려서 실을 만든 거야.",
+          "facts": [
+            "F07"
+          ]
+        }
+      },
+      {
+        "id": "stone",
+        "kind": "repeat",
+        "label": "돌 갈기",
+        "goal": 6,
+        "button": "돌 문지르기",
+        "visual": "stone",
+        "ask": {
+          "who": "sol",
+          "text": "마지막! 잔치 음식을 손질할 돌 도구가 필요해. 돌을 문질러서 갈아 줘.",
+          "facts": [],
+          "setting": true
+        },
+        "done": {
+          "who": "sol",
+          "text": "반들반들해졌다! 이렇게 돌을 갈아 만든 도구를 간석기라고 해.",
+          "facts": [
+            "F05"
+          ]
+        }
+      }
+    ],
+    "finish": [
+      {
+        "who": "sol",
+        "text": "덕분에 잔치 준비 끝! 해치야, 정말 고마워.",
+        "facts": [],
+        "setting": true
+      },
+      {
+        "who": "haechi",
+        "text": "나도 재밌었어! 참, 미래의 서울 암사동 유적에서도 신석기 사람들이 쓴 빗살무늬 토기가 나왔대.",
+        "facts": [
+          "F08"
+        ],
+        "mood": "proud"
+      },
+      {
+        "who": "haechi",
+        "text": "떠나기 전에 오늘 본 걸 다시 맞춰 볼까?",
+        "facts": [],
+        "setting": true
+      }
+    ]
+  },
+  "recall": [
+    {
+      "id": "R1",
+      "kind": "blank",
+      "text": "솔은 ___를 돌려 실을 만들었어요.",
+      "choices": [
+        "가락바퀴",
+        "주먹도끼",
+        "빗살무늬 토기"
+      ],
+      "answer": 1,
+      "facts": [
+        "F07"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "blank",
+      "text": "돌을 갈아서 만든 도구를 ___라고 해요.",
+      "choices": [
+        "뗀석기",
+        "간석기",
+        "청동기"
+      ],
+      "answer": 2,
+      "facts": [
+        "F05",
+        "F02"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "who",
+      "quote": "우리는 움집을 짓고 여기 머물러 살아.",
+      "choices": [
+        "sol",
+        "haechi"
+      ],
+      "answer": 1,
+      "facts": [
+        "F06"
+      ],
+      "explain": "솔이 한 말이에요. 신석기 사람들은 움집을 짓고 한곳에 머물러 살았어요."
+    },
+    {
+      "id": "R4",
+      "kind": "order",
+      "text": "솔의 잔치 준비를 한 순서대로 눌러 보세요.",
+      "items": [
+        "조 거두기",
+        "빗살무늬 토기에 담기",
+        "가락바퀴로 실 만들기",
+        "돌을 갈아 간석기 만들기"
+      ],
+      "facts": [
+        "F05",
+        "F06",
+        "F07"
+      ]
+    }
+  ],
+  "questions": [
+    "Q1-02"
+  ]
+}

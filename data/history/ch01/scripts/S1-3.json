@@ -1,0 +1,66 @@
+{
+  "scene": "S1-3",
+  "title": "족장 우뚝의 부탁",
+  "status": "draft",
+  "note": "역사 내용은 facts의 verified 사실만. 족장 이름(우뚝)·창고·줄 당기기 상황은 상상 설정. 고인돌이 '지배층의 무덤'이라는 말(F34)과 벼농사(F11)는 대사에 넣지 않음.",
+  "cast": {
+    "haechi": { "name": "해치", "art": "char_guide_haechi" },
+    "chief": { "name": "우뚝", "art": "char_bronze_chief", "role": "청동기 마을 족장 (상상 인물)" }
+  },
+  "explore": {
+    "intro": { "who": "haechi", "text": "여기는 청동기 마을이야! 반짝이는 곳을 둘러보자.", "facts": [], "setting": true },
+    "start": { "x": 40, "y": 84 },
+    "spots": [
+      { "id": "dolmen", "label": "커다란 돌", "x": 46, "y": 30,
+        "line": { "who": "haechi", "text": "엄청 큰 돌로 만든 무덤이야. 고인돌이라고 해. 청동기 시대를 대표하는 무덤이지!", "facts": ["F13"] } },
+      { "id": "village", "label": "마을 집", "x": 9, "y": 60,
+        "line": { "who": "haechi", "text": "사람들이 바쁘게 일하고 있어. 이 시대에는 남보다 힘과 위세를 가진 사람이 나타났대.", "facts": ["F12"] } },
+      { "id": "fire", "label": "불 피우는 곳", "x": 18, "y": 38,
+        "line": { "who": "haechi", "text": "불 피우는 곳이야. 반짝이는 금빛 물건들이 놓여 있어!", "facts": [], "setting": true } }
+    ],
+    "hidden": [
+      { "id": "relic-dagger", "name": "비파형 동검", "x": 92, "y": 86, "icon": "dagger",
+        "line": { "who": "haechi", "text": "덤불 속에 청동 칼이 숨어 있었어! 비파형 동검이야. 청동기 시대를 대표하는 유물이지.", "facts": ["F10"], "mood": "surprised" } }
+    ],
+    "allSeen": { "who": "haechi", "text": "다 둘러봤어! 저기 멋진 장식을 한 사람이 있어. 족장님인가 봐!", "facts": [], "setting": true, "mood": "surprised" },
+    "meet": { "who": "chief", "x": 52, "y": 66 }
+  },
+  "dialogue": [
+    { "who": "chief", "text": "멈춰라! 처음 보는 녀석이구나. 나는 이 마을을 이끄는 족장 우뚝이다.", "facts": [], "setting": true },
+    { "who": "haechi", "text": "안녕하세요, 족장님! 마을 사람들이 족장님 말을 잘 따르네요?", "facts": [], "setting": true },
+    { "who": "chief", "text": "그렇다. 이 시대에는 남보다 힘과 위세를 가진 사람이 나타나고, 사람들 사이에 높고 낮음이 생겼지.", "facts": ["F12"] },
+    { "who": "haechi", "text": "그럼 저 커다란 돌무덤은요?", "facts": [], "setting": true },
+    { "who": "chief", "text": "고인돌이다. 큰 돌로 만든 무덤이지. 이 시대를 대표하는 무덤이란다.", "facts": ["F13"] },
+    { "who": "chief", "text": "부탁이 있다. 곡식 이삭을 딸 반달 돌칼을 창고에 두고 왔어. 그리고 새 고인돌의 덮개돌도 옮겨야 한다.", "facts": ["F10"] },
+    { "who": "haechi", "text": "맡겨 주세요!", "facts": [], "setting": true, "mood": "proud" }
+  ],
+  "quest": {
+    "title": "족장 우뚝의 부탁",
+    "tasks": [
+      { "id": "fetch", "kind": "walk", "label": "반달 돌칼 가져다주기", "ordered": true,
+        "ask": { "who": "chief", "text": "창고에서 반달 돌칼을 가져와 다오. 곡식 이삭을 따는 돌 도구다.", "facts": ["F10"] },
+        "points": [
+          { "x": 69, "y": 36, "label": "창고", "icon": "flag", "carry": "sickle",
+            "line": { "who": "haechi", "text": "찾았다! 반달 모양의 돌칼이야. 이제 족장님께 가져가자!", "facts": [], "setting": true } },
+          { "x": 56, "y": 68, "label": "족장님", "icon": "flag", "drop": true }
+        ],
+        "done": { "who": "chief", "text": "잘했다! 이 반달 돌칼로 곡식 이삭을 딸 수 있겠구나.", "facts": ["F10"] } },
+      { "id": "pull", "kind": "repeat", "label": "고인돌 덮개돌 끌기", "goal": 8, "button": "영차! 당기기", "visual": "dolmen",
+        "ask": { "who": "chief", "text": "이제 고인돌을 만들 차례다. 큰 덮개돌을 다 함께 당겨 옮기자!", "facts": ["F13"] },
+        "done": { "who": "chief", "text": "해냈다! 이렇게 큰 돌로 만든 무덤이 고인돌이다.", "facts": ["F13"] } }
+    ],
+    "finish": [
+      { "who": "haechi", "text": "족장님, 먼 미래에 고창·화순·강화의 고인돌 유적은 2000년에 유네스코 세계유산이 돼요!", "facts": ["F14"], "mood": "proud" },
+      { "who": "chief", "text": "세계…유산? 무슨 말인지는 모르겠지만 좋은 일 같구나!", "facts": [], "setting": true },
+      { "who": "haechi", "text": "떠나기 전에 오늘 본 걸 다시 맞춰 보자!", "facts": [], "setting": true }
+    ]
+  },
+  "recall": [
+    { "id": "R1", "kind": "blank", "text": "곡식 이삭을 따는 돌 도구는 ___이에요.", "choices": ["반달 돌칼", "주먹도끼", "가락바퀴"], "answer": 1, "facts": ["F10", "F02", "F07"] },
+    { "id": "R2", "kind": "who", "quote": "이 시대에는 남보다 힘과 위세를 가진 사람이 나타나고, 사람들 사이에 높고 낮음이 생겼지.", "choices": ["chief", "haechi"], "answer": 1, "facts": ["F12"],
+      "explain": "족장 우뚝이 한 말이에요. 청동기 시대에는 계급이 생겼어요." },
+    { "id": "R3", "kind": "blank", "text": "고창·화순·강화의 ___ 유적은 세계유산이에요.", "choices": ["고인돌", "움집", "동굴"], "answer": 1, "facts": ["F14"] },
+    { "id": "R4", "kind": "order", "text": "족장 우뚝의 부탁을 들어준 순서대로 눌러 보세요.", "items": ["창고에서 반달 돌칼 가져오기", "족장님께 반달 돌칼 드리기", "고인돌 덮개돌 끌기"], "facts": ["F10", "F13"] }
+  ],
+  "questions": ["Q1-03"]
+}

@@ -1,0 +1,364 @@
+// 내용 데이터 자동 검사. 데이터를 바꿀 때마다 실행한다.
+//   node scripts/check-data.js            → 오류가 있으면 실패, 재검사 대기는 경고
+//   node scripts/check-data.js --strict   → 재검사 대기도 실패 (배포 전 필수)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { normalizeAnswer } from '../shared/grading.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = path.join(ROOT, 'data');
+const STRICT = process.argv.includes('--strict');
+
+const errors = [];
+const warnings = [];
+const err = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+function readJson(file, fallback) {
+  const p = path.join(DATA, file);
+  if (!fs.existsSync(p)) {
+    if (fallback !== undefined) return fallback;
+    err(file, '파일 없음');
+    return null;
+  }
+  try {
+    return JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch (e) {
+    err(file, 'JSON 형식 오류 — ' + e.message);
+    return fallback ?? null;
+  }
+}
+
+const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+const isUrl = (s) => {
+  try { const u = new URL(s); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; }
+};
+const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
+
+// ── 공통 목록 ─────────────────────────────────────────
+const subjectsDoc = readJson('subjects.json');
+const QTYPES = new Set(subjectsDoc?.questionTypes ?? []);
+const FACT_STATUS = new Set(['verified', 'single', 'disputed', 'flagged']);
+const RECHECK = new Set(['pending', 'passed', 'failed']);
+const LEVELS = new Set(['기본', '심화']);
+
+// ── 출처 ──────────────────────────────────────────────
+const sources = new Map();
+for (const s of readJson('sources.json', [])) {
+  const w = `sources.json ${s.id ?? '(id 없음)'}`;
+  if (!nonEmpty(s.id)) { err(w, 'id 없음'); continue; }
+  if (sources.has(s.id)) err(w, 'id 중복');
+  if (!nonEmpty(s.institution)) err(w, '기관(institution) 없음');
+  if (!nonEmpty(s.title)) err(w, '제목 없음');
+  if (!isUrl(s.url)) err(w, `url 형식 오류: ${s.url}`);
+  if (!isDate(s.checkedAt)) err(w, '확인일(checkedAt) 없음 또는 형식 오류');
+  sources.set(s.id, s);
+}
+
+// 영상 허용 채널
+const channels = new Set((readJson('video-channels.json', { channels: [] }).channels ?? []).map((c) => c.key));
+
+// ── 문제 유형별 검사 (모든 과목 공용) ─────────────────
+function checkUnique(w, arr, label) {
+  const seen = new Set();
+  for (const x of arr) {
+    const k = normalizeAnswer(typeof x === 'string' ? x : JSON.stringify(x));
+    if (seen.has(k)) err(w, `${label} 중복: ${typeof x === 'string' ? x : JSON.stringify(x)}`);
+    seen.add(k);
+  }
+}
+
+function checkChoices(w, q, n) {
+  if (!Array.isArray(q.choices) || q.choices.length !== n) { err(w, `보기는 ${n}개여야 함`); return; }
+  if (q.choices.some((c) => !nonEmpty(c))) err(w, '빈 보기');
+  checkUnique(w, q.choices, '보기');
+  if (!Number.isInteger(q.answer) || q.answer < 1 || q.answer > n) err(w, `정답 번호는 1~${n} (지금: ${q.answer})`);
+}
+
+function checkAccept(w, q) {
+  if (!nonEmpty(q.answer)) { err(w, 'answer 없음'); return; }
+  if (!Array.isArray(q.accept) || q.accept.length === 0) { err(w, '인정 답안(accept) 없음'); return; }
+  const acc = new Set(q.accept.map(normalizeAnswer));
+  if (!acc.has(normalizeAnswer(q.answer))) err(w, `accept에 answer(${q.answer})가 없음`);
+  checkUnique(w, q.accept, '인정 답안(정규화 후)');
+}
+
+function checkByType(w, q, type = q.type) {
+  switch (type) {
+    case 'ox':
+      if (typeof q.answer !== 'boolean') err(w, 'ox 정답은 true/false');
+      break;
+    case 'mcq4': checkChoices(w, q, 4); break;
+    case 'mcq5': checkChoices(w, q, 5); break;
+    case 'mcq-set':
+      if (!Array.isArray(q.items) || q.items.length < 3) err(w, 'mcq-set은 ㄱ·ㄴ·ㄷ 진술(items) 3개 이상');
+      if (!Array.isArray(q.choices) || ![4, 5].includes(q.choices.length)) { err(w, 'mcq-set 보기는 4개 또는 5개'); break; }
+      checkChoices(w, q, q.choices.length);
+      break;
+    case 'short': checkAccept(w, q); break;
+    case 'blank':
+      if (!nonEmpty(q.prompt) || !q.prompt.includes('___')) err(w, 'blank 문제는 prompt에 ___ 빈칸이 있어야 함');
+      if (Array.isArray(q.choices)) checkChoices(w, q, q.choices.length);
+      else checkAccept(w, q);
+      break;
+    case 'match':
+      if (!Array.isArray(q.pairs) || q.pairs.length < 2) { err(w, 'match는 짝(pairs) 2개 이상'); break; }
+      if (q.pairs.some((p) => !nonEmpty(p.left) || !nonEmpty(p.right))) err(w, '빈 짝');
+      checkUnique(w, q.pairs.map((p) => p.left), '왼쪽 항목');
+      break;
+    case 'order':
+      if (!Array.isArray(q.items) || q.items.length < 2) { err(w, 'order는 항목(items, 정답 순서) 2개 이상'); break; }
+      checkUnique(w, q.items, '항목');
+      break;
+    case 'material':
+      if (!q.material) err(w, 'material 문제는 자료(material)가 있어야 함');
+      if (!q.format || q.format === 'material' || !QTYPES.has(q.format)) { err(w, 'material 문제는 format(안쪽 유형)이 필요'); break; }
+      checkByType(w, q, q.format);
+      break;
+    case 'essay':
+      if (!nonEmpty(q.answer)) err(w, '서술형 모범 답안(answer) 없음');
+      if (!Array.isArray(q.keywords) || q.keywords.length === 0) err(w, '서술형 핵심어(keywords) 없음');
+      break;
+    default:
+      err(w, `알 수 없는 유형: ${type}`);
+  }
+  if (q.material && q.material.image && !isUrl(q.material.image) && !fs.existsSync(path.join(ROOT, q.material.image))) {
+    err(w, `자료 그림 파일 없음: ${q.material.image}`);
+  }
+}
+
+// 문제가 쓰는 사실 검사
+function checkFactRefs(w, refs, facts) {
+  if (!Array.isArray(refs) || refs.length === 0) { err(w, '근거 사실(facts) 없음'); return; }
+  for (const id of refs) {
+    const f = facts.get(id);
+    if (!f) { err(w, `없는 사실 ${id}`); continue; }
+    if (f.status !== 'verified') err(w, `${id}는 ${f.status} 상태 — verified 사실만 문제에 쓸 수 있음`);
+    else if (f.recheck !== 'passed') (STRICT ? err : warn)(w, `${id} 별도 재검사 ${f.recheck === 'failed' ? '실패' : '대기'}`);
+  }
+}
+
+// ── 과목·장 ──────────────────────────────────────────
+const counts = { facts: 0, questions: 0, family: 0, videos: 0 };
+
+for (const subj of subjectsDoc?.subjects ?? []) {
+  const chaptersFile = path.join(subj.id, 'chapters.json');
+  if (!fs.existsSync(path.join(DATA, chaptersFile))) {
+    if (subj.status === 'active') err(subj.id, 'chapters.json 없음');
+    continue;
+  }
+  for (const ch of readJson(chaptersFile, [])) {
+    const dir = `${subj.id}/${ch.dir}`;
+    if (!fs.existsSync(path.join(DATA, dir))) {
+      if (ch.status !== 'planned') err(dir, '장 폴더 없음');
+      continue;
+    }
+
+    // 사실
+    const facts = new Map();
+    for (const f of readJson(path.join(dir, 'facts.json'), [])) {
+      const w = `${dir}/facts ${f.id}`;
+      if (facts.has(f.id)) err(w, 'id 중복');
+      facts.set(f.id, f);
+      if (f.chapter !== ch.chapter) err(w, `chapter 값(${f.chapter})이 장 번호(${ch.chapter})와 다름`);
+      if (!nonEmpty(f.text)) err(w, '사실 문장 없음');
+      if (!LEVELS.has(f.level)) err(w, `level 오류: ${f.level}`);
+      if (!FACT_STATUS.has(f.status)) err(w, `status 오류: ${f.status}`);
+      if (!RECHECK.has(f.recheck)) err(w, `recheck 오류: ${f.recheck}`);
+      if (!isDate(f.checkedAt)) err(w, '확인일 없음');
+      const insts = new Set();
+      for (const sid of f.sources ?? []) {
+        const s = sources.get(sid);
+        if (!s) err(w, `없는 출처 ${sid}`);
+        else insts.add(s.institution);
+      }
+      if (f.status === 'verified' && insts.size < 2) err(w, `verified인데 출처 기관이 ${insts.size}곳 (서로 다른 기관 2곳 이상 필요)`);
+      if (f.status === 'single' && insts.size >= 2) warn(w, '출처 기관이 2곳 이상인데 single — verified로 올릴 수 있는지 확인');
+      if (f.status !== 'verified' && !nonEmpty(f.note)) warn(w, `${f.status} 사실에 사유(note)가 없음`);
+      counts.facts++;
+    }
+
+    // 시험형 문제
+    const qids = new Set();
+    for (const q of readJson(path.join(dir, 'questions.json'), [])) {
+      const w = `${dir}/questions ${q.id}`;
+      if (qids.has(q.id)) err(w, 'id 중복');
+      qids.add(q.id);
+      if (!nonEmpty(q.prompt)) err(w, '문제(prompt) 없음');
+      if (!nonEmpty(q.explain)) warn(w, '해설(explain) 없음');
+      checkFactRefs(w, q.facts, facts);
+      checkByType(w, q);
+      counts.questions++;
+    }
+
+    // 가족 퀴즈
+    const kids = new Set();
+    for (const k of readJson(path.join(dir, 'family.json'), [])) {
+      const w = `${dir}/family ${k.id}`;
+      if (kids.has(k.id)) err(w, 'id 중복');
+      kids.add(k.id);
+      checkFactRefs(w, k.facts, facts);
+      if (k.stage === 'basic') {
+        if (k.points !== 100) err(w, '기본 문제는 100점');
+        if (!nonEmpty(k.prompt)) err(w, '문제 없음');
+        checkByType(w, k);
+      } else if (k.stage === 'chain') {
+        if (!Array.isArray(k.hints) || k.hints.length !== 3 || k.hints.some((h) => !nonEmpty(h))) err(w, '연상 문제는 힌트 3개');
+        if (JSON.stringify(k.points) !== '[300,200,100]') err(w, '연상 문제 점수는 [300,200,100]');
+        checkByType(w, k);
+      } else if (k.stage === 'master') {
+        if (!nonEmpty(k.prompt)) err(w, '문제 없음');
+        checkByType(w, k);
+      } else {
+        err(w, `stage 오류: ${k.stage}`);
+      }
+      counts.family++;
+    }
+
+    // 스토리
+    const story = readJson(path.join(dir, 'story.json'), null);
+    if (story) {
+      const people = new Set((story.people ?? []).map((p) => p.id));
+      for (const p of story.people ?? []) for (const id of p.facts ?? []) {
+        if (!facts.has(id)) err(`${dir}/story ${p.id}`, `없는 사실 ${id}`);
+        else if (facts.get(id).status !== 'verified') err(`${dir}/story ${p.id}`, `인물 카드가 ${facts.get(id).status} 사실 ${id}를 씀`);
+      }
+      for (const sc of story.scenes ?? []) {
+        const w = `${dir}/story ${sc.id}`;
+        for (const id of sc.facts ?? []) if (!facts.has(id)) err(w, `없는 사실 ${id}`);
+        for (const id of sc.questions ?? []) if (!qids.has(id)) err(w, `없는 문제 ${id}`);
+        for (const id of sc.people ?? []) if (!people.has(id)) err(w, `없는 인물 ${id}`);
+      }
+    }
+
+    // 장면 대본 (scripts/<장면ID>.json) — 대사·퀘스트·유물은 verified 사실만, 상황 대사는 setting: true
+    const scriptDir = path.join(DATA, dir, 'scripts');
+    if (fs.existsSync(scriptDir)) {
+      for (const file of fs.readdirSync(scriptDir).filter((f) => f.endsWith('.json'))) {
+        const sc = readJson(path.join(dir, 'scripts', file), null);
+        if (!sc) continue;
+        const w = `${dir}/scripts/${file}`;
+        const cast = new Set(Object.keys(sc.cast ?? {}));
+        if (story && !(story.scenes ?? []).some((s) => s.id === sc.scene)) err(w, `story.json에 없는 장면 ${sc.scene}`);
+        const checkLine = (where, l) => {
+          if (!l) return;
+          if (!cast.has(l.who)) err(w, `${where}: 등장인물(cast)에 없는 화자 ${l.who}`);
+          if (!nonEmpty(l.text)) err(w, `${where}: 대사 없음`);
+          const fs_ = l.facts ?? [];
+          if (fs_.length === 0 && l.setting !== true) err(w, `${where}: 근거 사실이 없으면 setting: true 표시 필요`);
+          for (const id of fs_) {
+            const f = facts.get(id);
+            if (!f) err(w, `${where}: 없는 사실 ${id}`);
+            else if (f.status !== 'verified') err(w, `${where}: ${id}는 ${f.status} — 대본에는 verified 사실만`);
+            else if (f.recheck !== 'passed') (STRICT ? err : warn)(w, `${where}: ${id} 재검사 대기`);
+          }
+        };
+        const ex = sc.explore ?? {};
+        checkLine('explore.intro', ex.intro);
+        checkLine('explore.allSeen', ex.allSeen);
+        if (ex.meet && !cast.has(ex.meet.who)) err(w, `explore.meet.who(${ex.meet.who})가 cast에 없음`);
+        for (const [k, c] of Object.entries(sc.cast ?? {})) if (!nonEmpty(c.name) || !nonEmpty(c.art)) err(w, `cast.${k}: name·art 필요`);
+        for (const s of [...(ex.spots ?? []), ...(ex.hidden ?? [])]) {
+          if (!(s.x >= 0 && s.x <= 100 && s.y >= 0 && s.y <= 100)) err(w, `${s.id}: 좌표는 0~100(%)`);
+          checkLine(s.id, s.line);
+        }
+        (sc.dialogue ?? []).forEach((l, i) => checkLine(`dialogue[${i}]`, l));
+        for (const t of sc.quest?.tasks ?? []) {
+          [].concat(t.ask ?? []).forEach((l, i) => checkLine(`${t.id}.ask[${i}]`, l)); checkLine(`${t.id}.done`, t.done);
+          if (t.kind === 'choose') {
+            if ((t.options ?? []).filter((o) => o.ok).length !== 1) err(w, `${t.id}: 정답 보기는 1개`);
+            for (const o of t.options ?? []) if (!o.ok) checkLine(`${t.id}.${o.text}`, o.reply);
+          } else if (t.kind === 'tap') {
+            if (!Array.isArray(t.targets) || t.targets.length !== t.goal) err(w, `${t.id}: targets 개수와 goal이 다름`);
+          } else if (t.kind === 'repeat') {
+            if (!(t.goal > 0) || !nonEmpty(t.button)) err(w, `${t.id}: goal·button 필요`);
+          } else if (t.kind === 'walk') {
+            if (!Array.isArray(t.points) || t.points.length === 0) err(w, `${t.id}: points 필요`);
+            (t.points ?? []).forEach((pt, i) => {
+              if (!(pt.x >= 0 && pt.x <= 100 && pt.y >= 0 && pt.y <= 100)) err(w, `${t.id}.points[${i}]: 좌표는 0~100(%)`);
+              if (!nonEmpty(pt.label)) err(w, `${t.id}.points[${i}]: label 필요`);
+              checkLine(`${t.id}.points[${i}]`, pt.line);
+            });
+          } else if (t.kind === 'match') {
+            checkFactRefs(`${w} ${t.id}`, t.facts, facts);
+            if (!Array.isArray(t.pairs) || t.pairs.length < 2) err(w, `${t.id}: 짝 2개 이상`);
+            else { checkUnique(`${w} ${t.id}`, t.pairs.map((x) => x.left), '왼쪽'); checkUnique(`${w} ${t.id}`, t.pairs.map((x) => x.right), '오른쪽'); }
+          } else err(w, `${t.id}: 알 수 없는 퀘스트 종류 ${t.kind}`);
+        }
+        (sc.quest?.finish ?? []).forEach((l, i) => checkLine(`finish[${i}]`, l));
+        for (const r of sc.recall ?? []) {
+          const rw = `recall ${r.id}`;
+          checkFactRefs(`${w} ${rw}`, r.facts, facts);
+          if (r.kind === 'blank' || r.kind === 'who') {
+            if (r.kind === 'blank' && !String(r.text).includes('___')) err(w, `${rw}: 빈칸(___) 없음`);
+            if (r.kind === 'who') for (const c of r.choices ?? []) if (!cast.has(c)) err(w, `${rw}: cast에 없는 인물 ${c}`);
+            if (!Array.isArray(r.choices) || r.choices.length < 2) err(w, `${rw}: 보기 2개 이상`);
+            else { checkUnique(`${w} ${rw}`, r.choices, '보기'); if (!(r.answer >= 1 && r.answer <= r.choices.length)) err(w, `${rw}: 정답 번호 범위`); }
+          } else if (r.kind === 'order') {
+            if (!Array.isArray(r.items) || r.items.length < 3) err(w, `${rw}: 순서 항목 3개 이상`);
+            else checkUnique(`${w} ${rw}`, r.items, '항목');
+          } else err(w, `${rw}: 알 수 없는 종류 ${r.kind}`);
+        }
+        for (const id of sc.questions ?? []) if (!qids.has(id)) err(w, `없는 문제 ${id}`);
+        counts.scripts = (counts.scripts ?? 0) + 1;
+      }
+    }
+
+    // 보스전 대사 — 대본과 같은 규칙
+    const boss = readJson(path.join(dir, 'boss.json'), null);
+    if (boss) {
+      const w = `${dir}/boss`, cast = new Set(Object.keys(boss.cast ?? {}));
+      const bl = (where, l) => {
+        if (!l) return;
+        if (!cast.has(l.who)) err(w, `${where}: cast에 없는 화자 ${l.who}`);
+        const fs_ = l.facts ?? [];
+        if (!fs_.length && l.setting !== true) err(w, `${where}: 근거 사실이 없으면 setting: true 필요`);
+        for (const id of fs_) { const f = facts.get(id); if (!f) err(w, `${where}: 없는 사실 ${id}`); else if (f.status !== 'verified') err(w, `${where}: ${id}는 ${f.status}`); }
+      };
+      for (const k of ['intro', 'hold', 'fall']) (boss[k] ?? []).forEach((l, i) => bl(`${k}[${i}]`, l));
+      checkFactRefs(`${w} why`, boss.why?.facts, facts);
+      if ((boss.why?.options ?? []).filter((o) => o.ok).length !== 1) err(w, 'why: 정답 보기는 1개');
+      for (const o of boss.why?.options ?? []) if (!o.ok) bl(`why.${o.text}`, o.reply);
+      bl('why.done', boss.why?.done);
+    }
+
+    // 미니게임 카드 (받아먹기 등) — 카드 문장도 verified 사실만
+    const mg = readJson(path.join(dir, 'minigame.json'), null);
+    if (mg) {
+      for (const [ri, r] of (mg.rounds ?? []).entries()) {
+        if (!Array.isArray(r.cards) || r.cards.length < 3) err(`${dir}/minigame`, `rounds[${ri}]: 카드 3장 이상`);
+        else checkUnique(`${dir}/minigame rounds[${ri}]`, r.cards.map((c) => c.text), '카드');
+        for (const [ci, c] of (r.cards ?? []).entries()) {
+          if (!nonEmpty(c.text)) err(`${dir}/minigame`, `rounds[${ri}].cards[${ci}]: 문장 없음`);
+          checkFactRefs(`${dir}/minigame rounds[${ri}].cards[${ci}]`, c.facts, facts);
+        }
+      }
+    }
+
+    // 영상
+    for (const v of readJson(path.join(dir, 'videos.json'), [])) {
+      const w = `${dir}/videos ${v.id}`;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId ?? '')) err(w, 'youtubeId 형식 오류');
+      if (!channels.has(v.channel)) err(w, `허용 목록에 없는 채널: ${v.channel}`);
+      if (!Number.isFinite(v.seconds) || v.seconds <= 0) err(w, '영상 길이(seconds) 없음');
+      else if (v.seconds > 600) warn(w, '10분 넘는 영상');
+      if (!isDate(v.checkedAt)) err(w, '확인일 없음');
+      for (const id of v.facts ?? []) if (!facts.has(id)) err(w, `없는 사실 ${id}`);
+      counts.videos++;
+    }
+  }
+}
+
+// ── 결과 ──────────────────────────────────────────────
+console.log(`사실 ${counts.facts} · 시험형 ${counts.questions} · 가족 퀴즈 ${counts.family} · 영상 ${counts.videos} · 대본 ${counts.scripts ?? 0} · 출처 ${sources.size}`);
+if (warnings.length) {
+  console.log(`\n경고 ${warnings.length}개${STRICT ? '' : ' (배포 전에는 --strict로 오류 처리)'}`);
+  for (const m of warnings) console.log('  ! ' + m);
+}
+if (errors.length) {
+  console.log(`\n오류 ${errors.length}개`);
+  for (const m of errors) console.log('  ✗ ' + m);
+  process.exit(1);
+}
+console.log('\n통과' + (STRICT ? ' (strict)' : ''));

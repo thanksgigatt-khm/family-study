@@ -1,0 +1,607 @@
+[
+  {
+    "id": "F01",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "우리 땅에서 사람이 살아온 역사는 구석기 시대인 약 70만 년 전에 시작되었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0010_0020",
+      "S-ency-E0013622"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 만주 부분은 출처에 없어 뺌. 민백 구석기시대(E0005842)에는 북한이 검은모루 유적을 100만 년 전으로 본다는 주장과 그 논란이 있음 → 70만 년을 정답으로 묻는 문제는 만들지 않음 / 재검사2: 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F02",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 사람들은 돌을 깨서 만든 도구인 뗀석기를 썼다. 주먹도끼도 뗀석기의 하나다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-ency-E0017209"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 도구별 쓰임(사냥·조리)은 우역에만 있어 F30으로 나눔"
+  },
+  {
+    "id": "F03",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 사람들은 사냥하고 열매를 따서 먹을 것을 얻었고, 먹을 것을 찾아 옮겨 다니며 살았다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-ency-E0005842"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 바위 그늘·막집·평등한 무리 생활은 우역에만 있어 F31로 나눔"
+  },
+  {
+    "id": "F04",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "1978년 연천 전곡리에서 주먹도끼가 발견되었다. 이 발견으로 \"동아시아에는 주먹도끼가 없다\"는 주장이 힘을 잃었다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0053231",
+      "S-ency-E0017209",
+      "S-woori-eh_r0030_0010",
+      "S-ency-E0049243"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 연도는 우역 1978년, 민백 \"1970년대 말\"(어긋나지 않음). \"동아시아에서 처음\"은 민백에만 있어 F32로 나눔 / 재검사2: 민백 연천 전곡리 유적(E0049243)으로 1978년 확인. \"낮춰 보던\" 삭제"
+  },
+  {
+    "id": "F05",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 돌을 갈아 만든 간석기와, 겉에 빗살 같은 무늬를 새긴 빗살무늬 토기를 썼다. 이 둘이 신석기 시대를 대표한다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m61_0030_0010",
+      "S-ency-E0033063"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사2: 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F06",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 시대에는 조 같은 곡식을 기르기 시작했다. 사람들은 움집을 짓고 한곳에 머물러 살았다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-ency-E0028740",
+      "S-ency-E0035155"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 피(우역)·기장(민백)은 기관마다 달라 공통인 조만 남김. 움집은 민백 서울 암사동 유적 항목으로 확인 / 재검사2: 가축 기르기는 민백에서 한국 신석기에 대해 확인되지 않아 삭제(민백: 한국 신석기의 주된 생업은 수렵·채집)"
+  },
+  {
+    "id": "F07",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 가락바퀴를 돌려 실을 만들었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-ency-E0000090"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 뼈바늘로 옷을 지은 일은 우역에만 있음. 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F08",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "서울 암사동 유적은 신석기 시대 유적으로, 빗살무늬 토기가 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0035155",
+      "S-woori-ta_m71_0020_0010_0020_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 우역은 사진 설명(빗살무늬 토기, 서울 암사동 출토)으로 확인. 움집터는 민백에만 있음. \"대표 유적\" 표현은 뺌 / 재검사2: \"마을\" 삭제"
+  },
+  {
+    "id": "F09",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 시대에는 핏줄이 같은 씨족끼리 마을을 꾸렸고, 씨족 몇이 모여 부족이 되었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-woori-ta_m41_0030_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "재검사: 우역에만 있음(한 기관). \"계급 없는 평등한 사회\"는 출처에 근거가 없고, 민백 신석기시대(E0033063)에 \"특정한 신분이나 역할을 맡은 소수\"가 장신구를 했을 것이라는 내용이 있어 뺌"
+  },
+  {
+    "id": "F10",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대의 대표 유물로 비파형 동검, 반달 돌칼(곡식 이삭을 따는 돌 도구) 등이 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0010",
+      "S-ency-E0056357",
+      "S-ency-E0058604"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 민무늬 토기·미송리식 토기·거친무늬 거울은 민백 청동기시대 항목에서 확인되지 않아 F35로 나눔 / 재검사2: 민백은 반달 돌칼을 신석기 후기부터 쓴 것으로 봄 → \"청동기 대표 유물\"로는 맞지만 \"청동기에 처음 나옴\"으로 묻지 않음"
+  },
+  {
+    "id": "F11",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대에는 밭농사가 중심이었고, 벼농사가 본격적으로 이루어지기 시작했다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0056357",
+      "S-ency-E0028740",
+      "S-woori-ta_h61_0030_0020_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "disputed",
+    "recheck": "pending",
+    "note": "재검사: 자료마다 다름. 우역(6차 국사): 밭농사 중심, 저습지에서 벼농사. 민백 청동기시대: 벼농사가 본격적으로 이루어진 것은 청동기. 민백 선사시대: 동아시아 농경은 약 8000년 전 기장·벼로 시작. 원래 문장 \"곡물 농사가 시작\"은 F06(신석기 농경)과 어긋나 고침. 문제로 내지 않음"
+  },
+  {
+    "id": "F12",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대에는 남보다 힘과 위세를 가진 사람이 나타나고, 사회에 계급이 생겼다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-kc_r000300",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 사유 재산은 우역에만 있어 F33으로 나눔. 민백은 \"계층사회\", \"위세가 있는 개인\"으로 씀. 비파형 동검이 지배자의 권위를 상징했다는 해석도 우역에만 있음(그것도 \"추측\")"
+  },
+  {
+    "id": "F13",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "고인돌은 큰 돌로 만든 청동기 시대의 대표 무덤이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0003901",
+      "S-heritage-unesco-dolmen"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: \"지배층의 무덤\"은 우역에만 있어 F34로 나눔. 국가유산포털 세계유산 페이지 추가"
+  },
+  {
+    "id": "F14",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "고창·화순·강화 고인돌 유적은 2000년 유네스코 세계유산에 등재되었다",
+    "level": "기본",
+    "sources": [
+      "S-heritage-unesco-dolmen",
+      "S-ency-E0003901"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": ""
+  },
+  {
+    "id": "F15",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "철기 시대에는 쇠로 만든 농기구와 무기가 널리 퍼졌다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0020",
+      "S-ency-E0056111"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 농업 발달, 청동기가 의식용으로 바뀐 일은 우역에만 있어 F36으로 나눔"
+  },
+  {
+    "id": "F16",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "철기 시대 유적에서 명도전·오수전 같은 중국 돈이 나온다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0020",
+      "S-ency-E0056111"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 반량전과 \"활발한 교류\"는 우역에만 있음. 출처 문장과 비슷해 새로 씀 / 재검사2: \"중국과 오간 흔적\"이라는 해석은 우역에만 있어 출토 사실만 남김"
+  },
+  {
+    "id": "F17",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "창원 다호리 유적에서 붓이 나왔다. 이 무렵 글자를 썼다는 증거다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r001300",
+      "S-ency-E0028740",
+      "S-woori-ta_h71_0030_0020_0010_0020"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 두 기관 공통은 \"문자\". \"한자\"라고 쓴 곳은 우역 철기의 사용 페이지뿐이라 문제에는 \"글자\"로만 씀"
+  },
+  {
+    "id": "F18",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "비파형 동검은 한반도에서 모양이 바뀌어 세형 동검(한국식 동검)이 되었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0016182"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 거친무늬 거울이 잔무늬 거울로 바뀐 일은 우역에만 있음. 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F19",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "고조선은 우리 역사에서 처음 세워진 나라다. 기록에 따르면 단군왕검이 세웠고, 세운 해를 기원전 2333년으로 본다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0020",
+      "S-ency-E0003937"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 민백에 따르면 『삼국유사』는 건국 시기를 \"서기전 2300년대\"로 적었고, 2333년은 옛 기록을 바탕으로 계산한 해. \"삼국유사에 2333년이라 쓰여 있다\"로 가르치지 않음"
+  },
+  {
+    "id": "F20",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "'단군'에는 제사를 맡은 사람, '왕검'에는 나라를 다스리는 사람이라는 뜻이 담겼다고 보는 해석이 많다. 이 해석대로라면 단군왕검은 제사와 정치를 한 사람이 함께 맡던 제정일치 사회의 우두머리다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h31_0040_0020_0010",
+      "S-woori-ehkk-tong-II-05",
+      "S-ency-E0039027"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "추가 확인: 민백 왕검(E0039027)에서 확인. 다만 같은 항목에 \"검\"을 신(神)의 옛말로 보는 견해 등 다른 해석도 있어 \"해석\"으로 표현 / 재검사2: 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F21",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "홍익인간(널리 인간을 이롭게 한다)은 고조선이 내세운 이념으로, 흔히 고조선의 건국 이념이라고 한다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ehkk-tong-II-05",
+      "S-ency-E0051031",
+      "S-ency-E0064339",
+      "S-woori-eh_r0005_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "추가 확인: 민백 홍익인간(E0064339) \"고조선의 건국이념\", 우역 \"지배층의 통치 이념\". 민백은 글자 뜻대로는 \"인간을 크게 도우라\"라고도 풀이함 / 재검사2: 우역 PDF에 \"고조선의 건국 이념\" 표현 확인"
+  },
+  {
+    "id": "F22",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "8조법은 지금 3개 조항만 전한다: ① 사람을 죽인 자는 사형 ② 남을 다치게 한 자는 곡식으로 배상 ③ 남의 물건을 훔친 자는 노비로 삼고, 벌을 면하려면 50만 전을 낸다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0059778",
+      "S-woori-eh_r0005_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": ""
+  },
+  {
+    "id": "F23",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "8조법을 보면 고조선에는 노비가 있었고, 개인의 재산을 법으로 지켜 주었다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0003937",
+      "S-woori-ehkk-tong-II-05",
+      "S-woori-eh_r0005_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: \"생명과 노동력을 중시했다\"는 해석은 우역에만 있음 / 재검사2: 우역 PDF에 개인 재산 보호·노비가 있는 신분제 사회 확인"
+  },
+  {
+    "id": "F24",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "비파형 동검이 퍼져 있는 지역으로 고조선의 세력 범위를 짐작한다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0020_0010_0020",
+      "S-woori-ta_h71_0030_0020_0010_0010",
+      "S-ency-E0025256"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 탁자식 고인돌·미송리식 토기를 세력 범위 근거로 드는 것은 우역에만 있어 F37로 나눔"
+  },
+  {
+    "id": "F25",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "위만이 기원전 194년 준왕을 몰아내고 왕이 되었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-ency-E0041137"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 민백 위만(E0041137)은 재위를 기원전 194년부터로 적되 본문에서 \"찬탈 연대는 분명하지 않다\"고 함. 교과서·우역 연도인 기원전 194년을 쓰되 연도만 묻는 문제는 만들지 않음"
+  },
+  {
+    "id": "F26",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "위만은 나라 이름을 바꾸지 않고 계속 '조선'이라 불렀다. 토착민 출신 사람들도 위만 정권의 중요한 자리에 있었다. 그래서 위만 조선은 앞선 고조선을 이어받은 나라로 본다",
+    "level": "심화",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-woori-hm_001_0030",
+      "S-ency-E0003937"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "추가 확인: 민백 고조선(E0003937)에서 확인. 출처 문장과 비슷해 새로 씀. 민백 위만 항목은 위만을 조선인 계통으로 보는 견해도 전함"
+  },
+  {
+    "id": "F27",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "위만 조선은 한나라와 주변 나라들 사이에서 중계 무역을 하며 이익을 얻었다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0039783",
+      "S-ency-E0056111",
+      "S-woori-kc_i100600",
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-woori-ta_m71_0020_0020_0010_0020"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: \"철기 문화를 바탕으로 세력 확장\"은 우역(위만의 집권, 고조선의 성장과 변천)에만 분명히 있고 민백은 \"금속문명의 혜택\"으로만 씀 → 문장에서 뺌"
+  },
+  {
+    "id": "F28",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "한 무제의 군대가 쳐들어오자 고조선은 약 1년 동안 맞섰다. 그러나 지배층이 분열하면서 기원전 108년 수도 왕검성이 함락되어 멸망했다. 마지막 왕은 우거왕이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-ency-E0039783",
+      "S-ency-E0041138",
+      "S-woori-kc_i100600"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 우거왕은 우역 고조선·한 전쟁(kc_i100600) 추가로 두 기관 확인. 출처 문장과 비슷해 새로 씀"
+  },
+  {
+    "id": "F29",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "한나라는 고조선 땅에 군현을 두었다. 군현은 토착 세력에 밀려 점점 줄었고, 낙랑군은 고구려의 공격으로 사라졌다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-ency-E0061664",
+      "S-ency-E0011576"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "재검사: 민백 낙랑군(E0011576)은 낙랑군과 원주민 사이에 갈등이 적었다고 써서 해석이 다름. 군현이 토착민의 반발로 약해졌다는 점은 문제로 묻지 않음. 출처 문장과 흐름이 비슷해 새로 씀 / 재검사2: \"마지막 남은 곳\" 삭제"
+  },
+  {
+    "id": "F30",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "주먹도끼·찍개는 주로 사냥에, 긁개·밀개는 주로 음식을 손질하는 데 썼다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F02에서 나눔. 민백 뗀석기 항목은 밀개를 가죽 손질에 썼다고 설명해 다름"
+  },
+  {
+    "id": "F31",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 사람들은 동굴이나 바위 그늘에 살거나 강가에 막집을 지었고, 무리 지어 평등하게 생활했다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F03에서 나눔"
+  },
+  {
+    "id": "F32",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "연천 전곡리 주먹도끼는 동아시아에서 처음 확인된 주먹도끼다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0017209"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F04에서 나눔. 우역은 이 점을 말하지 않음"
+  },
+  {
+    "id": "F33",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대에 사유 재산 제도가 나타났다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F12에서 나눔"
+  },
+  {
+    "id": "F34",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "고인돌은 경제력이나 정치 권력을 가진 지배층의 무덤이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F13에서 나눔. 민백은 \"묻힌 사람의 사회적 지위를 반영\"이라고만 씀"
+  },
+  {
+    "id": "F35",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대 유물로 거친무늬 거울, 민무늬 토기, 미송리식 토기도 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F10에서 나눔"
+  },
+  {
+    "id": "F36",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "철제 농기구로 농업이 발달했고, 청동기는 주로 의식에 쓰는 도구가 되었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0020"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F15에서 나눔"
+  },
+  {
+    "id": "F37",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "탁자식 고인돌과 미송리식 토기도 고조선의 세력 범위를 짐작하게 하는 유물이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0020_0010_0020",
+      "S-woori-ta_h71_0030_0020_0010_0010"
+    ],
+    "checkedAt": "2026-11-27",
+    "status": "single",
+    "recheck": "pending",
+    "note": "F24에서 나눔. 민백은 비파형 동검만 고조선과 관련지음"
+  }
+]

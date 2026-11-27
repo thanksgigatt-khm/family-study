@@ -1,0 +1,34 @@
+{
+  "id": "boss-ch01",
+  "title": "왕검성 지키기",
+  "note": "장 끝 보스전. 문제는 1장 장면 대본의 '다시 맞추기'(빈칸·누가 한 말)와 시험형 문제에서 고른다. 결말은 역사대로 왕검성 함락(F28). 상황 연출(파도처럼 몰려오는 군대, 방패)은 상상 설정.",
+  "unlock": "1장 장면 6개를 모두 끝내면 열린다 (미리보기에서는 열어 둠).",
+  "waves": 6,
+  "cast": {
+    "haechi": { "name": "해치", "art": "char_guide_haechi" },
+    "ugeo": { "name": "우거왕", "art": "char_ugeo" }
+  },
+  "intro": [
+    { "who": "ugeo", "text": "해치, 다시 와 주었구나! 한 무제의 군대가 쳐들어와 왕검성을 에워쌌다.", "facts": ["F28"] },
+    { "who": "haechi", "text": "제가 도울게요! 우리가 함께 모은 이야기 조각의 힘으로 성을 지켜요.", "facts": [], "setting": true, "mood": "proud" },
+    { "who": "ugeo", "text": "문제를 맞힐 때마다 성벽에서 막아 낼 수 있다. 준비됐느냐?", "facts": [], "setting": true }
+  ],
+  "hold": [
+    { "who": "ugeo", "text": "해냈다! 우리는 이렇게 1년 가까이 맞서 왔다.", "facts": ["F28"] }
+  ],
+  "fall": [
+    { "who": "ugeo", "text": "그런데… 성 안의 지배층이 서로 갈라져 다투고 있다는구나.", "facts": ["F28"] },
+    { "who": "haechi", "text": "아… 결국 기원전 108년, 왕검성이 함락되고 고조선은 멸망했어. 우거왕은 고조선의 마지막 왕이었어.", "facts": ["F28"], "mood": "thinking" }
+  ],
+  "why": {
+    "prompt": "끝까지 싸웠는데, 왕검성은 왜 무너졌을까?",
+    "facts": ["F28"],
+    "options": [
+      { "text": "성 안의 지배층이 분열했기 때문에", "ok": true },
+      { "text": "고조선 사람들이 하루 만에 항복했기 때문에", "ok": false, "reply": { "who": "haechi", "text": "생각해 보자! 고조선은 약 1년 동안 맞섰어.", "facts": ["F28"], "mood": "thinking" } },
+      { "text": "한나라 군대가 쳐들어오지 않았기 때문에", "ok": false, "reply": { "who": "haechi", "text": "생각해 보자! 한 무제의 군대가 쳐들어왔었지?", "facts": ["F28"], "mood": "thinking" } }
+    ],
+    "done": { "who": "haechi", "text": "맞아. 밖의 적보다 안의 분열이 더 무서웠던 거야. 이 이야기는 꼭 기억하자!", "facts": ["F28"], "mood": "proud" }
+  },
+  "reward": { "id": "deco-bronze-cape", "name": "청동 무늬 망토", "text": "왕검성을 끝까지 지킨 해치에게 주는 망토 장식" }
+}

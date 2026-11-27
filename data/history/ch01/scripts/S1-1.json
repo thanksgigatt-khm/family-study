@@ -1,0 +1,346 @@
+{
+  "scene": "S1-1",
+  "title": "바우의 사냥 준비",
+  "status": "draft",
+  "note": "역사 내용은 facts의 verified 사실만. 사냥꾼 이름(바우)·말투·사슴 발자국·열매 따기 상황은 상상 설정. 동굴·막집에서 살았다는 내용은 single(F31)이라 대사에 넣지 않음.",
+  "cast": {
+    "haechi": {
+      "name": "해치",
+      "art": "char_guide_haechi"
+    },
+    "bau": {
+      "name": "바우",
+      "art": "char_paleolithic_hunter",
+      "role": "구석기 사냥꾼 (상상 인물)"
+    }
+  },
+  "explore": {
+    "intro": {
+      "who": "haechi",
+      "text": "여기는 아주아주 먼 옛날, 구석기 시대야! 우리 땅에서 사람이 살아온 역사는 약 70만 년 전 이 시대부터 시작됐대.",
+      "facts": [
+        "F01"
+      ]
+    },
+    "start": {
+      "x": 66,
+      "y": 70
+    },
+    "spots": [
+      {
+        "id": "cave",
+        "label": "커다란 동굴",
+        "x": 16,
+        "y": 34,
+        "line": {
+          "who": "haechi",
+          "text": "커다란 동굴이야. 그런데 이 시대 사람들은 한곳에 오래 머물지 않는대. 먹을 것을 찾아 옮겨 다니며 살았거든.",
+          "facts": [
+            "F03"
+          ]
+        }
+      },
+      {
+        "id": "fire",
+        "label": "모닥불",
+        "x": 13,
+        "y": 70,
+        "line": {
+          "who": "haechi",
+          "text": "모닥불 옆에 깨진 돌 조각이 흩어져 있어. 돌을 깨서 도구를 만들던 자리인가 봐!",
+          "facts": [
+            "F02"
+          ]
+        }
+      },
+      {
+        "id": "tracks",
+        "label": "발자국",
+        "x": 56,
+        "y": 34,
+        "line": {
+          "who": "haechi",
+          "text": "사슴 발자국이다! 구석기 사람들은 사냥하고 열매를 따서 먹을 것을 얻었대.",
+          "facts": [
+            "F03"
+          ]
+        }
+      }
+    ],
+    "hidden": [
+      {
+        "id": "relic-handaxe",
+        "name": "주먹도끼",
+        "x": 90,
+        "y": 84,
+        "icon": "handaxe",
+        "line": {
+          "who": "haechi",
+          "text": "돌 틈에 뭔가 있어! 주먹도끼야. 돌을 깨서 만든 뗀석기지. 도감에 넣어 둘게!",
+          "facts": [
+            "F02"
+          ],
+          "mood": "surprised"
+        }
+      }
+    ],
+    "allSeen": {
+      "who": "haechi",
+      "text": "다 둘러봤어! 어, 저기 사냥꾼이 손짓해. 가 보자!",
+      "facts": [],
+      "setting": true,
+      "mood": "surprised"
+    },
+    "meet": {
+      "who": "bau",
+      "x": 46,
+      "y": 62
+    }
+  },
+  "dialogue": [
+    {
+      "who": "bau",
+      "text": "오, 처음 보는 동물이네! 겁먹지 마. 나는 사냥꾼 바우야.",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "안녕, 바우! 여기서 사는 거야?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "bau",
+      "text": "잠깐 머무는 거야. 이 근처 열매를 다 따 먹으면, 먹을 것을 찾아 또 다른 곳으로 옮겨 가지.",
+      "facts": [
+        "F03"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "그 손에 든 돌은 뭐야?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "bau",
+      "text": "돌을 깨서 만든 뗀석기야. 내가 제일 아끼는 건 주먹도끼지!",
+      "facts": [
+        "F02"
+      ]
+    },
+    {
+      "who": "bau",
+      "text": "그런데 내 주먹도끼가 망가졌어. 새로 만들고 사슴 떼를 따라가야 해. 도와줄래?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "좋아, 같이 가자!",
+      "facts": [],
+      "setting": true,
+      "mood": "proud"
+    }
+  ],
+  "quest": {
+    "title": "바우의 사냥 준비",
+    "tasks": [
+      {
+        "id": "chip",
+        "kind": "repeat",
+        "label": "돌 깨서 주먹도끼 만들기",
+        "goal": 6,
+        "button": "돌로 탁! 치기",
+        "visual": "chip",
+        "ask": {
+          "who": "bau",
+          "text": "먼저 주먹도끼부터! 단단한 돌로 이 돌을 탁탁 쳐서 깨 줘.",
+          "facts": [
+            "F02"
+          ]
+        },
+        "done": {
+          "who": "bau",
+          "text": "날카로운 주먹도끼가 됐다! 이렇게 돌을 깨서 만든 도구가 뗀석기야.",
+          "facts": [
+            "F02"
+          ]
+        }
+      },
+      {
+        "id": "track",
+        "kind": "walk",
+        "label": "사슴 발자국 따라가기",
+        "ordered": true,
+        "ask": {
+          "who": "bau",
+          "text": "사슴 떼가 옮겨 갔어. 발자국을 하나씩 따라가 줘!",
+          "facts": [],
+          "setting": true
+        },
+        "points": [
+          {
+            "x": 60,
+            "y": 44,
+            "label": "발자국 1",
+            "icon": "paw"
+          },
+          {
+            "x": 78,
+            "y": 58,
+            "label": "발자국 2",
+            "icon": "paw"
+          },
+          {
+            "x": 36,
+            "y": 78,
+            "label": "발자국 3",
+            "icon": "paw"
+          }
+        ],
+        "done": {
+          "who": "bau",
+          "text": "찾았다! 이렇게 먹을 것을 따라 옮겨 다니는 게 우리 생활이야.",
+          "facts": [
+            "F03"
+          ]
+        }
+      },
+      {
+        "id": "berry",
+        "kind": "tap",
+        "label": "열매 따기",
+        "goal": 4,
+        "icon": "berry",
+        "ask": {
+          "who": "bau",
+          "text": "사냥만 하는 게 아니야. 열매도 따야지! 나무에 달린 열매를 따 줘.",
+          "facts": [
+            "F03"
+          ]
+        },
+        "targets": [
+          [
+            86,
+            10
+          ],
+          [
+            95,
+            18
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            22,
+            8
+          ]
+        ],
+        "done": {
+          "who": "bau",
+          "text": "와, 오늘은 배불리 먹겠다!",
+          "facts": [],
+          "setting": true
+        }
+      }
+    ],
+    "finish": [
+      {
+        "who": "bau",
+        "text": "고마워, 해치! 우리는 내일 또 다른 곳으로 떠날 거야.",
+        "facts": [
+          "F03"
+        ]
+      },
+      {
+        "who": "haechi",
+        "text": "참, 먼 미래인 1978년에 연천 전곡리라는 곳에서 주먹도끼가 발견돼!",
+        "facts": [
+          "F04"
+        ]
+      },
+      {
+        "who": "haechi",
+        "text": "그 덕분에 '동아시아에는 주먹도끼가 없다'던 주장이 힘을 잃었대. 대단하지?",
+        "facts": [
+          "F04"
+        ],
+        "mood": "proud"
+      },
+      {
+        "who": "haechi",
+        "text": "떠나기 전에 오늘 본 걸 다시 맞춰 보자!",
+        "facts": [],
+        "setting": true
+      }
+    ]
+  },
+  "recall": [
+    {
+      "id": "R1",
+      "kind": "blank",
+      "text": "바우는 돌을 깨서 만든 ___를 썼어요.",
+      "choices": [
+        "뗀석기",
+        "간석기",
+        "빗살무늬 토기"
+      ],
+      "answer": 1,
+      "facts": [
+        "F02",
+        "F05"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "who",
+      "quote": "이 근처 열매를 다 따 먹으면, 먹을 것을 찾아 또 다른 곳으로 옮겨 가지.",
+      "choices": [
+        "bau",
+        "haechi"
+      ],
+      "answer": 1,
+      "facts": [
+        "F03"
+      ],
+      "explain": "바우가 한 말이에요. 구석기 사람들은 먹을 것을 찾아 옮겨 다니며 살았어요."
+    },
+    {
+      "id": "R3",
+      "kind": "blank",
+      "text": "1978년, 연천 ___에서 주먹도끼가 발견되었어요.",
+      "choices": [
+        "전곡리",
+        "암사동",
+        "다호리"
+      ],
+      "answer": 1,
+      "facts": [
+        "F04",
+        "F08",
+        "F17"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "order",
+      "text": "바우와 함께 한 일을 순서대로 눌러 보세요.",
+      "items": [
+        "돌을 깨서 주먹도끼 만들기",
+        "사슴 발자국 따라가기",
+        "열매 따기"
+      ],
+      "facts": [
+        "F02",
+        "F03"
+      ]
+    }
+  ],
+  "questions": [
+    "Q1-01",
+    "Q1-08"
+  ]
+}

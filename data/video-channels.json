@@ -1,0 +1,10 @@
+{
+  "note": "앱에 넣을 수 있는 유튜브 채널 허용 목록. channelId는 실제 채널 페이지에서 확인한 뒤 채운다. 개인 채널은 사용자 허락 후 추가.",
+  "channels": [
+    { "key": "ebs", "name": "EBS", "channelId": null },
+    { "key": "kbs", "name": "KBS", "channelId": null },
+    { "key": "museum", "name": "국립중앙박물관", "channelId": null },
+    { "key": "heritage", "name": "국가유산청", "channelId": null },
+    { "key": "nihk", "name": "국사편찬위원회", "channelId": null }
+  ]
+}

@@ -1,0 +1,1011 @@
+<title>가족 공부 한국사</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 아이와 가족이 함께하는 탐험 학습 게임
+   IDEA 그림과 같은 '굵은 검은 외곽선 스티커' 게임 화면 — 버튼·카드·조이스틱도 같은 외곽선과 바닥 그림자
+   PICTURE 장면 배경을 걸어 다니는 맵으로: 해치를 조이스틱·방향키·터치로 움직여 인물을 만난다
+   COLOUR 흰 바탕, 해치 파랑 #2346b8 주색, 청동 금색 #f2b631 보조, 초록 #2f9e5b 완료, 밤에는 남색 바탕. 틀려도 빨강 없음
+   TYPE Jua(제목·버튼·대사 이름) + Noto Sans KR(본문)
+   LAYOUT 넓은 화면: 왼쪽 맵, 오른쪽 대화·조작 패널 / 폰: 맵(가로 꽉 차게) → 패널(대사 또는 조이스틱) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1534);--ink:light-dark(#1b1f3b,#f2f4ff);--sub:light-dark(#4b5277,#b9c0e6);--soft:light-dark(#eef2ff,#18214a);--line:#1b1f3b;--blue:#2346b8;--gold:#f2b631;--green:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:20}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--blue);color:#fff;border-bottom:4px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.top h1{font-size:24px;flex:1 1 auto}
+.tabs{display:flex;gap:6px}
+.tabs a{font-family:Jua,sans-serif;color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;border:3px solid transparent;font-size:17px}
+.snd{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);color:#fff;border:3px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 10px;font:15px Jua,sans-serif;cursor:pointer;min-height:40px}
+.snd svg{width:20px;height:20px}
+.snd[aria-pressed=false]{opacity:.7}
+.tabs a[aria-current=page]{background:var(--gold);color:var(--line);border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:20px Jua,sans-serif;color:var(--line);background:var(--gold);border:3px solid var(--line);border-radius:16px;padding:10px 20px;min-height:48px;box-shadow:0 5px 0 var(--line);cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.choice:focus-visible,.opt:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.btn.blue{background:var(--blue);color:#fff}.btn.white{background:#fff}.btn.small{font-size:16px;min-height:40px;padding:6px 14px;box-shadow:0 3px 0 var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.card{background:var(--bg);border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line)}
+.stage{position:relative;border:4px solid var(--line);border-radius:26px;overflow:hidden;background:#7cc7ff center/cover no-repeat;aspect-ratio:16/9;box-shadow:0 7px 0 var(--line)}
+.stage img.hero{position:absolute;bottom:-2%;height:88%;left:4%}
+.stage img.hero.two{left:auto;right:30%}
+.stage img.guide{position:absolute;right:3%;bottom:-2%;height:46%}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--line);border:3px solid var(--line);border-radius:12px;padding:2px 12px;font:18px Jua,sans-serif;z-index:3}
+.note{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.9);color:#333;border-radius:8px;padding:1px 8px;font-size:13px;z-index:3}
+.bubble{padding:16px 18px 14px;font-size:18px}
+.bubble p{margin:8px 0 10px}
+.who{font:19px Jua,sans-serif;color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.muted{color:var(--sub);font-size:14px}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;cursor:pointer;padding:4px}
+section{padding-block:22px}
+.banner{background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:8px 14px;font-size:14px;margin-bottom:14px}
+/* 홈 */
+.home-hero{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:22px;align-items:stretch}
+.cover{position:relative;margin:0;min-height:320px;border:4px solid var(--line);border-radius:26px;overflow:hidden;background:#7cc7ff;box-shadow:0 7px 0 var(--line)}
+.cover .cover-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.cover .cover-guide{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:74%;width:auto;max-width:86%;object-fit:contain}
+.mbtns .btn{white-space:normal;text-align:center}
+.mission{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mission h2{font-size:clamp(28px,4vw,40px)}
+.bar{height:22px;border:3px solid var(--line);border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.day{border:3px solid var(--line);border-radius:14px;padding:6px 4px;text-align:center;font:17px Jua,sans-serif;background:var(--soft);display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.day span{font-size:13px}
+.day.done{background:var(--green);color:#fff}.day.today{background:var(--gold);color:var(--line)}
+.kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kid{padding:16px}.kid h3{font-size:24px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;background:var(--soft)}
+/* 지도 */
+.chapters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
+.chap{flex:0 0 auto;width:60px;height:60px;border:3px solid var(--line);border-radius:50%;display:grid;place-items:center;font:23px Jua,sans-serif;background:var(--soft);color:var(--sub)}
+.chap.on{background:var(--gold);color:var(--line);box-shadow:0 4px 0 var(--line)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stop{display:block;text-decoration:none;color:inherit;overflow:hidden;position:relative}
+.stop .pic{aspect-ratio:16/9;background:center/cover;border-bottom:3px solid var(--line);position:relative}
+.stop .pic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%}
+.stop .t{padding:12px 14px;display:flex;gap:10px;align-items:center}
+.stop .new{position:absolute;right:10px;top:10px;background:var(--gold);border:3px solid var(--line);border-radius:10px;padding:0 10px;font:16px Jua,sans-serif;color:var(--line)}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:19px Jua,sans-serif;background:var(--soft)}
+.stop.done .num{background:var(--green);color:#fff}
+.stop h3{font-size:21px}
+/* 예전 장면·문제 */
+.scene,.quiz,.play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.quiz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--soft)}.dots i.on{background:var(--blue)}
+.material{padding:16px 18px;white-space:pre-line;font-size:17px;background:var(--soft)}
+.material b{font:17px Jua,sans-serif;display:block;color:var(--blue)}
+.prompt{font-size:clamp(22px,2.6vw,28px);margin:6px 0 14px}
+.choice,.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:17px/1.45 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 var(--line);cursor:pointer}
+.choice .n{font:20px Jua,sans-serif;flex:0 0 auto}
+.choice.right,.opt.right{background:#d9f5e3;color:#123}
+.choice.wrong,.opt.tried{background:var(--soft);color:var(--sub);box-shadow:none}
+.result{padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.result img{width:96px}.result h3{font-size:26px}
+/* 탐험 */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps span{font:16px Jua,sans-serif;border:3px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--soft);color:var(--sub)}
+.steps span.on{background:var(--blue);color:#fff}.steps span.past{background:var(--green);color:#fff}
+.play-stage{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.spot{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:rgba(242,182,49,.9);cursor:pointer;z-index:2;padding:0}
+.spot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #fff;animation:ring 1.4s infinite}
+.spot span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;white-space:nowrap;background:#fff;color:var(--line);border:2px solid var(--line);border-radius:8px;padding:0 6px;font:14px Jua,sans-serif}
+.spot.seen{background:var(--green)}.spot.seen::after{display:none}
+.walker,.npc{position:absolute;transform:translate(-50%,-90%);pointer-events:none}
+.walker{height:28%;aspect-ratio:1;z-index:4}
+.walker img{height:100%;width:100%;transform:scaleX(var(--f,1))}
+.walker.walking img{animation:bob .32s infinite alternate ease-in-out}
+.npc{height:46%;z-index:3}
+.npc.wave{animation:wave 1s infinite alternate ease-in-out}
+.relic{position:absolute;transform:translate(-50%,-50%);width:9%;z-index:2;animation:pop .5s}
+.relic svg,.target svg,.big svg{width:100%;height:auto;display:block}
+.target{position:absolute;transform:translate(-50%,-50%);width:8.5%;border:0;background:none;padding:0;cursor:pointer;z-index:5;animation:pop .4s}
+.target::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid var(--line)}
+.target svg{position:relative}
+.ctrl{padding:16px}
+.ctrls{gap:16px;align-items:center;margin:8px 0}
+.joy{position:relative;width:128px;height:128px;border-radius:50%;border:3px solid var(--line);background:var(--soft);box-shadow:inset 0 0 0 10px rgba(35,70,184,.08);touch-action:none;flex:0 0 auto}
+.joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--blue);border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.act{min-width:150px;min-height:64px;font-size:22px}
+.ava{width:58px;height:58px;object-fit:contain;flex:0 0 auto}
+.checklist{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.checklist li{display:flex;gap:10px;align-items:center;font-size:16px}
+.checklist b{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:15px Jua,sans-serif;flex:0 0 auto;background:var(--soft)}
+.checklist li.ok b{background:var(--green);color:#fff}.checklist li.now{font-weight:700}
+.big{display:grid;place-items:center;width:150px;height:150px;margin:6px auto 12px;border:3px solid var(--line);border-radius:24px;background:var(--soft);overflow:hidden;position:relative}
+.big .spin{width:110px;transition:transform .25s}
+.thread{position:absolute;left:50%;bottom:10px;height:6px;border-radius:3px;background:#f7e6c4;border:2px solid var(--line);transform:translateX(-50%);transition:width .25s}
+.count{font:26px Jua,sans-serif;text-align:center}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--line);text-align:center;font:inherit;font-weight:700;color:var(--blue)}
+.quote{font-size:20px;padding:14px 16px;background:var(--soft);border-radius:14px;border:2px solid var(--line);margin:8px 0 12px}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;margin:8px 0 12px;padding:6px;border:2px dashed var(--line);border-radius:12px}
+.seq span{background:var(--blue);color:#fff;border-radius:10px;padding:4px 10px;font-size:15px}
+.piece{width:120px;margin:0 auto 8px;display:block}
+.boss-stage{position:relative;transition:filter 1.5s}
+.boss-stage.dusk{filter:saturate(.6) brightness(.75)}
+.boss-stage.shake{animation:shake .5s}
+.bhero{position:absolute;bottom:2%;height:46%;z-index:3}
+.army{position:absolute;bottom:3%;left:104%;display:flex;gap:1%;width:62%;z-index:2;transition:left 9s linear}
+.army div{width:16%}.army svg{width:100%;height:auto;display:block}
+.army.marching div{animation:bob .4s infinite alternate}
+.army.retreat{opacity:0}
+.arrows{position:absolute;left:30%;bottom:40%;width:40%;height:6px;z-index:4;opacity:0}
+.arrows.fly{opacity:1;background:repeating-linear-gradient(90deg,#1b1f3b 0 22px,transparent 22px 44px);animation:fly .8s ease-out}
+.banner2{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:#fff;border:4px solid var(--line);border-radius:16px;padding:4px 18px;font:clamp(22px,4vw,34px) Jua,sans-serif;color:var(--line);z-index:5;box-shadow:0 5px 0 var(--line);white-space:nowrap}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fly{from{transform:translateX(-40%);opacity:1}to{transform:translateX(60%);opacity:0}}
+.gbox{max-width:760px;margin:0 auto}
+.ghud{padding:10px 14px;margin-bottom:12px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-size:14px;background:var(--soft);color:var(--sub)}
+.tl span.got{background:var(--green);color:#fff}
+.gstage{position:relative;aspect-ratio:4/3;border:4px solid var(--line);border-radius:24px;overflow:hidden;background:#7cc7ff;touch-action:none;box-shadow:0 7px 0 var(--line);user-select:none;-webkit-user-select:none}
+.gstage canvas{position:absolute;inset:0;display:block}
+.gover{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(14,21,52,.25)}
+.gover[hidden]{display:none!important}
+.gmenu{text-align:center;max-width:380px;width:100%;max-height:100%;overflow:auto}
+.olist{text-align:left;margin:6px 0 10px;padding-left:22px}
+.gctl{margin-top:16px}
+.gctl .btn{min-width:84px;font-size:24px}
+@media(max-width:600px){.gstage{aspect-ratio:3/4}}
+.mark{position:absolute;transform:translate(-50%,-50%);width:8%;z-index:2;text-align:center;pointer-events:none}
+.mark .mi{animation:hop .7s infinite alternate ease-in-out}
+.mark span{display:inline-block;white-space:nowrap;background:#fff;color:var(--line);border:2px solid var(--line);border-radius:8px;padding:0 6px;font:14px Jua,sans-serif;margin-top:2px}
+.carry{position:absolute;left:50%;top:-18%;width:38%;transform:translateX(-50%)}
+.carry svg{width:100%;height:auto;display:block}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match .opt{font-size:15px;padding:10px;min-height:52px}
+.opt.sel{background:var(--gold);color:var(--line)}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-12%)}}
+/* 도감 */
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.pcard{position:relative;aspect-ratio:3/4}
+.pcard .frame{position:absolute;inset:0;width:100%;height:100%}
+.pcard .who2{position:absolute;left:14%;top:12%;height:62%;width:72%;object-fit:contain}
+.pcard .relicpic{position:absolute;left:24%;top:18%;width:52%}
+.pcard.locked .who2,.pcard.locked .relicpic{filter:brightness(0) opacity(.55)}
+.pcard .nm{position:absolute;left:0;right:0;bottom:6.5%;text-align:center;font:clamp(15px,1.8vw,19px) Jua,sans-serif;color:#fff;text-shadow:0 2px 0 #000}
+.dexinfo{font-size:14px;margin-top:6px}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+@keyframes bob{from{transform:scaleX(var(--f,1)) translateY(0)}to{transform:scaleX(var(--f,1)) translateY(-7%)}}
+@keyframes wave{from{transform:translate(-50%,-90%) rotate(-3deg)}to{transform:translate(-50%,-90%) rotate(3deg)}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}to{transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:699px){.home-hero{grid-template-columns:minmax(0,1fr)}.cover{height:35vh;min-height:200px}.mission{padding:16px}}
+@media(max-width:860px){.scene,.quiz,.play{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.kids{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.path{grid-template-columns:minmax(0,1fr)}.top h1{font-size:20px}.tabs a{padding:5px 10px;font-size:16px}.stage{aspect-ratio:4/3}.stage.play-stage{aspect-ratio:16/9;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));border-radius:0;border-left:0;border-right:0}.spot{width:34px;height:34px}.spot span{font-size:12px}.joy{width:112px;height:112px}.bubble{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.spot::after,.walker.walking img,.npc.wave,.relic,.target{animation:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>가족 공부 · 한국사</h1>
+  <nav class="tabs"><a href="#home" data-r="home">홈</a><a href="#map" data-r="map">1장 지도</a><a href="#game" data-r="game">놀이</a><a href="#dex" data-r="dex">인물 도감</a></nav>
+  <button class="snd" id="snd" type="button"></button>
+</div></header>
+<main id="view" class="wrap"><p class="muted" style="padding:40px 0">불러오는 중…</p></main>
+
+<script>
+{
+const A = 'assets/hanguksa/ch01/';
+const D = 'data/history/';
+const SFX = (() => {
+  let ac = null, master = null, on = true;
+  try { on = localStorage.getItem('fs-sound') !== 'off'; } catch {}
+  const init = () => {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    ac = new C(); master = ac.createGain(); master.gain.value = 0.16; master.connect(ac.destination);
+  };
+  ['pointerdown', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, init, { passive: true }));
+  const tone = (f, t0, dur, type = 'sine', vol = 1, f2) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.03);
+  };
+  const hiss = (t0, dur, freq, vol) => {
+    const n = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = freq; g.gain.value = vol;
+    src.connect(bp); bp.connect(g); g.connect(master); src.start(t0);
+  };
+  const S = {
+    tap: t => tone(700, t, 0.05, 'sine', 0.3, 520),
+    next: t => tone(520, t, 0.07, 'triangle', 0.3, 660),
+    pop: t => tone(380, t, 0.09, 'sine', 0.55, 820),
+    correct: t => [523, 659, 784].forEach((f, i) => tone(f, t + i * 0.08, 0.16, 'triangle', 0.5)),
+    think: t => { tone(392, t, 0.22, 'sine', 0.3); tone(349, t + 0.14, 0.3, 'sine', 0.26); },
+    piece: t => [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * 0.07, 0.24, 'triangle', 0.36)),
+    quest: t => [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.1, i === 3 ? 0.36 : 0.14, 'triangle', 0.45)),
+    relic: t => [1319, 1568, 1976, 2637, 1976].forEach((f, i) => tone(f, t + i * 0.05, 0.26, 'sine', 0.22)),
+    catch: t => tone(440, t, 0.1, 'sine', 0.5, 880),
+    attack: t => { tone(110, t, 0.18, 'sine', 0.55, 70); tone(110, t + 0.24, 0.18, 'sine', 0.45, 70); },
+    defend: t => { hiss(t, 0.28, 2600, 0.5); tone(260, t + 0.05, 0.14, 'triangle', 0.35, 520); },
+    clear: t => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, t + i * 0.11, 0.22, 'triangle', 0.45)),
+  };
+  return {
+    play(n) { if (!on) return; init(); if (!ac || !S[n]) return; try { S[n](ac.currentTime + 0.01); } catch {} },
+    get on() { return on; },
+    set(v) { on = v; try { localStorage.setItem('fs-sound', v ? 'on' : 'off'); } catch {} },
+  };
+})();
+const SCRIPTED = ['S1-1', 'S1-2', 'S1-3', 'S1-4', 'S1-5', 'S1-6'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const NUM = ['①','②','③','④','⑤'];
+const SCENE_ART = {
+  'S1-1': { bg: 'bg_ch01_paleolithic', chars: ['char_paleolithic_hunter'] },
+  'S1-2': { bg: 'bg_ch01_neolithic', chars: ['char_neolithic_villager'] },
+  'S1-3': { bg: 'bg_ch01_bronze', chars: ['char_bronze_chief'] },
+  'S1-4': { bg: 'bg_ch01_bronze', chars: [] },
+  'S1-5': { bg: 'bg_ch01_gojoseon', chars: ['char_dangun'] },
+  'S1-6': { bg: 'bg_ch01_siege', chars: ['char_wiman', 'char_ugeo'] },
+};
+const PEOPLE_ART = { 'P-dangun': 'char_dangun', 'P-wiman': 'char_wiman', 'P-ugeo': 'char_ugeo' };
+const ERA_PEOPLE = [
+  { name: '구석기 사냥꾼', art: 'char_paleolithic_hunter', fact: 'F03', scene: 'S1-1' },
+  { name: '신석기 마을 사람', art: 'char_neolithic_villager', fact: 'F06', scene: 'S1-2' },
+  { name: '청동기 족장', art: 'char_bronze_chief', fact: 'F12', scene: 'S1-3' },
+];
+// 소품 그림(단순하게 직접 그림 — 유물 사진 아님)
+const ICON = {
+  spindle: '<svg viewBox="0 0 64 64"><line x1="32" y1="4" x2="32" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="24" ry="10" fill="#9c6b3f" stroke="#1b1f3b" stroke-width="3"/><ellipse cx="32" cy="38" rx="24" ry="8" fill="#c99560" stroke="#1b1f3b" stroke-width="3"/><circle cx="32" cy="38" r="4" fill="#6b4a2b"/></svg>',
+  millet: '<svg viewBox="0 0 64 64"><path d="M14 62C18 44 26 24 40 14" stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#f2b631" stroke="#1b1f3b" stroke-width="1.6">' + [[40,14],[45,17],[48,22],[50,27],[51,33],[51,39],[50,45],[44,20],[47,26],[48,32],[48,38]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.2"/>`).join('') + '</g></svg>',
+  stone: '<svg viewBox="0 0 64 64"><path d="M10 40C8 28 20 16 34 14c14-2 22 8 20 20-2 12-14 18-26 18S12 50 10 40z" fill="#8d96a8" stroke="#1b1f3b" stroke-width="3"/><path id="shine" d="M22 26c6-6 16-8 24-4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/></svg>',
+  handaxe: '<svg viewBox="0 0 64 64"><path d="M32 4C44 16 52 34 50 46c-2 10-10 14-18 14s-16-4-18-14C12 34 20 16 32 4z" fill="#9aa3b5" stroke="#1b1f3b" stroke-width="3"/><path d="M24 26l8 6 8-8M20 40l12 4 12-6" stroke="#6c7488" stroke-width="2.5" fill="none"/></svg>',
+  berry: '<svg viewBox="0 0 64 64"><path d="M32 6v14" stroke="#3f8f3a" stroke-width="4" stroke-linecap="round"/><path d="M32 12c8-6 16-4 18 0-6 4-12 4-18 0z" fill="#58b84f" stroke="#1b1f3b" stroke-width="2"/><g fill="#e0455b" stroke="#1b1f3b" stroke-width="2.5"><circle cx="24" cy="34" r="10"/><circle cx="42" cy="36" r="10"/><circle cx="33" cy="50" r="10"/></g></svg>',
+  paw: '<svg viewBox="0 0 64 64"><g fill="#6b4a2b" stroke="#1b1f3b" stroke-width="2.5"><path d="M20 14c4 0 7 6 6 14-1 6-6 6-9 2-3-5-2-16 3-16zM44 14c-4 0-7 6-6 14 1 6 6 6 9 2 3-5 2-16-3-16z"/><path d="M22 40c3 0 6 6 5 13-1 5-5 5-8 2-2-5-1-15 3-15zM42 40c-3 0-6 6-5 13 1 5 5 5 8 2 2-5 1-15-3-15z"/></g></svg>',
+  flag: '<svg viewBox="0 0 64 64"><path d="M18 60V6" stroke="#1b1f3b" stroke-width="5" stroke-linecap="round"/><path d="M20 8h30l-8 10 8 10H20z" fill="#f2b631" stroke="#1b1f3b" stroke-width="3"/></svg>',
+  sickle: '<svg viewBox="0 0 64 64"><path d="M6 30c8-14 44-14 52 0-6 8-46 8-52 0z" fill="#8d96a8" stroke="#1b1f3b" stroke-width="3"/><circle cx="24" cy="28" r="2.5" fill="#1b1f3b"/><circle cx="40" cy="28" r="2.5" fill="#1b1f3b"/></svg>',
+  dagger: '<svg viewBox="0 0 64 64"><path d="M32 4c4 8 2 14 6 20 4 6 2 14-2 18h-8c-4-4-6-12-2-18 4-6 2-12 6-20z" fill="#e0b24a" stroke="#1b1f3b" stroke-width="3"/><rect x="26" y="42" width="12" height="18" rx="3" fill="#8a6a3a" stroke="#1b1f3b" stroke-width="3"/></svg>',
+  slimdagger: '<svg viewBox="0 0 64 64"><path d="M32 3l5 38h-10z" fill="#e0b24a" stroke="#1b1f3b" stroke-width="3"/><rect x="26" y="41" width="12" height="19" rx="3" fill="#8a6a3a" stroke="#1b1f3b" stroke-width="3"/></svg>',
+  coin: '<svg viewBox="0 0 64 64"><path d="M14 10h36l-4 12H18z" fill="#7d8f6a" stroke="#1b1f3b" stroke-width="3"/><path d="M22 22h20v30l-10 6-10-6z" fill="#93a67d" stroke="#1b1f3b" stroke-width="3"/><circle cx="32" cy="16" r="3" fill="#1b1f3b"/></svg>',
+  brush: '<svg viewBox="0 0 64 64"><path d="M40 6l8 4-20 40-8-4z" fill="#8a6a3a" stroke="#1b1f3b" stroke-width="3"/><path d="M20 46l8 4-6 10c-4 0-6-2-6-6z" fill="#2b2b2b" stroke="#1b1f3b" stroke-width="3"/></svg>',
+  hoe: '<svg viewBox="0 0 64 64"><path d="M14 58L46 14" stroke="#8a6a3a" stroke-width="6" stroke-linecap="round"/><path d="M40 8h18v12l-8 4-10-8z" fill="#5d6577" stroke="#1b1f3b" stroke-width="3"/></svg>',
+  bundle: '<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="36" rx="6" fill="#c99560" stroke="#1b1f3b" stroke-width="3"/><path d="M10 30h44M32 18v36" stroke="#6b4a2b" stroke-width="4"/></svg>',
+  bundle2: '<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="36" rx="6" fill="#7aa6d8" stroke="#1b1f3b" stroke-width="3"/><path d="M10 30h44M32 18v36" stroke="#2346b8" stroke-width="4"/></svg>',
+  piece: '<svg viewBox="0 0 120 120"><path d="M60 8l44 26v52L60 112 16 86V34z" fill="#f2b631" stroke="#1b1f3b" stroke-width="5"/><path d="M60 30l22 13v26L60 82 38 69V43z" fill="#fff6d8" stroke="#1b1f3b" stroke-width="4"/><path d="M52 50h16M52 58h16M52 66h10" stroke="#2346b8" stroke-width="4" stroke-linecap="round"/></svg>',
+};
+const SAMPLE = { done: ['S1-1', 'S1-3'], answers: {}, flags: [], relics: [] };
+let st;
+try { st = JSON.parse(localStorage.getItem('fs-preview2') || 'null') || structuredClone(SAMPLE); } catch { st = structuredClone(SAMPLE); }
+st.relics ??= [];
+const save = () => { try { localStorage.setItem('fs-preview2', JSON.stringify(st)); } catch {} };
+
+let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS;
+const view = $('#view');
+async function load() {
+  const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+  [chapters, facts, questions, story] = await Promise.all([get(D + 'chapters.json'), get(D + 'ch01/facts.json'), get(D + 'ch01/questions.json'), get(D + 'ch01/story.json')]);
+  for (const id of SCRIPTED) SCRIPTS[id] = await get(`${D}ch01/scripts/${id}.json`);
+  MG = await get(D + 'ch01/minigame.json');
+  BOSS = await get(D + 'ch01/boss.json');
+  F = Object.fromEntries(facts.map(f => [f.id, f]));
+}
+const img = n => A + n + '.png';
+const bg = n => A + n + '.jpg';
+const FACE = { proud: 'char_guide_haechi_proud', surprised: 'char_guide_haechi_surprised', thinking: 'char_guide_haechi_thinking' };
+const haechiArt = m => FACE[m] || 'char_guide_haechi';
+
+/* ───────── 홈 ───────── */
+function home() {
+  const total = story.scenes.length, done = st.done.length;
+  const pct = Math.round((done / total) * 100);
+  const next = story.scenes.find(s => !st.done.includes(s.id)) || story.scenes[0];
+  return `
+  <section class="home-hero">
+    <figure class="cover"><img class="cover-bg" src="${bg('bg_ch01_cover')}" alt=""><img class="cover-guide" src="${img('char_guide_haechi')}" alt="안내자 해치"><span class="tag">가족 공용</span></figure>
+    <div class="card mission">
+      <p class="muted" style="margin:0">이번 주 미션 · 한국사 1장</p>
+      <h2>${esc(chapters[0].title)}</h2>
+      <div><div class="row"><b>미션 달성 ${pct}%</b><span class="spacer"></span><span class="muted">장면 ${done}/${total} · 숨은 유물 ${st.relics.length}</span></div>
+      <div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+      <div class="week">${['월','화','목','금'].map((d, i) => `<div class="day ${i < 1 ? 'done' : i === 1 ? 'today' : ''}">${d}<span>${i < 1 ? '완료' : i === 1 ? '오늘' : '·'}</span></div>`).join('')}</div>
+      <div class="row mbtns"><a class="btn" href="#scene-${next.id.toLowerCase()}">이어서: ${esc(SCRIPTS[next.id] ? SCRIPTS[next.id].title : next.title)}</a><a class="btn white small" href="#map">1장 지도</a><a class="btn white small" href="#game">놀이 ${Math.max(0, st.done.length - (st.plays || 0))}판</a></div>
+      <p class="muted" style="margin:0">토요일엔 가족 퀴즈가 열려요!</p>
+    </div>
+  </section>
+  <section>
+    <h2 style="font-size:28px;margin-bottom:14px">각자 공부</h2>
+    <div class="kids">${[['첫째','고1 · 시험 대비'],['둘째','중1~3 · 시험 대비'],['셋째','초5~6 · 기초 개념']].map(([n, m]) => `
+      <div class="card kid"><h3>${n}</h3><p class="muted" style="margin:2px 0 0">${m}</p><div class="chips">${['국어','사회','과학'].map(s => `<span class="chip">${s} 준비 중</span>`).join('')}</div></div>`).join('')}</div>
+  </section>`;
+}
+
+/* ───────── 지도 ───────── */
+function map() {
+  return `
+  <section>
+    <div class="chapters">${chapters.map(c => `<div class="chap ${c.chapter === 1 ? 'on' : ''}" title="${esc(c.title)}${c.chapter === 1 ? '' : ' (아직 잠김)'}">${c.chapter}</div>`).join('')}</div>
+    <h2 style="font-size:clamp(30px,4vw,42px)">1장 ${esc(chapters[0].title)}</h2>
+    <p class="muted" style="margin:4px 0 18px">장면마다 해치를 움직여 인물을 만나고, 퀘스트를 하고, 이야기 조각을 모아요.</p>
+    <div class="path">${story.scenes.map((s, i) => {
+      const art = SCENE_ART[s.id] || {};
+      const ch = art.chars && art.chars[0];
+      const on = SCRIPTED.includes(s.id);
+      return `<a class="card stop ${st.done.includes(s.id) ? 'done' : ''}" href="#scene-${s.id.toLowerCase()}">
+        <div class="pic" style="background-image:url(${bg(art.bg)})"><img src="${img(ch || 'char_guide_haechi_thinking')}" alt=""></div>
+        ${on ? '<span class="new">탐험</span>' : ''}
+        <div class="t"><span class="num">${st.done.includes(s.id) ? '✓' : i + 1}</span><div><h3>${esc(on ? SCRIPTS[s.id].title : s.title)}</h3><span class="muted">${esc(s.summary)}</span></div></div></a>`;
+    }).join('')}
+      <a class="card stop" href="#boss"><div class="pic" style="background-image:url(${bg('bg_ch01_siege')})"><img src="${img('char_ugeo')}" alt=""></div><span class="new">보스</span>
+        <div class="t"><span class="num">★</span><div><h3>${esc(BOSS.title)}</h3><span class="muted">장 끝 보스전 · ${st.bossBest ? `최고 ${st.bossBest}/${BOSS.waves}` : '1장 이야기 전체에서 출제'}</span></div></div></a></div>
+  </section>`;
+}
+
+/* ───────── 예전 방식 장면(대본 쓰기 전) ───────── */
+let step = 0;
+function oldScene(sc) {
+  const art = SCENE_ART[sc.id] || { chars: [] };
+  const ls = sc.facts.map(id => F[id]).filter(f => f && (f.status === 'verified' || f.status === 'single'));
+  step = Math.min(step, ls.length - 1);
+  const f = ls[step], last = step === ls.length - 1;
+  return `
+  <div class="banner" style="margin-top:22px">이 장면은 아직 사실을 읽어 주는 예전 방식이에요. 신석기 장면처럼 탐험 이야기로 바꿀 예정이에요.</div>
+  <section class="scene" style="padding-top:0">
+    <div class="stage" style="background-image:url(${bg(art.bg)})"><span class="tag">${esc(sc.title)}</span>${art.chars.map((c, i) => `<img class="hero ${i ? 'two' : ''}" src="${img(c)}" alt="">`).join('')}<img class="guide" src="${img('char_guide_haechi')}" alt=""></div>
+    <div><div class="card bubble"><div class="row"><span class="who">해치</span><span class="spacer"></span><div class="dots">${ls.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div></div><p>${esc(f.text)}.</p></div>
+      <div class="row" style="margin-top:18px"><button class="btn white small" id="prev" ${step === 0 ? 'disabled' : ''}>이전</button><span class="spacer"></span>
+      ${last ? `<a class="btn" href="#quiz-${sc.questions[0].toLowerCase()}">문제 풀기</a>` : '<button class="btn blue" id="next">다음</button>'}</div></div>
+  </section>`;
+}
+
+/* ───────── 탐험 장면 (대본 scripts/<장면>.json) ───────── */
+let play = null;
+function stopPlay() {
+  if (!play) return;
+  cancelAnimationFrame(play.raf);
+  if (play.ro) play.ro.disconnect();
+  if (play.stop) play.stop();
+  window.removeEventListener('keydown', play.kd); window.removeEventListener('keyup', play.ku);
+  play = null;
+}
+function castPos(S, k) { return S.explore.meet && S.explore.meet.who === k ? S.explore.meet : S.cast[k].at; }
+function playShell(sc, S) {
+  const npcs = Object.keys(S.cast).filter(k => k !== 'haechi' && castPos(S, k));
+  return `
+  <section class="play">
+    <div>
+      <div class="steps">${['탐험', '대화', '퀘스트', '다시 맞추기', '문제'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
+      <div class="stage play-stage" id="pst" style="background-image:url(${bg(S.explore.bg || SCENE_ART[sc.id].bg)})">
+        <span class="tag">${esc(S.title)}</span><span class="note">인물은 상상해서 그렸어요</span>
+        ${S.explore.spots.map(s => `<button class="spot" data-spot="${esc(s.id)}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.label)}"><span>${esc(s.label)}</span></button>`).join('')}
+        ${(S.explore.hidden || []).map(h => `<div class="relic" data-relic="${esc(h.id)}" style="left:${h.x}%;top:${h.y}%" hidden>${ICON[h.icon] || ''}</div>`).join('')}
+        ${npcs.map(k => { const at = castPos(S, k); return `<img class="npc" data-cast="${k}" src="${img(S.cast[k].art)}" style="left:${at.x}%;top:${at.y}%" alt="${esc(S.cast[k].name)}" hidden>`; }).join('')}
+        <div class="walker" id="walker"><div class="carry" id="carry"></div><img src="${img('char_guide_haechi')}" alt="해치"></div>
+        <div id="targets"></div>
+      </div>
+    </div>
+    <div id="panel"></div>
+  </section>`;
+}
+
+function startPlay(sc, S) {
+  stopPlay();
+  const stage = $('#pst'), walker = $('#walker'), wimg = walker.querySelector('img'), panel = $('#panel');
+  const meet = S.explore.meet || null;
+  const npcKey = meet ? meet.who : null;
+  const npc = npcKey ? stage.querySelector(`[data-cast="${npcKey}"]`) : null;
+  const carryEl = $('#carry');
+  const setCarry = icon => { carryEl.innerHTML = icon ? ICON[icon] || '' : ''; };
+  const p = play = { x: S.explore.start.x, y: S.explore.start.y, tx: null, auto: null, keys: {}, jx: 0, jy: 0, seen: new Set(), found: new Set(), mode: 'move', near: null, last: performance.now(), raf: 0, face: 1, task: 0, r: 0 };
+  const U = (a, b) => Math.hypot((a.x - b.x) * 16, (a.y - b.y) * 9); // 화면 비율을 맞춘 거리
+  const place = () => { walker.style.left = p.x + '%'; walker.style.top = p.y + '%'; walker.style.zIndex = 4; walker.style.setProperty('--f', p.face); };
+  const setStep = i => document.querySelectorAll('.steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
+  const face = m => { wimg.src = img(haechiArt(m)); };
+
+  function say(lines, then) {
+    p.mode = 'say'; walker.classList.remove('walking');
+    let i = 0;
+    const show = () => {
+      const l = lines[i], who = S.cast[l.who];
+      if (l.who === 'haechi') face(l.mood);
+      if (l.bg) { stage.style.backgroundImage = `url(${bg(l.bg)})`; stage.querySelectorAll('[data-cast]').forEach(x => { if (x.dataset.cast !== l.who) x.hidden = true; }); }
+      const el = stage.querySelector(`[data-cast="${l.who}"]`);
+      if (el && el.hidden) el.hidden = false;
+      const key = `${S.scene}|${l.text.slice(0, 16)}`;
+      panel.innerHTML = `<div class="card bubble">
+        <div class="row"><img class="ava" src="${img(l.who === 'haechi' ? haechiArt(l.mood) : who.art)}" alt=""><div><div class="who">${esc(who.name)}</div>${who.role ? `<div class="muted">${esc(who.role)}</div>` : ''}</div><span class="spacer"></span><span class="muted">${i + 1}/${lines.length}</span></div>
+        <p>${esc(l.text)}</p>
+        <div class="row"><button class="link" data-flag="${esc(key)}">${st.flags.includes(key) ? '이상해요 표시함' : '이상해요'}</button><span class="spacer"></span><button class="btn blue" id="sayNext">${i < lines.length - 1 ? '다음' : '좋아!'}</button></div></div>`;
+      $('#sayNext').onclick = () => { i++; if (i < lines.length) show(); else { face(); then(); } };
+      $('#sayNext').focus({ preventScroll: true });
+    };
+    show();
+  }
+
+  /* 1. 탐험 */
+  function toMove() {
+    p.mode = 'move';
+    const n = S.explore.spots.length, h = (S.explore.hidden || []).length;
+    const goal = p.seen.size < n ? '반짝이는 곳으로 해치를 데려가 살펴보세요.' : npcKey ? `${S.cast[npcKey].name}에게 다가가 말을 걸어 보세요.` : '';
+    panel.innerHTML = `<div class="card ctrl"><b class="jua" style="font-size:20px">${goal}</b>
+      <div class="row ctrls"><div class="joy" id="joy" aria-label="조이스틱"><i id="knob"></i></div><span class="spacer"></span><button class="btn act" id="act" disabled>가까이 가요</button></div>
+      <p class="muted" style="margin:0">둘러본 곳 ${p.seen.size}/${n} · 숨은 유물 ${p.found.size}/${h}<br>조이스틱·방향키로 움직이거나, 맵을 눌러 그곳으로 걸어가요.</p></div>`;
+    bindJoy(); updateAct();
+  }
+  function bindJoy() {
+    const joy = $('#joy'), knob = $('#knob');
+    let id = null;
+    const move = e => {
+      const r = joy.getBoundingClientRect(), R = r.width / 2;
+      let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R;
+      const m = Math.hypot(dx, dy), lim = R - 20;
+      if (m > lim) { dx *= lim / m; dy *= lim / m; }
+      knob.style.transform = `translate(${dx}px,${dy}px)`;
+      p.jx = dx / lim; p.jy = dy / lim; p.tx = null;
+    };
+    const end = () => { id = null; p.jx = p.jy = 0; knob.style.transform = ''; };
+    joy.onpointerdown = e => { id = e.pointerId; joy.setPointerCapture(id); move(e); };
+    joy.onpointermove = e => { if (e.pointerId === id) move(e); };
+    joy.onpointerup = joy.onpointercancel = end;
+  }
+  function nearest() {
+    if (npc && !npc.hidden && U(p, meet) < 170) return { type: 'npc' };
+    for (const s of S.explore.spots) if (!p.seen.has(s.id) && U(p, s) < 140) return { type: 'spot', s };
+    return null;
+  }
+  function updateAct() {
+    const b = $('#act'); if (!b) return;
+    const n = p.near;
+    b.disabled = !n;
+    b.textContent = !n ? '가까이 가요' : n.type === 'npc' ? '말 걸기' : `살펴보기`;
+  }
+  function act() {
+    const n = p.near;
+    if (!n || p.mode !== 'move') return;
+    p.auto = null; p.tx = null;
+    if (n.type === 'spot') {
+      p.seen.add(n.s.id);
+      stage.querySelector(`[data-spot="${n.s.id}"]`).classList.add('seen');
+      say([n.s.line], () => {
+        if (p.seen.size === S.explore.spots.length) {
+          if (npc && npc.hidden) { npc.hidden = false; npc.classList.add('wave'); say([S.explore.allSeen], toMove); }
+          else if (!npc) say([S.explore.allSeen], () => { setStep(1); say(S.dialogue, startQuest); });
+          else toMove();
+        } else toMove();
+      });
+    } else { npc.classList.remove('wave'); setStep(1); say(S.dialogue, startQuest); }
+  }
+  /* 걸어가는 퀘스트: 순서대로 가기·가져다주기·나르기·숨은 물건 찾기 */
+  function walkMarkers() {
+    const w = p.walk, t = w.t;
+    $('#targets').innerHTML = t.points.map((pt, i) => {
+      const got = w.got.has(i), cur = t.ordered ? i === w.i : !got;
+      if (t.hidden) return got ? `<div class="relic" style="left:${pt.x}%;top:${pt.y}%;width:8%">${ICON[pt.icon] || ''}</div>` : '';
+      if (!cur) return '';
+      return `<div class="mark" style="left:${pt.x}%;top:${pt.y}%"><div class="mi">${ICON[pt.icon] || ICON.flag}</div><span>${esc(pt.label)}</span></div>`;
+    }).join('');
+  }
+  function walkPanel() {
+    const w = p.walk, t = w.t, done = t.ordered ? w.i : w.got.size;
+    const cur = t.ordered && t.points[w.i];
+    panel.innerHTML = `<div class="card ctrl"><b class="jua" style="font-size:22px">퀘스트: ${esc(S.quest.title)}</b>${checklist()}
+      <b class="jua" style="font-size:19px">${t.hidden ? '반짝이는 땅을 찾아 걸어 다녀요' : `${esc(cur ? cur.label : '')}(으)로 가요`}</b>
+      <div class="row ctrls"><div class="joy" id="joy" aria-label="조이스틱"><i id="knob"></i></div><span class="spacer"></span><span class="count">${done} / ${t.points.length}</span></div>
+      <p class="muted" style="margin:0">조이스틱·방향키로 움직이거나, 맵을 눌러 그곳으로 걸어가요.</p></div>`;
+    bindJoy();
+  }
+  function runWalk(t) { p.mode = 'move'; p.walk = { t, i: 0, got: new Set() }; walkMarkers(); walkPanel(); }
+  function walkReach(i) {
+    const w = p.walk, pt = w.t.points[i];
+    SFX.play(w.t.hidden ? 'relic' : 'pop'); w.got.add(i); if (w.t.ordered) w.i++;
+    if (pt.drop) setCarry(null);
+    if (pt.carry) setCarry(pt.carry);
+    walkMarkers();
+    const cont = () => {
+      const all = w.t.ordered ? w.i >= w.t.points.length : w.got.size >= w.t.points.length;
+      if (all) { const t = w.t; p.walk = null; setCarry(null); taskDone(t); }
+      else { p.mode = 'move'; walkPanel(); }
+    };
+    if (pt.line) say([pt.line], cont); else cont();
+  }
+  function walkCheck() {
+    const w = p.walk, pts = w.t.points;
+    if (w.t.ordered) { const pt = pts[w.i]; if (pt && U(p, pt) < 120) { p.tx = null; walkReach(w.i); } }
+    else for (let i = 0; i < pts.length; i++) if (!w.got.has(i) && U(p, pts[i]) < 110) { p.tx = null; walkReach(i); break; }
+  }
+  function tick(t) {
+    const dt = Math.min(0.05, (t - p.last) / 1000); p.last = t;
+    if (p.mode === 'move') {
+      let vx = (p.keys.r ? 1 : 0) - (p.keys.l ? 1 : 0) + p.jx, vy = (p.keys.d ? 1 : 0) - (p.keys.u ? 1 : 0) + p.jy;
+      if (vx || vy) p.tx = null;
+      else if (p.tx) { const dx = (p.tx.x - p.x) * 16, dy = (p.tx.y - p.y) * 9, d = Math.hypot(dx, dy); if (d < 12) p.tx = null; else { vx = dx / d; vy = dy / d; } }
+      const m = Math.hypot(vx, vy); if (m > 1) { vx /= m; vy /= m; }
+      const moving = m > 0.05;
+      walker.classList.toggle('walking', moving);
+      if (moving) {
+        p.x = Math.min(96, Math.max(4, p.x + vx * 24 * dt));
+        p.y = Math.min(97, Math.max(24, p.y + vy * 24 * dt * 16 / 9));
+        if (Math.abs(vx) > 0.1) p.face = vx < 0 ? -1 : 1;
+        place();
+      }
+      if (p.walk) { walkCheck(); p.raf = requestAnimationFrame(tick); return; }
+      for (const h of S.explore.hidden || []) if (!p.found.has(h.id) && U(p, h) < 110) {
+        p.found.add(h.id);
+        stage.querySelector(`[data-relic="${h.id}"]`).hidden = false;
+        SFX.play('relic');
+        if (!st.relics.includes(h.id)) { st.relics.push(h.id); save(); }
+        say([h.line], toMove);
+      }
+      const n = nearest();
+      if (JSON.stringify(n) !== JSON.stringify(p.near)) { p.near = n; updateAct(); }
+      if (n && p.auto && !p.tx && (p.auto === 'npc' ? n.type === 'npc' : n.s && n.s.id === p.auto)) act();
+    }
+    p.raf = requestAnimationFrame(tick);
+  }
+  stage.addEventListener('pointerdown', e => {
+    if (p.mode === 'tap') return;
+    if (p.mode !== 'move') return;
+    const r = stage.getBoundingClientRect();
+    const spot = e.target.closest('[data-spot]');
+    const sp = spot && S.explore.spots.find(s => s.id === spot.dataset.spot);
+    if (sp) { p.tx = { x: sp.x, y: Math.max(24, sp.y + 6) }; p.auto = p.seen.has(sp.id) ? null : sp.id; return; }
+    const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    if (!p.walk && npc && !npc.hidden && U({ x, y: y + 20 }, meet) < 160) { p.tx = { x: meet.x + 10, y: meet.y }; p.auto = 'npc'; return; }
+    p.tx = { x, y: Math.max(24, y + 8) }; p.auto = null;
+  });
+  panel.addEventListener('click', e => { if (e.target.id === 'act') act(); });
+  const KEY = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', a: 'l', d: 'r', w: 'u', s: 'd' };
+  p.kd = e => {
+    if (p.mode === 'move' && KEY[e.key]) { p.keys[KEY[e.key]] = true; e.preventDefault(); }
+    if (p.mode === 'move' && (e.key === ' ' || e.key === 'Enter') && p.near) { e.preventDefault(); act(); }
+  };
+  p.ku = e => { if (KEY[e.key]) p.keys[KEY[e.key]] = false; };
+  window.addEventListener('keydown', p.kd); window.addEventListener('keyup', p.ku);
+
+  /* 2·3. 대화 → 퀘스트 */
+  const checklist = () => `<ul class="checklist">${S.quest.tasks.map((t, i) => `<li class="${i < p.task ? 'ok' : i === p.task ? 'now' : ''}"><b>${i < p.task ? '✓' : i + 1}</b>${esc(t.label)}</li>`).join('')}</ul>`;
+  function startQuest() { setStep(2); p.task = 0; nextTask(); }
+  function nextTask() {
+    const t = S.quest.tasks[p.task];
+    if (!t) { say(S.quest.finish, startRecall); return; }
+    say([].concat(t.ask), () => runTask(t));
+  }
+  function taskDone(t) { SFX.play('quest'); $('#targets').innerHTML = ''; p.task++; face('proud'); say([t.done], nextTask); }
+  function runTask(t) {
+    p.mode = 'task';
+    const head = `<b class="jua" style="font-size:22px">퀘스트: ${esc(S.quest.title)}</b>${checklist()}`;
+    if (t.kind === 'tap') {
+      let n = 0;
+      $('#targets').innerHTML = t.targets.map(([x, y], i) => `<button class="target" data-t="${i}" style="left:${x}%;top:${y}%" aria-label="${esc(t.label)}">${ICON[t.icon || 'millet']}</button>`).join('');
+      const draw = () => { panel.innerHTML = `<div class="card ctrl">${head}<p class="count">${esc(t.label)} ${n} / ${t.goal}</p><p class="muted" style="margin:0;text-align:center">맵에서 반짝이는 것을 눌러요</p></div>`; };
+      draw();
+      $('#targets').onclick = e => { const b = e.target.closest('.target'); if (!b) return; SFX.play('pop'); b.remove(); n++; draw(); if (n >= t.goal) taskDone(t); };
+    } else if (t.kind === 'choose') {
+      const draw = tried => {
+        panel.innerHTML = `<div class="card ctrl">${head}${t.options.map((o, i) => `<button class="opt ${tried.includes(i) ? 'tried' : ''}" data-o="${i}" ${tried.includes(i) ? 'disabled' : ''}>${esc(o.text)}</button>`).join('')}</div>`;
+        panel.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+          const o = t.options[+b.dataset.o];
+          if (o.ok) taskDone(t); else SFX.play('think'), say([o.reply], () => { p.mode = 'task'; draw([...tried, +b.dataset.o]); });
+        });
+      };
+      draw([]);
+    } else if (t.kind === 'repeat') {
+      let n = 0;
+      const draw = () => {
+        const deg = n * 60, w = Math.round(n / t.goal * 120);
+        const f = n / t.goal;
+        const pic = t.visual === 'spindle' ? `<div class="spin" style="transform:rotate(${deg}deg)">${ICON.spindle}</div><span class="thread" style="width:${w}px"></span>`
+          : t.visual === 'chip' ? `<div class="spin" style="transform:rotate(${n % 2 ? -6 : 6}deg)"><svg viewBox="0 0 64 64"><path d="M32 ${4 + (1 - f) * 10}C${44 + (1 - f) * 8} 16 52 34 50 46c-2 10-10 14-18 14s-16-4-18-14C12 34 ${20 - (1 - f) * 8} 16 32 ${4 + (1 - f) * 10}z" fill="#9aa3b5" stroke="#1b1f3b" stroke-width="3"/>${Array.from({ length: n }, (_, i) => `<path d="M${22 + (i % 3) * 8} ${24 + Math.floor(i / 3) * 14}l6 4" stroke="#6c7488" stroke-width="2.5"/>`).join('')}</svg></div>`
+          : t.visual === 'dolmen' ? `<svg viewBox="0 0 120 120" style="width:130px"><rect x="22" y="70" width="16" height="40" fill="#8d96a8" stroke="#1b1f3b" stroke-width="3"/><rect x="82" y="70" width="16" height="40" fill="#8d96a8" stroke="#1b1f3b" stroke-width="3"/><rect x="${-60 + f * 74}" y="${54 + (1 - f) * 40}" width="92" height="18" rx="6" fill="#a7afbf" stroke="#1b1f3b" stroke-width="3"/></svg>`
+          : t.visual === 'wall' ? `<svg viewBox="0 0 120 120" style="width:130px">${Array.from({ length: n }, (_, i) => `<rect x="${12 + (i % 3) * 32 + (Math.floor(i / 3) % 2) * 16}" y="${92 - Math.floor(i / 3) * 22}" width="30" height="20" rx="3" fill="#b98a5a" stroke="#1b1f3b" stroke-width="3"/>`).join('')}</svg>`
+          : `<div class="spin">${ICON.stone.replace('opacity="0"', `opacity="${f.toFixed(2)}"`)}</div>`;
+        panel.innerHTML = `<div class="card ctrl">${head}<div class="big">${pic}</div><p class="count">${n} / ${t.goal}</p><div class="row" style="justify-content:center"><button class="btn act" id="rep">${esc(t.button)}</button></div></div>`;
+        $('#rep').onclick = () => { SFX.play('pop'); n++; if (n >= t.goal) { draw(); setTimeout(() => taskDone(t), 350); } else draw(); };
+      };
+      draw();
+    } else if (t.kind === 'walk') {
+      runWalk(t);
+    } else if (t.kind === 'match') {
+      const right = t.pairs.map((_, i) => i).sort((a, b) => ((a * 5 + 2) % 7) - ((b * 5 + 2) % 7));
+      const done = new Set();
+      let sel = null;
+      const draw = msg => {
+        panel.innerHTML = `<div class="card ctrl">${head}<p style="margin:0 0 8px">왼쪽을 고른 다음, 짝이 되는 오른쪽을 눌러요.</p>
+          <div class="match"><div>${t.pairs.map((pr, i) => `<button class="opt ${done.has(i) ? 'right' : sel === i ? 'sel' : ''}" data-l="${i}" ${done.has(i) ? 'disabled' : ''}>${esc(pr.left)}</button>`).join('')}</div>
+          <div>${right.map(i => `<button class="opt ${done.has(i) ? 'right' : ''}" data-r="${i}" ${done.has(i) ? 'disabled' : ''}>${esc(t.pairs[i].right)}</button>`).join('')}</div></div>
+          <div class="fb">${msg ? `<div class="row"><img class="ava" src="${img('char_guide_haechi_thinking')}" alt=""><b class="jua" style="font-size:18px">${esc(msg)}</b></div>` : ''}</div></div>`;
+        panel.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; draw(); });
+        panel.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+          if (sel == null) { draw('왼쪽에서 먼저 하나 골라 줘!'); return; }
+          if (+b.dataset.r === sel) { SFX.play('correct'); done.add(sel); sel = null; if (done.size === t.pairs.length) { draw(); setTimeout(() => taskDone(t), 400); } else draw(); }
+          else { sel = null; SFX.play('think'); draw('생각해 보자! 다른 짝을 찾아볼까?'); }
+        });
+      };
+      draw();
+    }
+  }
+
+  /* 4. 다시 맞추기 */
+  function startRecall() { setStep(3); p.r = 0; face(); showRecall(); }
+  function showRecall() {
+    const r = S.recall[p.r];
+    if (!r) { finish(); return; }
+    p.mode = 'recall';
+    const top = `<div class="row"><b class="jua" style="font-size:22px">다시 맞추기</b><span class="spacer"></span><span class="muted">${p.r + 1} / ${S.recall.length}</span></div>`;
+    const ok = msg => { SFX.play('correct'); face('proud'); panel.querySelector('.fb').innerHTML = `<div class="row" style="margin-top:6px"><img class="ava" src="${img('char_guide_haechi_proud')}" alt=""><b class="jua" style="font-size:20px;color:var(--green)">${esc(msg || '맞았어!')}</b><span class="spacer"></span><button class="btn blue" id="rnext">다음</button></div>`; $('#rnext').onclick = () => { p.r++; face(); showRecall(); }; };
+    const think = msg => { SFX.play('think'); face('thinking'); panel.querySelector('.fb').innerHTML = `<div class="row" style="margin-top:6px"><img class="ava" src="${img('char_guide_haechi_thinking')}" alt=""><b class="jua" style="font-size:19px">${esc(msg)}</b></div>`; };
+    if (r.kind === 'blank' || r.kind === 'who') {
+      const label = c => r.kind === 'who' ? `<img class="ava" style="width:44px;height:44px" src="${img(S.cast[c].art)}" alt="">${esc(S.cast[c].name)}` : esc(c);
+      const sentence = r.kind === 'blank' ? `<p style="font-size:20px;margin:10px 0 12px">${esc(r.text).replace('___', '<span class="blank" id="blank">?</span>')}</p>` : `<p class="muted" style="margin:8px 0 0">누가 한 말일까요?</p><div class="quote">“${esc(r.quote)}”</div>`;
+      panel.innerHTML = `<div class="card ctrl">${top}${sentence}${r.choices.map((c, i) => `<button class="opt" data-c="${i + 1}">${label(c)}</button>`).join('')}<div class="fb"></div></div>`;
+      panel.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+        if (+b.dataset.c === r.answer) {
+          b.classList.add('right'); panel.querySelectorAll('[data-c]').forEach(x => x.disabled = true);
+          if ($('#blank')) $('#blank').textContent = r.choices[r.answer - 1];
+          ok(r.explain);
+        } else { b.classList.add('tried'); b.disabled = true; think('생각해 보자! 이야기에서 무슨 일이 있었지?'); }
+      });
+    } else if (r.kind === 'order') {
+      const order = r.items.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % 5) - ((b * 7 + 3) % 5));
+      let picked = [];
+      const draw = () => {
+        panel.innerHTML = `<div class="card ctrl">${top}<p style="margin:8px 0 0">${esc(r.text)}</p><div class="seq">${picked.map((k, i) => `<span>${i + 1}. ${esc(r.items[k])}</span>`).join('') || '<span style="background:none;color:var(--sub)">여기에 순서대로 쌓여요</span>'}</div>
+          ${order.map(k => `<button class="opt ${picked.includes(k) ? 'tried' : ''}" data-k="${k}" ${picked.includes(k) ? 'disabled' : ''}>${esc(r.items[k])}</button>`).join('')}<div class="fb"></div></div>`;
+        panel.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+          picked.push(+b.dataset.k); draw();
+          if (picked.length === r.items.length) {
+            if (picked.every((k, i) => k === i)) { panel.querySelectorAll('[data-k]').forEach(x => x.disabled = true); ok('순서가 딱 맞아!'); }
+            else { think('생각해 보자! 처음부터 다시 맞춰 볼까?'); setTimeout(() => { picked = []; draw(); think('맨 처음엔 무슨 일이 있었지?'); }, 1400); }
+          }
+        });
+      };
+      draw();
+    }
+  }
+
+  /* 5. 이야기 조각 → 문제 */
+  function finish() {
+    setStep(4); p.mode = 'end'; face('proud'); SFX.play('piece');
+    panel.innerHTML = `<div class="card ctrl" style="text-align:center"><div class="piece">${ICON.piece}</div>
+      <h3 style="font-size:26px">이야기 조각을 모았어요!</h3><p style="margin:6px 0 14px">'${esc(S.title)}' 조각이 해치의 모래시계에 들어갔어요. 마지막으로 시험형 문제로 확인해 볼까요?</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="#quiz-${S.questions[0].toLowerCase()}">시험형 문제 풀기</a><button class="btn white small" id="again">처음부터 다시</button></div></div>`;
+    $('#again').onclick = () => { render(); };
+  }
+
+  place(); setStep(0);
+  say([S.explore.intro], toMove);
+  p.raf = requestAnimationFrame(tick);
+}
+
+/* ───────── 놀이: 이야기 조각 받아먹기 ───────── */
+function gameView() {
+  const tickets = Math.max(0, st.done.length - (st.plays || 0));
+  return `
+  <section>
+    <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h2 style="font-size:clamp(28px,4vw,38px)">${esc(MG.title)}</h2>
+      <p class="muted" style="margin:4px 0 0">떨어지는 이야기 조각을 일어난 순서대로 받아요. ${esc(MG.rule)}</p></div><span class="spacer"></span><span class="chip jua" id="tickets" style="font-size:18px">남은 판 ${tickets}</span></div>
+    ${tickets > 0 ? `<div class="gbox"><div class="ghud card" id="ghud"></div>
+      <div class="gstage" id="gstage"><canvas id="gc"></canvas><div class="gover" id="gover"></div></div>
+      <div class="row gctl"><button class="btn white" id="gl" aria-label="왼쪽으로">◀</button><span class="spacer"></span><span class="muted">끌거나 ◀ ▶ · 방향키</span><span class="spacer"></span><button class="btn white" id="gr" aria-label="오른쪽으로">▶</button></div></div>`
+    : `<div class="card ctrl" style="text-align:center"><img src="${img('char_guide_haechi_thinking')}" alt="" style="width:120px"><h3 style="font-size:24px">남은 판이 없어요</h3><p>장면을 하나 끝내면 한 판이 생겨요.</p><a class="btn" href="#map">1장 지도로</a></div>`}
+  </section>`;
+}
+function startGame() {
+  stopPlay();
+  const cv = $('#gc'); if (!cv) return;
+  const box = $('#gstage'), ctx = cv.getContext('2d'), hud = $('#ghud'), over = $('#gover');
+  const pics = {};
+  for (const n of ['char_guide_haechi', 'char_guide_haechi_proud', 'char_guide_haechi_thinking']) { pics[n] = new Image(); pics[n].src = img(n); }
+  const back = new Image(); back.src = bg('bg_ch01_cover');
+  const g = play = { raf: 0, keys: {}, running: false, r: 0, next: 0, cards: [], miss: 0, x: 0.5, drag: null, msg: '', msgT: 0, spawnT: 0, since: 0, last: performance.now(), face: 'char_guide_haechi' };
+  let W = 0, H = 0;
+  const fit = () => { const d = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  g.ro = new ResizeObserver(fit); g.ro.observe(box); fit();
+  const R = () => MG.rounds[g.r];
+  const hudDraw = () => {
+    const r = R();
+    hud.innerHTML = `<div class="row"><b class="jua" style="font-size:20px">${g.r + 1}판 · ${esc(r.title)}</b><span class="spacer"></span><span class="muted">${esc(r.hint)}</span></div><div class="tl">${r.cards.map((c, i) => `<span class="${i < g.next ? 'got' : ''}">${i < g.next ? esc(c.text) : i + 1}</span>`).join('')}</div>`;
+  };
+  const menu = html => { over.innerHTML = `<div class="card ctrl gmenu">${html}</div>`; over.hidden = false; };
+  function startRound(i) { g.r = i; g.next = 0; g.cards = []; g.miss = 0; g.spawnT = 0.3; g.since = 0; g.running = true; over.hidden = true; hudDraw(); }
+  function roundEnd() {
+    g.running = false; g.cards = []; SFX.play('clear');
+    const star = g.miss === 0 ? 3 : g.miss <= 2 ? 2 : 1;
+    const r = R(), last = g.r === MG.rounds.length - 1;
+    menu(`<img src="${img('char_guide_haechi_proud')}" alt="" style="width:110px"><h3 style="font-size:26px">${g.r + 1}판 완성!</h3>
+      <p class="jua" style="font-size:30px;margin:4px 0;color:var(--gold)">${'★'.repeat(star)}<span style="color:var(--sub)">${'☆'.repeat(3 - star)}</span></p>
+      <ol class="olist">${r.cards.map(c => `<li>${esc(c.text)}</li>`).join('')}</ol>
+      ${last ? `<p style="margin:6px 0 12px">이야기 조각이 모래시계에 쏙! 오늘 놀이 끝.</p><a class="btn" href="#home">홈으로</a>` : `<button class="btn" id="gnext">다음 판</button>`}`);
+    const nb = $('#gnext'); if (nb) nb.onclick = () => startRound(g.r + 1);
+  }
+  function spawn() {
+    const r = R();
+    const rest = r.cards.map((_, i) => i).filter(i => i >= g.next && !g.cards.some(k => k.i === i && !k.hit));
+    if (!rest.length) return;
+    g.since++;
+    const i = rest.includes(g.next) && (g.since >= 2 || Math.random() < 0.4) ? g.next : rest[Math.floor(Math.random() * rest.length)];
+    if (i === g.next) g.since = 0;
+    const w = Math.min(250, W * 0.46);
+    g.cards.push({ i, x: w / 2 + Math.random() * (W - w), y: -40, w, h: 64, v: H * (0.16 + g.next * 0.012), vx: 0, hit: false });
+  }
+  function wrap(text, maxW) {
+    const out = []; let line = '';
+    for (const word of text.split(' ')) { const t = line ? line + ' ' + word : word; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = word; } else line = t; }
+    out.push(line); return out;
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    if (back.complete && back.naturalWidth) { const s = Math.max(W / back.naturalWidth, H / back.naturalHeight); ctx.drawImage(back, (W - back.naturalWidth * s) / 2, (H - back.naturalHeight * s) / 2, back.naturalWidth * s, back.naturalHeight * s); }
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(0, 0, W, H);
+    for (const k of g.cards) {
+      const c = R().cards[k.i], x = k.x - k.w / 2, y = k.y - k.h / 2;
+      ctx.fillStyle = '#1b1f3b'; rr(x, y + 5, k.w, k.h, 14); ctx.fill();
+      ctx.fillStyle = k.hit ? '#e9ecf5' : '#fff'; rr(x, y, k.w, k.h, 14); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b1f3b'; ctx.stroke();
+      ctx.fillStyle = '#2346b8'; ctx.font = '13px Jua, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(c.tag, x + 10, y + 17);
+      ctx.fillStyle = '#1b1f3b'; ctx.font = '16px Jua, sans-serif'; ctx.textAlign = 'center';
+      wrap(c.text, k.w - 18).slice(0, 2).forEach((l, n, a) => ctx.fillText(l, k.x, y + (a.length === 1 ? 44 : 36 + n * 19)));
+    }
+    const hs = Math.min(H * 0.26, 150), hx = g.x * W;
+    const pic = pics[g.face]; if (pic.complete) ctx.drawImage(pic, hx - hs / 2, H - hs - 2, hs, hs);
+    if (g.msg) {
+      ctx.font = '16px Jua, sans-serif';
+      const tw = ctx.measureText(g.msg).width + 24, bx = Math.max(6, Math.min(W - tw - 6, hx - tw / 2)), by = H - hs - 44;
+      ctx.fillStyle = '#fff'; rr(bx, by, tw, 34, 12); ctx.fill(); ctx.strokeStyle = '#1b1f3b'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#1b1f3b'; ctx.textAlign = 'center'; ctx.fillText(g.msg, bx + tw / 2, by + 23);
+    }
+  }
+  function step(t) {
+    const dt = Math.min(0.05, (t - g.last) / 1000); g.last = t;
+    if (g.running) {
+      if (g.keys.l) g.x -= 1.1 * dt;
+      if (g.keys.r) g.x += 1.1 * dt;
+      if (g.drag != null) g.x += (g.drag - g.x) * Math.min(1, dt * 14);
+      g.x = Math.max(0.08, Math.min(0.92, g.x));
+      g.spawnT -= dt; if (g.spawnT <= 0) { spawn(); g.spawnT = 1.2; }
+      const hs = Math.min(H * 0.26, 150), cx = g.x * W, top = H - hs * 0.8;
+      for (const k of [...g.cards]) {
+        if (k.hit) { k.x += k.vx * dt; k.v += H * 1.6 * dt; }
+        k.y += k.v * dt;
+        if (!k.hit && k.y + k.h / 2 >= top && k.y < top + 20 && Math.abs(k.x - cx) < k.w / 2 + hs * 0.25) {
+          if (k.i === g.next) {
+            SFX.play('catch'); g.cards.splice(g.cards.indexOf(k), 1); g.next++;
+            g.face = 'char_guide_haechi_proud'; g.msg = '냠! 순서가 맞아'; g.msgT = 1.1; hudDraw();
+            if (g.next >= R().cards.length) { roundEnd(); break; }
+            continue;
+          }
+          SFX.play('think'); k.hit = true; k.v = -H * 0.55; k.vx = (k.x < cx ? -1 : 1) * W * 0.35; g.miss++;
+          g.face = 'char_guide_haechi_thinking'; g.msg = '생각해 보자! 그 전에 일어난 일은?'; g.msgT = 1.6;
+        }
+        if (k.y - k.h > H) g.cards.splice(g.cards.indexOf(k), 1);
+      }
+      if (g.msgT > 0) { g.msgT -= dt; if (g.msgT <= 0) { g.msg = ''; g.face = 'char_guide_haechi'; } }
+    }
+    draw();
+    g.raf = requestAnimationFrame(step);
+  }
+  const toX = e => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+  box.onpointerdown = e => { if (!g.running) return; box.setPointerCapture(e.pointerId); g.drag = toX(e); };
+  box.onpointermove = e => { if (g.drag != null) g.drag = toX(e); };
+  box.onpointerup = box.onpointercancel = () => { g.drag = null; };
+  const hold = (id, k) => { const b = $(id); b.onpointerdown = () => { g.keys[k] = true; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { g.keys[k] = false; }; };
+  hold('#gl', 'l'); hold('#gr', 'r');
+  const KEY = { ArrowLeft: 'l', ArrowRight: 'r', a: 'l', d: 'r' };
+  g.kd = e => { if (KEY[e.key] && g.running) { g.keys[KEY[e.key]] = true; e.preventDefault(); } };
+  g.ku = e => { if (KEY[e.key]) g.keys[KEY[e.key]] = false; };
+  window.addEventListener('keydown', g.kd); window.addEventListener('keyup', g.ku);
+  hud.innerHTML = `<b class="jua" style="font-size:20px">${MG.rounds.length}판 · 조각 ${MG.rounds.map(r => r.cards.length).join('개, ')}개</b>`;
+  menu(`<img src="${img('char_guide_haechi')}" alt="" style="width:110px"><h3 style="font-size:26px">준비됐어?</h3><p style="margin:6px 0 12px">해치를 움직여 이야기 조각을 <b>일어난 순서대로</b> 받아요.<br>순서가 틀린 조각은 튕겨 나가요.</p><button class="btn" id="gstart">시작! (1판 사용)</button>`);
+  $('#gstart').onclick = () => {
+    st.plays = (st.plays || 0) + 1; save();
+    const tk = $('#tickets'); if (tk) tk.textContent = '남은 판 ' + Math.max(0, st.done.length - st.plays);
+    startRound(0);
+  };
+  (document.fonts ? document.fonts.load('16px Jua') : Promise.resolve()).finally(() => { g.raf = requestAnimationFrame(step); });
+}
+
+/* ───────── 장 끝 보스: 왕검성 지키기 ───────── */
+const SOLDIER = '<svg viewBox="0 0 40 64"><path d="M30 2v60" stroke="#5a3b22" stroke-width="3"/><path d="M30 4h-14l4 6-4 6h14z" fill="#3a3f5c" stroke="#1b1f3b" stroke-width="2"/><circle cx="14" cy="24" r="7" fill="#e8c39e" stroke="#1b1f3b" stroke-width="2.5"/><path d="M6 20h16l-2-6H8z" fill="#5d6577" stroke="#1b1f3b" stroke-width="2"/><path d="M5 34h18v18H5z" fill="#6b4a2b" stroke="#1b1f3b" stroke-width="2.5"/><path d="M8 52v10M20 52v10" stroke="#1b1f3b" stroke-width="4" stroke-linecap="round"/><path d="M23 38h7" stroke="#1b1f3b" stroke-width="4" stroke-linecap="round"/></svg>';
+function bossPool() {
+  const pool = [];
+  for (const S of Object.values(SCRIPTS)) for (const r of S.recall) {
+    if (r.kind === 'blank') pool.push({ prompt: r.text.replace('___', '( ? )'), choices: r.choices, answer: r.answer, explain: '', from: S.title });
+    else if (r.kind === 'who') pool.push({ prompt: `“${r.quote}” 누가 한 말일까?`, choices: r.choices.map(c => S.cast[c].name), answer: r.answer, explain: r.explain || '', from: S.title });
+  }
+  for (const q of questions) pool.push({ prompt: q.prompt, material: q.material && q.material.kind === 'text' ? q.material.text : (q.material ? `자료: ${q.material.caption}` : ''), choices: q.choices, answer: q.answer, explain: q.explain, from: '시험형' });
+  return pool;
+}
+function bossView() {
+  return `
+  <section>
+    <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h2 style="font-size:clamp(28px,4vw,38px)">${esc(BOSS.title)}</h2>
+      <p class="muted" style="margin:4px 0 0">1장 이야기 전체에서 문제가 나와요. 맞히면 성벽에서 막아 내요. ${esc(BOSS.unlock)}</p></div><span class="spacer"></span><span class="chip jua" id="bwave" style="font-size:18px">막아 낸 공격 0 / ${BOSS.waves}</span></div>
+    <section class="play" style="padding:0">
+      <div class="stage boss-stage" id="bst" style="background-image:url(${bg('bg_ch01_siege')})">
+        <span class="tag">왕검성</span>
+        <img class="bhero" src="${img('char_ugeo')}" alt="우거왕" style="left:2%">
+        <img class="bhero" id="bh" src="${img('char_guide_haechi')}" alt="해치" style="left:22%;height:34%">
+        <div class="army" id="army">${Array.from({ length: 6 }, () => `<div>${SOLDIER}</div>`).join('')}</div>
+        <div class="arrows" id="arrows"></div>
+        <div class="banner2" id="bbanner" hidden></div>
+      </div>
+      <div id="bpanel"></div>
+    </section>
+  </section>`;
+}
+function startBoss() {
+  stopPlay();
+  const panel = $('#bpanel'), army = $('#army'), stage = $('#bst'), hero = $('#bh'), banner = $('#bbanner');
+  const b = play = { raf: 0, kd: () => {}, ku: () => {}, wave: 0, held: 0, timers: [] };
+  const later = (fn, ms) => b.timers.push(setTimeout(fn, ms));
+  const face = m => { hero.src = img(haechiArt(m)); };
+  const pool = bossPool();
+  const picks = []; const used = new Set();
+  while (picks.length < BOSS.waves && used.size < pool.length) { const i = Math.floor(Math.random() * pool.length); if (!used.has(i)) { used.add(i); picks.push(pool[i]); } }
+  function say(lines, then) {
+    let i = 0;
+    const show = () => {
+      const l = lines[i], who = BOSS.cast[l.who];
+      if (l.who === 'haechi') face(l.mood);
+      panel.innerHTML = `<div class="card bubble"><div class="row"><img class="ava" src="${img(l.who === 'haechi' ? haechiArt(l.mood) : who.art)}" alt=""><div class="who">${esc(who.name)}</div><span class="spacer"></span><span class="muted">${i + 1}/${lines.length}</span></div><p>${esc(l.text)}</p><div class="row"><span class="spacer"></span><button class="btn blue" id="bnext">${i < lines.length - 1 ? '다음' : '좋아!'}</button></div></div>`;
+      $('#bnext').onclick = () => { i++; if (i < lines.length) show(); else then(); };
+    };
+    show();
+  }
+  function setArmy(pos, cls = '') { army.className = 'army ' + cls; army.style.left = pos + '%'; }
+  function wave() {
+    if (b.wave >= picks.length) { endWaves(); return; }
+    const q = picks[b.wave];
+    face();
+    army.style.transition = 'none'; setArmy(104); void army.offsetWidth;
+    army.style.transition = 'left 9s linear'; setArmy(52, 'marching'); SFX.play('attack');
+    panel.innerHTML = `<div class="card ctrl"><div class="row"><b class="jua" style="font-size:22px">${b.wave + 1}번째 공격!</b><span class="spacer"></span><span class="muted">${esc(q.from)}</span></div>
+      ${q.material ? `<div class="material" style="margin:8px 0;border-radius:12px;border:2px solid var(--line)">${esc(q.material)}</div>` : ''}
+      <p style="font-size:19px;margin:8px 0 12px"><b>${esc(q.prompt)}</b></p>
+      ${q.choices.map((c, i) => `<button class="opt" data-bc="${i + 1}"><span class="jua">${NUM[i]}</span>${esc(c)}</button>`).join('')}<div class="fb"></div></div>`;
+    panel.querySelectorAll('[data-bc]').forEach(btn => btn.onclick = () => {
+      const ok = +btn.dataset.bc === q.answer;
+      panel.querySelectorAll('[data-bc]').forEach(x => { x.disabled = true; if (+x.dataset.bc === q.answer) x.classList.add('right'); else if (x === btn) x.classList.add('tried'); });
+      const at = parseFloat(getComputedStyle(army).left) / stage.clientWidth * 100;
+      army.style.transition = 'none'; setArmy(at); void army.offsetWidth;
+      if (ok) {
+        b.held++; face('proud'); SFX.play('defend');
+        $('#arrows').className = 'arrows fly'; later(() => { $('#arrows').className = 'arrows'; }, 900);
+        army.style.transition = 'left 1.2s ease-in, opacity 1.2s'; later(() => setArmy(115, 'retreat'), 350);
+        banner.textContent = '막아 냈다!'; banner.hidden = false; later(() => { banner.hidden = true; }, 1100);
+      } else {
+        face('thinking'); SFX.play('think');
+        army.style.transition = 'left .8s ease-out'; setArmy(40, 'marching');
+        stage.classList.add('shake'); later(() => stage.classList.remove('shake'), 600);
+      }
+      $('#bwave').textContent = `막아 낸 공격 ${b.held} / ${BOSS.waves}`;
+      panel.querySelector('.fb').innerHTML = `<div class="row" style="margin-top:8px"><img class="ava" src="${img(ok ? 'char_guide_haechi_proud' : 'char_guide_haechi_thinking')}" alt=""><div style="flex:1"><b class="jua" style="font-size:20px;color:${ok ? 'var(--green)' : 'var(--ink)'}">${ok ? '정답! 성벽에서 막아 냈어!' : `생각해 보자! 정답은 ${NUM[q.answer - 1]}`}</b>${q.explain ? `<p style="margin:4px 0 0;font-size:15px">${esc(q.explain)}</p>` : ''}</div></div><div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn blue" id="bgo">${b.wave + 1 < picks.length ? '다음 공격' : '계속'}</button></div>`;
+      $('#bgo').onclick = () => { b.wave++; wave(); };
+    });
+  }
+  function endWaves() {
+    army.style.transition = 'none'; setArmy(115, 'retreat');
+    say(BOSS.hold, () => {
+      stage.classList.add('dusk');
+      army.style.transition = 'left 2.5s ease-in'; setArmy(30, 'marching');
+      banner.textContent = '왕검성 함락'; later(() => { banner.hidden = false; }, 1500);
+      say(BOSS.fall, why);
+    });
+  }
+  function why(tried = []) {
+    const w = BOSS.why;
+    face('thinking');
+    panel.innerHTML = `<div class="card ctrl"><b class="jua" style="font-size:22px">마지막 질문</b><p style="font-size:19px;margin:8px 0 12px"><b>${esc(w.prompt)}</b></p>
+      ${w.options.map((o, i) => `<button class="opt ${tried.includes(i) ? 'tried' : ''}" data-w="${i}" ${tried.includes(i) ? 'disabled' : ''}>${esc(o.text)}</button>`).join('')}</div>`;
+    panel.querySelectorAll('[data-w]').forEach(btn => btn.onclick = () => {
+      const o = w.options[+btn.dataset.w];
+      if (o.ok) say([w.done], result); else say([o.reply], () => why([...tried, +btn.dataset.w]));
+    });
+  }
+  function result() {
+    face('proud'); SFX.play('clear');
+    st.decos ??= [];
+    const fresh = !st.decos.includes(BOSS.reward.id);
+    if (fresh) st.decos.push(BOSS.reward.id);
+    st.bossBest = Math.max(st.bossBest || 0, b.held); save();
+    panel.innerHTML = `<div class="card ctrl" style="text-align:center"><img src="${img('char_guide_haechi_proud')}" alt="" style="width:110px">
+      <h3 style="font-size:26px">1장 보스전 끝!</h3><p style="margin:6px 0">막아 낸 공격 <b>${b.held} / ${BOSS.waves}</b></p>
+      <div class="card" style="display:inline-block;padding:10px 16px;margin:8px 0;box-shadow:0 4px 0 var(--line)"><b class="jua" style="font-size:19px">보상: ${esc(BOSS.reward.name)}</b><br><span class="muted">${esc(BOSS.reward.text)}${fresh ? '' : ' (이미 받았어요)'}</span></div>
+      <p style="margin:8px 0 14px">해치의 모래시계 1칸이 고쳐졌어요!</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="#home">홈으로</a><button class="btn white small" id="bagain">다시 도전</button></div></div>`;
+    $('#bagain').onclick = () => render();
+  }
+  b.stop = () => b.timers.forEach(clearTimeout);
+  setArmy(104);
+  say(BOSS.intro, wave);
+}
+
+/* ───────── 시험형 문제 ───────── */
+function quiz(id) {
+  const q = questions.find(x => x.id.toLowerCase() === id);
+  if (!q) return map();
+  const sc = story.scenes.find(s => s.questions.includes(q.id));
+  const S = SCRIPTS[sc.id];
+  const qs = S ? S.questions : sc.questions;
+  const a = st.answers[q.id], m = q.material;
+  const mat = !m ? '' : m.kind === 'text' ? `<div class="card material"><b>자료</b>${esc(m.text)}</div>` : `<div class="card material"><b>자료: ${esc(m.caption)}</b>박물관 공식 사진이 들어갈 자리예요(이용 허락 확인 후).</div>`;
+  const idx = qs.indexOf(q.id), nextQ = qs[idx + 1], good = a === q.answer;
+  const result = a == null ? '' : `
+    <div class="card result" style="margin-top:6px"><img src="${img(good ? 'char_guide_haechi_proud' : 'char_guide_haechi_thinking')}" alt="">
+      <div><h3 style="color:${good ? 'var(--green)' : 'var(--ink)'}">${good ? '정답이에요!' : `생각해 보자! 정답은 ${NUM[q.answer - 1]}`}</h3><p style="margin:6px 0 0">${esc(q.explain)}</p></div></div>
+    <div class="row" style="margin-top:18px"><button class="link" data-flag="${q.id}">${st.flags.includes(q.id) ? '이상해요 표시함' : '이 문제 이상해요'}</button><span class="spacer"></span>
+      ${nextQ ? `<a class="btn" href="#quiz-${nextQ.toLowerCase()}">다음 문제</a>` : `<button class="btn" id="finish" data-scene="${sc.id}">장면 완료</button>`}</div>`;
+  return `
+  <section class="quiz">
+    <div>${S ? `<div class="steps">${['탐험', '대화', '퀘스트', '다시 맞추기', '문제'].map((t, i) => `<span class="${i < 4 ? 'past' : 'on'}">${i + 1}. ${t}</span>`).join('')}</div>` : ''}
+      <p class="muted" style="margin:0 0 6px">${esc(S ? S.title : sc.title)} · 문제 ${idx + 1}/${qs.length} · 한능검 기본형</p>${mat}<h2 class="prompt">${esc(q.prompt)}</h2></div>
+    <div>${q.choices.map((c, i) => { const cls = a == null ? '' : i + 1 === q.answer ? 'right' : i + 1 === a ? 'wrong' : ''; return `<button class="choice ${cls}" data-pick="${i + 1}" ${a != null ? 'disabled' : ''}><span class="n">${NUM[i]}</span><span>${esc(c)}</span></button>`; }).join('')}${result}</div>
+  </section>`;
+}
+
+/* ───────── 도감 ───────── */
+function dex() {
+  const met = sid => st.done.includes(sid);
+  const card = (name, art, open, text) => `<div><div class="pcard ${open ? '' : 'locked'}"><img class="who2" src="${img(art)}" alt=""><img class="frame" src="${A}ui_card_frame.png" alt=""><div class="nm">${open ? esc(name) : '???'}</div></div><p class="dexinfo">${open ? esc(text) : '장면을 끝내면 만날 수 있어요'}</p></div>`;
+  const people = story.people.map(p => card(p.name, PEOPLE_ART[p.id], met(story.scenes.find(s => s.people.includes(p.id))?.id), p.card)).join('');
+  const era = ERA_PEOPLE.map(e => card(e.name, e.art, met(e.scene), F[e.fact]?.text || '')).join('');
+  const relicList = Object.values(SCRIPTS).flatMap(S => (S.explore.hidden || []).map(h => ({ ...h, S })));
+  const relics = relicList.map(h => { const open = st.relics.includes(h.id); return `<div><div class="pcard ${open ? '' : 'locked'}"><div class="relicpic">${ICON[h.icon] || ''}</div><img class="frame" src="${A}ui_card_frame.png" alt=""><div class="nm">${open ? esc(h.name) : '???'}</div></div><p class="dexinfo">${open ? esc(h.line.text) : `'${esc(h.S.title)}' 맵 어딘가에 숨어 있어요`}</p></div>`; }).join('');
+  return `
+  <section>
+    <h2 style="font-size:clamp(30px,4vw,42px)">인물 도감</h2>
+    <h3 style="font-size:24px;margin:18px 0 10px">1장의 주인공</h3><div class="dex">${people}</div>
+    <h3 style="font-size:24px;margin:28px 0 10px">시대 사람들</h3><div class="dex">${era}</div>
+    <h3 style="font-size:24px;margin:28px 0 10px">숨은 유물</h3><div class="dex">${relics}</div>
+    <p class="muted" style="margin-top:20px">인물 그림은 상상해서 그린 그림이에요. 유물 그림은 모양을 단순하게 그린 것이에요.</p>
+  </section>`;
+}
+
+/* ───────── 화면 전환 ───────── */
+function render() {
+  stopPlay();
+  const h = (location.hash || '#home').slice(1);
+  let html, tab = 'home', after = null;
+  if (h.startsWith('scene-')) {
+    tab = 'map';
+    const sc = story.scenes.find(s => s.id.toLowerCase() === h.slice(6));
+    if (!sc) html = map();
+    else if (SCRIPTS[sc.id]) { html = playShell(sc, SCRIPTS[sc.id]); after = () => startPlay(sc, SCRIPTS[sc.id]); }
+    else html = oldScene(sc);
+  } else if (h.startsWith('quiz-')) { html = quiz(h.slice(5)); tab = 'map'; }
+  else if (h === 'map') { html = map(); tab = 'map'; }
+  else if (h === 'dex') { html = dex(); tab = 'dex'; }
+  else if (h === 'game') { html = gameView(); tab = 'game'; after = startGame; }
+  else if (h === 'boss') { html = bossView(); tab = 'map'; after = startBoss; }
+  else html = home();
+  view.innerHTML = html;
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.r === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (after) after();
+}
+let lastHash = location.hash;
+window.addEventListener('hashchange', () => { if (location.hash !== lastHash) step = 0; lastHash = location.hash; render(); window.scrollTo(0, 0); });
+view.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.id === 'next') { step++; render(); }
+  else if (t.id === 'prev') { step = Math.max(0, step - 1); render(); }
+  else if (t.dataset.pick) { const q = questions.find(x => x.id.toLowerCase() === location.hash.slice(6)); st.answers[q.id] = +t.dataset.pick; SFX.play(+t.dataset.pick === q.answer ? 'correct' : 'think'); save(); render(); }
+  else if (t.dataset.flag) { if (!st.flags.includes(t.dataset.flag)) st.flags.push(t.dataset.flag); save(); t.textContent = '이상해요 표시함'; }
+  else if (t.id === 'finish') { SFX.play('clear'); if (!st.done.includes(t.dataset.scene)) st.done.push(t.dataset.scene); save(); location.hash = '#map'; }
+  else if (t.id === 'reset') { st = { done: [], answers: {}, flags: [], relics: [] }; save(); render(); }
+});
+const sndBtn = $('#snd');
+const drawSnd = () => { const on = SFX.on; sndBtn.setAttribute('aria-pressed', on); sndBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기'); sndBtn.innerHTML = (on ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8M18.5 5.5c3 2.6 3 10.4 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>') + (on ? '소리' : '조용'); };
+drawSnd();
+sndBtn.addEventListener('click', () => { SFX.set(!SFX.on); drawSnd(); SFX.play('tap'); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a.btn');
+  if (!b || b.id === 'snd') return;
+  if (['sayNext', 'bnext', 'rnext', 'gnext', 'bgo', 'next'].includes(b.id)) { SFX.play('next'); return; }
+  const d = b.dataset;
+  if (d.pick || d.c || d.bc || d.k || d.o || d.r || d.w || b.id === 'rep' || b.classList.contains('target')) return;
+  SFX.play('tap');
+}, true);
+load().then(render).catch(err => { view.innerHTML = `<p style="padding:40px 0">데이터를 불러오지 못했어요: ${esc(err.message)}</p>`; });
+}
+</script>

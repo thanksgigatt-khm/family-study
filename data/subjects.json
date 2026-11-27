@@ -1,0 +1,15 @@
+{
+  "subjects": [
+    { "id": "history", "name": "한국사", "scope": "family", "status": "active", "note": "가족 공용. 주 단위 미션 + 주말 가족 퀴즈. 목표: 한능검 기본" },
+    { "id": "korean", "name": "국어", "scope": "child", "status": "coming", "note": "준비 중" },
+    { "id": "social", "name": "사회", "scope": "child", "status": "coming", "note": "준비 중" },
+    { "id": "science", "name": "과학", "scope": "child", "status": "coming", "note": "준비 중" }
+  ],
+  "gradeBands": ["초3~4", "초5~6", "중1~3", "고1"],
+  "modes": {
+    "basic": { "name": "기초 개념", "types": ["ox", "mcq4", "match", "blank"] },
+    "exam": { "name": "시험 대비", "types": ["mcq5", "mcq-set", "material", "essay"] },
+    "hangeom": { "name": "한능검 기본", "types": ["mcq4"] }
+  },
+  "questionTypes": ["ox", "mcq4", "mcq5", "mcq-set", "short", "blank", "match", "order", "material", "essay"]
+}

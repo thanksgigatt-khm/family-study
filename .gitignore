@@ -1,0 +1,12 @@
+# 가족 정보(이름·점수·기록)는 저장소에 올리지 않는다 — Firebase에만 둔다
+family-private/
+*.local.json
+.env*
+.firebase/
+firebase-debug.log
+node_modules/
+.DS_Store
+# 공개 저장소에 올리지 않음: 가족 정보가 든 작업 문서, 그림 원본, 빌드 결과, 미리보기 임시 파일
+docs/
+image/
+dist/

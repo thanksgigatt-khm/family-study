@@ -1,0 +1,10 @@
+{
+  "name": "family-study",
+  "private": true,
+  "type": "module",
+  "description": "가족 공부 앱 (첫 과목: 한국사)",
+  "scripts": {
+    "check": "node scripts/check-data.js",
+    "check:strict": "node scripts/check-data.js --strict"
+  }
+}

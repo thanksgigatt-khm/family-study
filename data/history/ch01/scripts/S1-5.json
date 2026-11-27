@@ -1,0 +1,319 @@
+{
+  "scene": "S1-5",
+  "title": "고조선 8조법 재판",
+  "status": "draft",
+  "note": "역사 내용은 facts의 verified 사실만. 재판 상황·말투는 상상 설정. 해치가 옳고 그름을 가리는 동물이라는 말은 캐릭터 설정. 단군 신화(곰·호랑이) 내용은 사실표에 없어 대사에 넣지 않음.",
+  "cast": {
+    "haechi": {
+      "name": "해치",
+      "art": "char_guide_haechi"
+    },
+    "dangun": {
+      "name": "단군왕검",
+      "art": "char_dangun",
+      "role": "고조선을 세운 인물 (그림은 상상)"
+    }
+  },
+  "explore": {
+    "intro": {
+      "who": "haechi",
+      "text": "와, 커다란 궁궐이 있어! 둘러보자!",
+      "facts": [],
+      "setting": true
+    },
+    "start": {
+      "x": 48,
+      "y": 84
+    },
+    "spots": [
+      {
+        "id": "palace",
+        "label": "궁궐",
+        "x": 48,
+        "y": 26,
+        "line": {
+          "who": "haechi",
+          "text": "여기는 고조선! 우리 역사에서 처음 세워진 나라야. 기록에 따르면 단군왕검이 세웠대.",
+          "facts": [
+            "F19"
+          ]
+        }
+      },
+      {
+        "id": "altar",
+        "label": "제단",
+        "x": 77,
+        "y": 34,
+        "line": {
+          "who": "haechi",
+          "text": "제사를 지내는 제단이야. 단군왕검은 제사와 나라 다스리는 일을 함께 맡았다고 보는 해석이 많대.",
+          "facts": [
+            "F20"
+          ]
+        }
+      },
+      {
+        "id": "tower",
+        "label": "망루",
+        "x": 12,
+        "y": 42,
+        "line": {
+          "who": "haechi",
+          "text": "망루에서 멀리 보여. 비파형 동검이 퍼져 있는 지역을 보고 고조선의 세력 범위를 짐작한대.",
+          "facts": [
+            "F24"
+          ]
+        }
+      }
+    ],
+    "hidden": [],
+    "allSeen": {
+      "who": "haechi",
+      "text": "다 둘러봤어! 어, 저기 계신 분은…?",
+      "facts": [],
+      "setting": true,
+      "mood": "surprised"
+    },
+    "meet": {
+      "who": "dangun",
+      "x": 50,
+      "y": 64
+    }
+  },
+  "dialogue": [
+    {
+      "who": "dangun",
+      "text": "어서 오너라, 먼 데서 온 손님. 나는 이 나라를 세운 단군왕검이다.",
+      "facts": [
+        "F19"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "와, 진짜 단군왕검님이다! 이름에 뜻이 있다면서요?",
+      "facts": [],
+      "setting": true,
+      "mood": "surprised"
+    },
+    {
+      "who": "dangun",
+      "text": "'단군'은 제사를 맡은 사람, '왕검'은 나라를 다스리는 사람이라는 뜻이라고들 하지. 그 풀이대로라면 나는 제사와 나라 다스리는 일을 함께 맡은 셈이란다.",
+      "facts": [
+        "F20"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "고조선이 내세운 이념은 홍익인간이래요. '널리 인간을 이롭게 한다'는 뜻이죠!",
+      "facts": [
+        "F21"
+      ]
+    },
+    {
+      "who": "dangun",
+      "text": "좋은 말이구나.",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "참, 고조선에는 8조법이라는 법이 있었대요. 우리 그 법으로 재판 놀이를 해 봐요!",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "who": "dangun",
+      "text": "재판 놀이라니 재미있겠구나. 해치는 옳고 그름을 가리는 동물이라지?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "haechi",
+      "text": "네, 맡겨 주세요!",
+      "facts": [],
+      "setting": true,
+      "mood": "proud"
+    }
+  ],
+  "quest": {
+    "title": "8조법 재판 놀이",
+    "tasks": [
+      {
+        "id": "court",
+        "kind": "match",
+        "label": "사건과 벌 짝짓기",
+        "ask": {
+          "who": "haechi",
+          "text": "8조법 가운데 지금 전하는 세 조항이야. 사건마다 맞는 벌을 짝지어 보자!",
+          "facts": [
+            "F22"
+          ]
+        },
+        "facts": [
+          "F22"
+        ],
+        "pairs": [
+          {
+            "left": "사람을 죽였어요",
+            "right": "사형"
+          },
+          {
+            "left": "남을 다치게 했어요",
+            "right": "곡식으로 갚기"
+          },
+          {
+            "left": "남의 물건을 훔쳤어요",
+            "right": "노비로 삼기 (50만 전을 내면 면함)"
+          }
+        ],
+        "done": {
+          "who": "haechi",
+          "text": "맞았어! 8조법은 오늘날 이 세 조항만 전해.",
+          "facts": [
+            "F22"
+          ],
+          "mood": "proud"
+        }
+      },
+      {
+        "id": "meaning",
+        "kind": "choose",
+        "label": "8조법으로 알 수 있는 것 고르기",
+        "ask": {
+          "who": "haechi",
+          "text": "이 법을 보면 고조선이 어떤 곳이었는지 알 수 있어. 무엇일까?",
+          "facts": [],
+          "setting": true
+        },
+        "options": [
+          {
+            "text": "노비가 있었고, 개인의 재산을 법으로 지켜 주었다",
+            "ok": true
+          },
+          {
+            "text": "모든 물건을 함께 써서 도둑이 없었다",
+            "ok": false,
+            "reply": {
+              "who": "haechi",
+              "text": "생각해 보자! 훔친 사람에게 벌을 줬다는 건, 각자의 물건을 지켜 줬다는 뜻이야.",
+              "facts": [
+                "F23"
+              ],
+              "mood": "thinking"
+            }
+          },
+          {
+            "text": "벌을 돈으로 면할 수 없었다",
+            "ok": false,
+            "reply": {
+              "who": "haechi",
+              "text": "생각해 보자! 물건을 훔친 사람은 50만 전을 내면 벌을 면할 수 있었어.",
+              "facts": [
+                "F22"
+              ],
+              "mood": "thinking"
+            }
+          }
+        ],
+        "done": {
+          "who": "haechi",
+          "text": "맞아. 고조선에는 노비가 있었고, 각자의 재산을 법으로 지켜 주었어.",
+          "facts": [
+            "F23"
+          ],
+          "mood": "proud"
+        }
+      }
+    ],
+    "finish": [
+      {
+        "who": "dangun",
+        "text": "해치야, 너는 정말 옳고 그름을 잘 가리는구나.",
+        "facts": [],
+        "setting": true
+      },
+      {
+        "who": "haechi",
+        "text": "헤헤. 참, 먼 훗날 사람들은 고조선을 세운 해를 기원전 2333년으로 본대요.",
+        "facts": [
+          "F19"
+        ],
+        "mood": "proud"
+      },
+      {
+        "who": "haechi",
+        "text": "떠나기 전에 다시 맞춰 보자!",
+        "facts": [],
+        "setting": true
+      }
+    ]
+  },
+  "recall": [
+    {
+      "id": "R1",
+      "kind": "blank",
+      "text": "우리 역사에서 처음 세워진 나라는 ___이에요.",
+      "choices": [
+        "고조선",
+        "신라",
+        "고려"
+      ],
+      "answer": 1,
+      "facts": [
+        "F19"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "blank",
+      "text": "'널리 인간을 이롭게 한다'는 뜻의 ___은 흔히 고조선의 건국 이념이라고 해요.",
+      "choices": [
+        "홍익인간",
+        "8조법",
+        "빗살무늬 토기"
+      ],
+      "answer": 1,
+      "facts": [
+        "F21",
+        "F22",
+        "F05"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "blank",
+      "text": "고조선의 법 ___은 지금 세 조항만 전해요.",
+      "choices": [
+        "8조법",
+        "홍익인간",
+        "가락바퀴"
+      ],
+      "answer": 1,
+      "facts": [
+        "F22",
+        "F21",
+        "F07"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "order",
+      "text": "오늘 한 일을 순서대로 눌러 보세요.",
+      "items": [
+        "단군왕검 만나기",
+        "8조법으로 사건과 벌 짝짓기",
+        "8조법으로 알 수 있는 사실 고르기"
+      ],
+      "facts": [
+        "F19",
+        "F22",
+        "F23"
+      ]
+    }
+  ],
+  "questions": [
+    "Q1-05",
+    "Q1-06"
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "scene": "S1-6",
+  "title": "위만의 무역, 우거왕의 왕검성",
+  "status": "draft",
+  "note": "역사 내용은 facts의 verified 사실만. 상인·창고·성벽 고치기는 상상 설정. 우거왕과 위만의 관계(손자)는 사실표에 없어 대사에 넣지 않음. 위만 집권 연도(기원전 194년)는 노트상 연도만 묻지 않기로 해서 대사·다시 맞추기에 쓰지 않음.",
+  "cast": {
+    "haechi": {
+      "name": "해치",
+      "art": "char_guide_haechi"
+    },
+    "wiman": {
+      "name": "위만",
+      "art": "char_wiman",
+      "role": "고조선의 왕이 된 인물 (그림은 상상)"
+    },
+    "ugeo": {
+      "name": "우거왕",
+      "art": "char_ugeo",
+      "role": "고조선의 마지막 왕 (그림은 상상)",
+      "at": {
+        "x": 64,
+        "y": 66
+      }
+    }
+  },
+  "explore": {
+    "bg": "bg_ch01_gojoseon",
+    "intro": {
+      "who": "haechi",
+      "text": "다시 고조선이야. 그런데 모래시계가 또 흘렀나 봐. 뭔가 달라졌어!",
+      "facts": [],
+      "setting": true
+    },
+    "start": {
+      "x": 48,
+      "y": 84
+    },
+    "spots": [
+      {
+        "id": "palace",
+        "label": "궁궐",
+        "x": 48,
+        "y": 26,
+        "line": {
+          "who": "haechi",
+          "text": "왕이 바뀌었대! 그런데 나라 이름은 그대로 '조선'이래.",
+          "facts": [
+            "F26"
+          ]
+        }
+      },
+      {
+        "id": "tower",
+        "label": "망루",
+        "x": 12,
+        "y": 42,
+        "line": {
+          "who": "haechi",
+          "text": "망루에서 보니 물건을 실은 사람들이 바쁘게 오가. 한나라와 주변 나라들 사이에서 물건을 이어 주나 봐!",
+          "facts": [
+            "F27"
+          ]
+        }
+      },
+      {
+        "id": "gate",
+        "label": "성문",
+        "x": 48,
+        "y": 90,
+        "line": {
+          "who": "haechi",
+          "text": "튼튼한 성문이야. 여기가 수도 왕검성이래.",
+          "facts": [
+            "F28"
+          ]
+        }
+      }
+    ],
+    "hidden": [],
+    "allSeen": {
+      "who": "haechi",
+      "text": "다 둘러봤어! 저기 자신만만해 보이는 사람이 있어.",
+      "facts": [],
+      "setting": true,
+      "mood": "surprised"
+    },
+    "meet": {
+      "who": "wiman",
+      "x": 40,
+      "y": 64
+    }
+  },
+  "dialogue": [
+    {
+      "who": "wiman",
+      "text": "하하, 귀여운 손님이군. 나는 위만이다. 준왕을 몰아내고 이 나라의 왕이 되었지.",
+      "facts": [
+        "F25"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "그럼 나라 이름도 바꿨어요?",
+      "facts": [],
+      "setting": true
+    },
+    {
+      "who": "wiman",
+      "text": "아니, 그대로 '조선'이라 부른다. 토착민 출신 사람들도 나라의 중요한 자리를 맡고 있지.",
+      "facts": [
+        "F26"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "그래서 위만 조선을 앞선 고조선을 이어받은 나라로 보는구나!",
+      "facts": [
+        "F26"
+      ],
+      "mood": "proud"
+    },
+    {
+      "who": "wiman",
+      "text": "우리는 한나라와 주변 나라들 사이에서 물건을 이어 주는 중계 무역으로 이익을 얻는다. 너도 한번 해 보겠느냐?",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "who": "haechi",
+      "text": "중계 무역? 재밌겠다!",
+      "facts": [],
+      "setting": true
+    }
+  ],
+  "quest": {
+    "title": "중계 무역과 왕검성",
+    "tasks": [
+      {
+        "id": "trade",
+        "kind": "walk",
+        "label": "물건 이어 주기 (중계 무역)",
+        "ordered": true,
+        "ask": {
+          "who": "wiman",
+          "text": "주변 나라 상인의 물건을 받아 한나라 상인에게 전하고, 한나라 물건은 다시 주변 나라 상인에게 전해라.",
+          "facts": [
+            "F27"
+          ]
+        },
+        "points": [
+          {
+            "x": 12,
+            "y": 72,
+            "label": "주변 나라 상인",
+            "icon": "flag",
+            "carry": "bundle",
+            "line": {
+              "who": "haechi",
+              "text": "주변 나라 상인의 물건을 받았어!",
+              "facts": [],
+              "setting": true
+            }
+          },
+          {
+            "x": 88,
+            "y": 72,
+            "label": "한나라 상인",
+            "icon": "flag",
+            "drop": true,
+            "carry": "bundle2",
+            "line": {
+              "who": "haechi",
+              "text": "한나라 상인에게 전하고, 이번엔 한나라 물건을 받았어!",
+              "facts": [],
+              "setting": true
+            }
+          },
+          {
+            "x": 12,
+            "y": 72,
+            "label": "주변 나라 상인",
+            "icon": "flag",
+            "drop": true
+          }
+        ],
+        "done": {
+          "who": "wiman",
+          "text": "훌륭하다! 이렇게 사이에서 물건을 이어 주며 이익을 얻는 것이 중계 무역이다.",
+          "facts": [
+            "F27"
+          ]
+        }
+      },
+      {
+        "id": "wall",
+        "kind": "repeat",
+        "label": "우거왕과 성벽 고치기",
+        "goal": 7,
+        "button": "돌 쌓기",
+        "visual": "wall",
+        "ask": [
+          {
+            "who": "haechi",
+            "bg": "bg_ch01_siege",
+            "text": "모래시계가 또 흘렀어! 이제 고조선의 마지막 왕, 우거왕이 다스리고 있대.",
+            "facts": [
+              "F28"
+            ],
+            "mood": "surprised"
+          },
+          {
+            "who": "ugeo",
+            "text": "해치라고 했느냐? 나는 우거왕이다. 한 무제의 군대가 쳐들어와 왕검성을 에워쌌다! 무너진 성벽을 함께 고쳐 다오.",
+            "facts": [
+              "F28"
+            ]
+          }
+        ],
+        "done": {
+          "who": "ugeo",
+          "text": "고맙다. 우리는 이렇게 1년 가까이 맞서 왔다. 그런데 성 안의 지배층이 서로 갈라져 걱정이구나.",
+          "facts": [
+            "F28"
+          ]
+        }
+      }
+    ],
+    "finish": [
+      {
+        "who": "haechi",
+        "text": "결국 지배층이 분열하면서, 기원전 108년 왕검성이 함락되고 고조선은 멸망했어.",
+        "facts": [
+          "F28"
+        ],
+        "mood": "thinking"
+      },
+      {
+        "who": "haechi",
+        "text": "우거왕은 고조선의 마지막 왕이었어.",
+        "facts": [
+          "F28"
+        ],
+        "mood": "thinking"
+      },
+      {
+        "who": "haechi",
+        "text": "그 뒤 한나라가 둔 군현은 토착 세력에 밀려 점점 줄었고, 낙랑군은 고구려의 공격으로 사라졌대.",
+        "facts": [
+          "F29"
+        ]
+      },
+      {
+        "who": "haechi",
+        "text": "왕검성 이야기는 '왕검성 지키기'에서 다시 만나! 그 전에 다시 맞춰 보자.",
+        "facts": [],
+        "setting": true
+      }
+    ]
+  },
+  "recall": [
+    {
+      "id": "R1",
+      "kind": "who",
+      "quote": "아니, 그대로 '조선'이라 부른다.",
+      "choices": [
+        "wiman",
+        "ugeo",
+        "haechi"
+      ],
+      "answer": 1,
+      "facts": [
+        "F26"
+      ],
+      "explain": "위만이 한 말이에요. 위만은 나라 이름을 바꾸지 않았어요."
+    },
+    {
+      "id": "R2",
+      "kind": "blank",
+      "text": "위만 조선은 한나라와 주변 나라들 사이에서 ___으로 이익을 얻었어요.",
+      "choices": [
+        "중계 무역",
+        "고인돌 만들기",
+        "가락바퀴 돌리기"
+      ],
+      "answer": 1,
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "blank",
+      "text": "고조선의 마지막 왕은 ___이에요.",
+      "choices": [
+        "우거왕",
+        "위만",
+        "단군왕검"
+      ],
+      "answer": 1,
+      "facts": [
+        "F28",
+        "F25",
+        "F19"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "order",
+      "text": "일어난 순서대로 눌러 보세요.",
+      "items": [
+        "위만이 준왕을 몰아내고 왕이 됨",
+        "중계 무역으로 이익을 얻음",
+        "한 무제의 군대가 쳐들어옴",
+        "왕검성이 함락됨"
+      ],
+      "facts": [
+        "F25",
+        "F27",
+        "F28"
+      ]
+    }
+  ],
+  "questions": [
+    "Q1-07"
+  ]
+}

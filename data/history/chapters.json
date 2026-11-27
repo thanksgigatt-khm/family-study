@@ -1,0 +1,15 @@
+[
+  { "chapter": 1, "dir": "ch01", "title": "선사 시대와 고조선", "heroes": ["단군왕검", "위만", "우거왕"],
+    "standards": [
+      { "code": "6사04-01", "text": "선사 시대와 고조선의 유적과 유물을 활용하여 당시 사람들의 생활을 추론한다.", "checked": "경기도교육청 2022 개정 성취기준 자료" },
+      { "code": "9역08-01", "text": "고조선과 여러 나라의 형성 과정 및 사회 모습을 탐구한다.", "checked": "나무위키 정리본만 확인 — ncic.go.kr 고시 원문 대조 필요" }
+    ],
+    "status": "draft" },
+  { "chapter": 2, "dir": "ch02", "title": "여러 나라와 삼국·가야", "heroes": ["광개토대왕", "근초고왕", "진흥왕", "김수로"], "standards": [], "status": "planned" },
+  { "chapter": 3, "dir": "ch03", "title": "통일 신라와 발해", "heroes": ["김춘추", "김유신", "대조영", "장보고"], "standards": [], "status": "planned" },
+  { "chapter": 4, "dir": "ch04", "title": "고려", "heroes": ["왕건", "서희", "강감찬", "공민왕"], "standards": [], "status": "planned" },
+  { "chapter": 5, "dir": "ch05", "title": "조선 전기", "heroes": ["정도전", "세종", "이순신"], "standards": [], "status": "planned" },
+  { "chapter": 6, "dir": "ch06", "title": "조선 후기", "heroes": ["광해군", "영조", "정조", "정약용", "김정호"], "standards": [], "status": "planned" },
+  { "chapter": 7, "dir": "ch07", "title": "개항기와 일제 강점기", "heroes": ["흥선대원군", "전봉준", "안중근", "유관순", "김구"], "standards": [], "status": "planned" },
+  { "chapter": 8, "dir": "ch08", "title": "대한민국", "heroes": [], "standards": [], "status": "planned" }
+]
