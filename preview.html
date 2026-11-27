@@ -274,10 +274,17 @@ const ICON = {
   bundle2: '<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="36" rx="6" fill="#7aa6d8" stroke="#1b1f3b" stroke-width="3"/><path d="M10 30h44M32 18v36" stroke="#2346b8" stroke-width="4"/></svg>',
   piece: '<svg viewBox="0 0 120 120"><path d="M60 8l44 26v52L60 112 16 86V34z" fill="#f2b631" stroke="#1b1f3b" stroke-width="5"/><path d="M60 30l22 13v26L60 82 38 69V43z" fill="#fff6d8" stroke="#1b1f3b" stroke-width="4"/><path d="M52 50h16M52 58h16M52 66h10" stroke="#2346b8" stroke-width="4" stroke-linecap="round"/></svg>',
 };
-const SAMPLE = { done: ['S1-1', 'S1-3'], answers: {}, flags: [], relics: [] };
+const SAMPLE = { done: [], answers: {}, flags: [], relics: [], days: {} };
 let st;
 try { st = JSON.parse(localStorage.getItem('fs-preview2') || 'null') || structuredClone(SAMPLE); } catch { st = structuredClone(SAMPLE); }
 st.relics ??= [];
+st.days ??= {};
+const ymd = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+// 이번 주 공부하는 날(월·화·목·금): 실제 날짜 기준, 그날 장면을 끝냈으면 완료
+function weekDays() {
+  const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return [['월', 0], ['화', 1], ['목', 3], ['금', 4]].map(([label, k]) => { const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + k); return { label, done: !!st.days[ymd(d)], today: ymd(d) === ymd(now) }; });
+}
 const save = () => { try { localStorage.setItem('fs-preview2', JSON.stringify(st)); } catch {} };
 
 let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS;
@@ -308,7 +315,7 @@ function home() {
       <h2>${esc(chapters[0].title)}</h2>
       <div><div class="row"><b>미션 달성 ${pct}%</b><span class="spacer"></span><span class="muted">장면 ${done}/${total} · 숨은 유물 ${st.relics.length}</span></div>
       <div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
-      <div class="week">${['월','화','목','금'].map((d, i) => `<div class="day ${i < 1 ? 'done' : i === 1 ? 'today' : ''}">${d}<span>${i < 1 ? '완료' : i === 1 ? '오늘' : '·'}</span></div>`).join('')}</div>
+      <div class="week">${weekDays().map(w => `<div class="day ${w.done ? 'done' : w.today ? 'today' : ''}">${w.label}<span>${w.done ? '완료' : w.today ? '오늘' : '·'}</span></div>`).join('')}</div>
       <div class="row mbtns"><a class="btn" href="#scene-${next.id.toLowerCase()}">이어서: ${esc(SCRIPTS[next.id] ? SCRIPTS[next.id].title : next.title)}</a><a class="btn white small" href="#map">1장 지도</a><a class="btn white small" href="#game">놀이 ${Math.max(0, st.done.length - (st.plays || 0))}판</a></div>
       <p class="muted" style="margin:0">토요일엔 가족 퀴즈가 열려요!</p>
     </div>
@@ -707,7 +714,7 @@ function startGame() {
     hud.innerHTML = `<div class="row"><b class="jua" style="font-size:20px">${g.r + 1}판 · ${esc(r.title)}</b><span class="spacer"></span><span class="muted">${esc(r.hint)}</span></div><div class="tl">${r.cards.map((c, i) => `<span class="${i < g.next ? 'got' : ''}">${i < g.next ? esc(c.text) : i + 1}</span>`).join('')}</div>`;
   };
   const menu = html => { over.innerHTML = `<div class="card ctrl gmenu">${html}</div>`; over.hidden = false; };
-  function startRound(i) { g.r = i; g.next = 0; g.cards = []; g.miss = 0; g.spawnT = 0.3; g.since = 0; g.running = true; over.hidden = true; hudDraw(); }
+  function startRound(i) { if (i >= MG.rounds.length) return; over.innerHTML = ''; g.r = i; g.next = 0; g.cards = []; g.miss = 0; g.spawnT = 0.3; g.since = 0; g.running = true; over.hidden = true; hudDraw(); }
   function roundEnd() {
     g.running = false; g.cards = []; SFX.play('clear');
     const star = g.miss === 0 ? 3 : g.miss <= 2 ? 2 : 1;
@@ -991,7 +998,7 @@ view.addEventListener('click', e => {
   else if (t.id === 'prev') { step = Math.max(0, step - 1); render(); }
   else if (t.dataset.pick) { const q = questions.find(x => x.id.toLowerCase() === location.hash.slice(6)); st.answers[q.id] = +t.dataset.pick; SFX.play(+t.dataset.pick === q.answer ? 'correct' : 'think'); save(); render(); }
   else if (t.dataset.flag) { if (!st.flags.includes(t.dataset.flag)) st.flags.push(t.dataset.flag); save(); t.textContent = '이상해요 표시함'; }
-  else if (t.id === 'finish') { SFX.play('clear'); if (!st.done.includes(t.dataset.scene)) st.done.push(t.dataset.scene); save(); location.hash = '#map'; }
+  else if (t.id === 'finish') { SFX.play('clear'); st.days[ymd(new Date())] = 1; if (!st.done.includes(t.dataset.scene)) st.done.push(t.dataset.scene); save(); location.hash = '#map'; }
   else if (t.id === 'reset') { st = { done: [], answers: {}, flags: [], relics: [] }; save(); render(); }
 });
 const sndBtn = $('#snd');
