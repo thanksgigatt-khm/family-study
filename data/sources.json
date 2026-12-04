@@ -403,5 +403,78 @@
     "title": "연천 전곡리 유적",
     "url": "https://encykorea.aks.ac.kr/Article/E0049243",
     "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "S-moe-sci2022",
+    "institution": "moe",
+    "institutionName": "교육부",
+    "site": "교육부 고시 제2022-33호 [별책 9]",
+    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화",
+    "url": "https://dn22.vivasam.com/VS/ES/scn/106407/promo_library/ref_common/%EA%B3%BC%ED%95%99%EA%B3%BC%20%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95.pdf",
+    "checkedAt": "2026-12-04",
+    "note": "고시 원문 PDF(비상교육 비바샘 게시본). 국가교육과정정보센터 원문 주소를 찾으면 바꾼다"
+  },
+  {
+    "id": "S-stdict-274034",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "자극(磁極)",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EA%B7%B9",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-stdict-232214",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "엔극(N極)",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%97%94%EA%B7%B9",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-stdict-58616",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "나침반",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%82%98%EC%B9%A8%EB%B0%98",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-sciall-37849",
+    "institution": "kofac",
+    "institutionName": "한국과학창의재단",
+    "site": "사이언스올 과학백과사전",
+    "title": "자석(magnet)",
+    "url": "https://www.scienceall.com/brd/board/390/L/menu/317?brdType=R&bbsSn=37849",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-sciall-186044",
+    "institution": "kofac",
+    "institutionName": "한국과학창의재단",
+    "site": "사이언스올 과학백과사전",
+    "title": "막대자석(bar magnet)",
+    "url": "https://www.scienceall.com/brd/board/390/L/menu/317?brdType=R&bbsSn=186044",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-sciall-167080",
+    "institution": "kofac",
+    "institutionName": "한국과학창의재단",
+    "site": "사이언스올 과학백과사전",
+    "title": "나침반 바늘(compass needle)",
+    "url": "https://www.scienceall.com/brd/board/390/L/menu/317?brdType=R&bbsSn=167080",
+    "checkedAt": "2026-12-04"
+  },
+  {
+    "id": "S-ytn-20181008",
+    "institution": "ytn",
+    "institutionName": "YTN",
+    "site": "YTN 사이언스 [30초 과학]",
+    "title": "자석을 반으로 자르면 어떻게 될까?!",
+    "url": "https://www.ytn.co.kr/_ln/0105_201810081456272928",
+    "checkedAt": "2026-12-04"
   }
 ]

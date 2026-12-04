@@ -1,0 +1,149 @@
+[
+  {
+    "id": "SQ1-01",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "M01"
+    ],
+    "prompt": "자석은 철로 된 물체를 끌어당긴다.",
+    "answer": true,
+    "explain": "자석은 철로 된 물체를 끌어당겨요."
+  },
+  {
+    "id": "SQ1-02",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "M01"
+    ],
+    "prompt": "자석에 붙는 것은?",
+    "choices": [
+      "철로 만든 클립",
+      "나무젓가락",
+      "플라스틱 자",
+      "종이컵"
+    ],
+    "answer": 1,
+    "explain": "철로 된 물체가 자석에 붙어요."
+  },
+  {
+    "id": "SQ1-03",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "M01"
+    ],
+    "prompt": "자석은 ___로 된 물체를 끌어당겨요.",
+    "choices": [
+      "나무",
+      "유리",
+      "고무",
+      "철"
+    ],
+    "answer": 4,
+    "explain": "자석이 끌어당기는 것은 철로 된 물체예요."
+  },
+  {
+    "id": "SQ2-01",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "M02"
+    ],
+    "prompt": "자석에서 끌어당기는 힘이 가장 센 곳을 ___이라고 해요.",
+    "choices": [
+      "색",
+      "극",
+      "중심",
+      "무게"
+    ],
+    "answer": 2,
+    "explain": "끌어당기는 힘이 가장 센 곳이 자석의 극이에요."
+  },
+  {
+    "id": "SQ2-02",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "M04"
+    ],
+    "prompt": "자석의 같은 극끼리는 서로 끌어당긴다.",
+    "answer": false,
+    "explain": "같은 극끼리는 밀어 내고, 다른 극끼리 끌어당겨요."
+  },
+  {
+    "id": "SQ2-03",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "match",
+    "facts": [
+      "M04"
+    ],
+    "prompt": "두 극을 가까이하면 어떻게 될까요? 짝을 맞춰요.",
+    "pairs": [
+      {
+        "left": "N극과 S극",
+        "right": "끌어당긴다"
+      },
+      {
+        "left": "S극과 S극",
+        "right": "밀어 낸다"
+      }
+    ],
+    "explain": "다른 극끼리는 끌어당기고, 같은 극끼리는 밀어 내요."
+  },
+  {
+    "id": "SQ3-01",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "M07"
+    ],
+    "prompt": "나침반 바늘의 N극은 남쪽을 가리킨다.",
+    "answer": false,
+    "explain": "나침반 바늘에서 북쪽을 가리키는 쪽이 N극이에요."
+  },
+  {
+    "id": "SQ3-02",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "M06"
+    ],
+    "prompt": "나침반은 자석 바늘이 ___을 가리키는 성질을 이용해요.",
+    "choices": [
+      "가운데",
+      "남북",
+      "위아래",
+      "앞뒤"
+    ],
+    "answer": 2,
+    "explain": "자석 바늘이 남북을 가리키는 성질로 방향을 알려 줘요."
+  },
+  {
+    "id": "SQ3-03",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "M08"
+    ],
+    "prompt": "나침반을 쓰는 때는?",
+    "choices": [
+      "물건의 무게를 잴 때",
+      "연필의 길이를 잴 때",
+      "배가 나아갈 방향을 찾을 때",
+      "물의 온도를 잴 때"
+    ],
+    "answer": 3,
+    "explain": "나침반은 배나 비행기가 방향을 찾는 데 쓰여요."
+  }
+]

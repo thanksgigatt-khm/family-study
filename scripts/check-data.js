@@ -415,6 +415,119 @@ for (const subj of subjectsDoc?.subjects ?? []) {
   }
 }
 
+// ── 자기주도 과학 (docs/과학_자기주도_기획.md 7~9장) ──────────
+//   단원 목록 data/science/units.json, 진도 data/science/g4/schedule.json,
+//   단원 폴더마다 facts·lessons·questions·wrapup.json
+{
+  const unitsDoc = readJson('science/units.json', null);
+  const units = unitsDoc?.units ?? [];
+  const unitIds = new Set();
+  const BASIC = new Set(subjectsDoc?.modes?.basic?.types ?? []);
+  const KINDS = new Set(['왜?', '만약에?', '생활 연결', '궁금한 것']);
+  for (const u of units) {
+    const w = `science/units ${u.id}`;
+    if (unitIds.has(u.id)) err(w, 'id 중복');
+    unitIds.add(u.id);
+    if (!nonEmpty(u.name)) err(w, '단원 이름 없음');
+    for (const s of u.standards ?? []) if (!/^\d과\d{2}-\d{2}$/.test(s.code ?? '') || !nonEmpty(s.text)) err(w, `성취기준 형식 오류: ${s.code}`);
+    if (u.status !== 'ready') continue;
+    const dir = `science/${u.dir}`;
+    if (!fs.existsSync(path.join(DATA, dir))) { err(w, '단원 폴더 없음'); continue; }
+
+    // 사실표: 한국사와 같은 규칙(verified = 서로 다른 기관 2곳, 별도 재검사)
+    const facts = new Map();
+    for (const f of readJson(path.join(dir, 'facts.json'), [])) {
+      const fw = `${dir}/facts ${f.id}`;
+      if (facts.has(f.id)) err(fw, 'id 중복');
+      facts.set(f.id, f);
+      if (f.unit !== u.id) err(fw, `unit 값(${f.unit})이 단원(${u.id})과 다름`);
+      if (!nonEmpty(f.text)) err(fw, '사실 문장 없음');
+      if (!LEVELS.has(f.level)) err(fw, `level 오류: ${f.level}`);
+      if (!FACT_STATUS.has(f.status)) err(fw, `status 오류: ${f.status}`);
+      if (!RECHECK.has(f.recheck)) err(fw, `recheck 오류: ${f.recheck}`);
+      if (!isDate(f.checkedAt)) err(fw, '확인일 없음');
+      const insts = new Set();
+      for (const sid of f.sources ?? []) { const s = sources.get(sid); if (!s) err(fw, `없는 출처 ${sid}`); else insts.add(s.institution); }
+      if (f.status === 'verified' && insts.size < 2) err(fw, `verified인데 출처 기관이 ${insts.size}곳 (서로 다른 기관 2곳 이상 필요)`);
+      if (f.keys !== undefined) {
+        if (!Array.isArray(f.keys) || f.keys.length === 0 || f.keys.length > 3) err(fw, '핵심어(keys)는 1~3개');
+        else for (const k of f.keys) if (!f.text.includes(k)) err(fw, `핵심어 '${k}'가 사실 문장에 없음`);
+      }
+      counts.facts++;
+    }
+
+    // 차례: 용어 2~3개(설명·예·그림·근거), 생각 질문 1개
+    const L = readJson(path.join(dir, 'lessons.json'), { lessons: [] });
+    const firstLesson = new Map(); // 사실이 처음 나오는 차례
+    (L.lessons ?? []).forEach((l, i) => {
+      const lw = `${dir}/lessons ${l.no}`;
+      if (l.no !== i + 1) err(lw, '차례 번호는 1부터 차례대로');
+      if (!nonEmpty(l.title)) err(lw, '제목 없음');
+      const codes = new Set((u.standards ?? []).map((s) => s.code));
+      for (const c of l.standards ?? []) if (!codes.has(c)) err(lw, `단원에 없는 성취기준 ${c}`);
+      if (!Array.isArray(l.terms) || l.terms.length < 2 || l.terms.length > 3) err(lw, '용어는 2~3개');
+      for (const t of l.terms ?? []) {
+        const tw = `${lw} '${t.term}'`;
+        if (!nonEmpty(t.term) || !nonEmpty(t.explain) || !nonEmpty(t.example)) err(tw, '용어·설명·예 중 빈 것');
+        if ((t.explain.match(/[.?!]/g) ?? []).length > 2) err(tw, '설명은 1~2문장');
+        if (!nonEmpty(t.fig)) err(tw, '그림 id(fig) 없음');
+        checkFactRefs(tw, t.facts, facts);
+        for (const id of t.facts ?? []) if (!firstLesson.has(id)) firstLesson.set(id, l.no);
+      }
+      if (!l.think || !KINDS.has(l.think.kind) || !nonEmpty(l.think.text)) err(lw, `생각 질문(think) 종류는 ${[...KINDS].join('·')}`);
+      else if (l.think.facts) checkFactRefs(`${lw} 생각 질문`, l.think.facts, facts);
+    });
+    const nLessons = (L.lessons ?? []).length;
+
+    // 확인 문제: 기초 개념 유형만, 아직 안 연 차례의 사실은 쓰지 않음
+    const qids = new Set();
+    const checkQ = (qw, q, lesson) => {
+      if (qids.has(q.id)) err(qw, 'id 중복');
+      qids.add(q.id);
+      if (!BASIC.has(q.type)) err(qw, `기초 개념 유형(${[...BASIC].join('·')})만`);
+      if (!nonEmpty(q.prompt)) err(qw, '문제(prompt) 없음');
+      if (!nonEmpty(q.explain)) warn(qw, '해설(explain) 없음');
+      checkFactRefs(qw, q.facts, facts);
+      for (const id of q.facts ?? []) {
+        if (!firstLesson.has(id)) err(qw, `${id}는 어느 차례에서도 배우지 않음`);
+        else if (firstLesson.get(id) > lesson) err(qw, `${id}는 ${firstLesson.get(id)}번째 차례에서 배움 — ${lesson}번째 차례 문제로 못 냄`);
+      }
+      checkByType(qw, q);
+      counts.questions++;
+    };
+    for (const q of readJson(path.join(dir, 'questions.json'), [])) {
+      const qw = `${dir}/questions ${q.id}`;
+      if (!Number.isInteger(q.lesson) || q.lesson < 1 || q.lesson > nLessons) err(qw, `lesson은 1~${nLessons}`);
+      checkQ(qw, q, q.lesson);
+    }
+
+    // 단원 마무리: 생각이 바뀐 것, 연결 그림 용어 5~8개, 단원 문제 5개
+    const W = readJson(path.join(dir, 'wrapup.json'), null);
+    if (!W) err(dir, 'wrapup.json 없음');
+    else {
+      if (!nonEmpty(W.changed)) err(`${dir}/wrapup`, '생각이 바뀐 것(changed) 없음');
+      const mt = W.map?.terms ?? [];
+      if (mt.length < 5 || mt.length > 8) err(`${dir}/wrapup`, '연결 그림 용어는 5~8개');
+      checkUnique(`${dir}/wrapup`, mt, '연결 그림 용어');
+      if ((W.questions ?? []).length !== 5) err(`${dir}/wrapup`, '단원 확인 문제는 5개');
+      for (const q of W.questions ?? []) checkQ(`${dir}/wrapup ${q.id}`, q, nLessons);
+    }
+  }
+
+  // 진도
+  const sch = readJson('science/g4/schedule.json', null);
+  if (sch) {
+    const w = 'science/g4/schedule';
+    if (!isDate(sch.start) || new Date(sch.start + 'T00:00:00').getDay() !== 1) err(w, 'start는 월요일 날짜(YYYY-MM-DD)');
+    const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+    if (!Array.isArray(sch.studyDays) || !sch.studyDays.length || sch.studyDays.some((d) => !DAYS.includes(d))) err(w, 'studyDays 오류');
+    for (const k of ['weeklyGoal', 'sessionsPerUnit']) if (!Number.isInteger(sch[k]) || sch[k] < 1) err(w, `${k}는 1 이상 정수`);
+    for (const d of sch.restWeeks ?? []) if (!isDate(d) || new Date(d + 'T00:00:00').getDay() !== 1) err(w, `쉬는 주는 월요일 날짜: ${d}`);
+    for (const id of sch.weeks ?? []) if (!unitIds.has(id)) err(w, `units.json에 없는 단원 ${id}`);
+    checkUnique(w, sch.weeks ?? [], '단원');
+  }
+}
+
 // ── 결과 ──────────────────────────────────────────────
 console.log(`사실 ${counts.facts} · 시험형 ${counts.questions} · 가족 퀴즈 ${counts.family} · 영상 ${counts.videos} · 대본 ${counts.scripts ?? 0} · 러너 문 ${counts.runner ?? 0} · 출처 ${sources.size}`);
 if (warnings.length) {

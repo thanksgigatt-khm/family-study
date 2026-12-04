@@ -84,6 +84,76 @@ section{padding-block:22px}
 .kid{padding:16px}.kid h3{font-size:20px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;background:var(--panel2);color:var(--sub)}
+.chip.on{color:var(--ink);border-color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:2px;font-weight:700}
+.chip.on svg{width:13px;height:13px;color:var(--accent)}
+.kids-lead{margin:2px 0 14px;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kids-lead .back{display:inline-flex;color:var(--sub)}.kids-lead .back svg{width:20px;height:20px}
+.sci-top{padding:14px 16px;margin-bottom:12px}
+.sci-top .motto{margin:0;font-size:17px;font-weight:700;color:var(--accent)}
+.sci-weeks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sci-weeks li{border:1px solid var(--line);border-radius:12px;font-size:14px}
+.sci-weeks .wrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 10px;color:inherit;text-decoration:none}
+.sci-weeks a.wrow .st{color:var(--accent);font-weight:700;display:inline-flex;align-items:center}
+.sci-weeks .st svg{width:14px;height:14px}
+.sd-go{margin-bottom:12px}
+.big-btn span+span{margin-top:1px}
+.sci-weeks li.fin .st{color:var(--green);font-weight:700}
+.sd-datebox{position:relative;display:inline-block;border-bottom:1.5px dashed currentColor;cursor:pointer}
+.sd-datebox .sd-date{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.nb-h .sd-datebox{color:#6b6550}
+.sd-dayrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-top:10px;font-size:15px;font-weight:600}
+.sd-dayrow .sd-datebox{font-size:17px;color:var(--accent)}
+/* 과학 하루 흐름 */
+.sd-head{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.sd-head .back{display:inline-flex;color:var(--sub)}.sd-head .back svg{width:22px;height:22px}
+.sd-head b{display:block;font-size:16px}.sd-head span{font-size:13px;color:var(--sub)}
+.sd-steps{margin-bottom:10px}
+.sd-card{padding:14px 16px}
+.sd-top{margin-bottom:4px}
+.sd-tag{font-size:12px;font-weight:700;color:var(--accent)}
+.sd-term{font-size:26px;margin:2px 0 6px}
+.sfig{display:block;width:100%;max-height:150px;background:#f4f1e8;border-radius:12px;margin:4px 0 10px}
+.sfig .fl{font:800 17px var(--f);fill:#fff}
+.sfig .ft{font:700 13px var(--f);fill:#3b3f58}
+.sfig .ft.ok{fill:#2e8b57}
+.sfig .fd{font:700 13px var(--f);fill:#3b3f58}
+.sd-explain{font-size:18px;line-height:1.55;margin:0 0 8px}
+.sd-ex{font-size:15px;line-height:1.55;color:var(--sub);margin:0}
+.sd-ex b{display:block;font-size:12px;color:var(--ink);margin-bottom:1px}
+.sd-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.sd-foot .btn{min-width:150px}
+.sd-foot.row2{gap:8px}
+.sd-lead{font-size:14px;color:var(--sub);margin:0 0 8px}
+.sd-note{font-size:13px;margin:8px 0 0}
+.nb{background:#f7f4ea;color:#23263d;border-radius:12px;padding:12px;font-size:14px;border:2px solid #d9d2bd}
+.nb-h{font-weight:700;margin-bottom:8px}.nb-h span{color:#6b6550;font-weight:600}
+.nb-row{display:grid;grid-template-columns:38% 62%;border:1.5px solid #6b6550;border-bottom:0;min-height:34px}
+.nb-row span{padding:7px 8px}.nb-row span+span{border-left:1.5px solid #6b6550}
+.nb-th{font-weight:700;background:#ece6d3;min-height:0}
+.nb-wide{border:1.5px solid #6b6550;border-bottom:0;padding:7px 8px;min-height:44px}
+.nb-wide:last-child{border-bottom:1.5px solid #6b6550;min-height:64px}
+.nb .muted{color:#7d775f}
+.sd-q{font-size:19px;font-weight:700;line-height:1.45;margin:4px 0 12px}
+.sd-q .blank.filled{color:var(--green);border-color:var(--green)}
+.sd-q .blank{display:inline-block;min-width:54px;border-bottom:2.5px solid var(--accent);text-align:center;color:var(--accent)}
+.sciday .opt{min-height:50px}
+.sciday .opt:disabled{cursor:default}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ox .opt{justify-content:center;font-size:26px;min-height:64px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mt .opt{margin:0;justify-content:center;text-align:center}
+.opt.shake{animation:shake .4s}
+.sd-res{font-weight:700;font-size:17px;margin:10px 0 2px}.sd-res.ok{color:var(--green)}.sd-res.no{color:#ffd27a}
+.sd-exp{font-size:14.5px;color:var(--sub);margin:0;line-height:1.5}
+.sd-done{text-align:center;padding:22px 16px}
+.sd-done>svg{width:44px;height:44px;color:var(--green)}
+.sd-done h3{font-size:24px;margin:4px 0}
+.sd-done p{margin:4px 0}
+.sd-done .motto{color:var(--accent);font-weight:700;margin-top:12px}
+.sd-video{text-align:center;font-size:13px;margin-top:14px}.sd-video a{color:var(--sub)}
+.sci-weeks li.now{border-color:var(--accent)}
+.sci-weeks .wk{color:var(--accent);font-weight:700;font-size:13px}
+.sci-weeks .dt,.sci-weeks .st{color:var(--sub);font-size:12px}
+.sci-weeks b{font-weight:600;line-height:1.35;word-break:keep-all}
 /* 지도 */
 .chapters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
 .chap{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:700 17px var(--f);background:var(--panel);color:var(--sub)}
@@ -273,6 +343,8 @@ html.running .tabs{transform:translateY(110%);opacity:0;pointer-events:none}
 .big-btn.done{background:var(--panel2);color:var(--ink);border-color:rgba(63,184,113,.5)}
 .big-btn.done svg:first-child{color:var(--green)}
 .big-btn.wait{border-color:var(--line)}
+.big-btn span.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big-btn>div{min-width:0}
 .big-btn.wait svg:first-child{color:var(--sub)}
 .stop.locked{opacity:.55}
 .stop.locked .pic{filter:grayscale(.6) brightness(.7)}
@@ -545,9 +617,9 @@ function timeAvg(days = 14) {
    핵심어(사실표 keys)만 색을 다르게, 한 말풍선에 1~2개 */
 const hashText = s => { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) | 0; return (h >>> 0).toString(36); };
 function readWait(text) { const r = SCHED.read, n = text.replace(/\s/g, '').length; return Math.min(r.max, Math.max(r.min, n * r.perChar)); }
-function markKeys(text, ids) {
+function markKeys(text, ids, FM = F) {
   let html = esc(text);
-  const keys = [...new Set((ids || []).flatMap(id => (F[id] && F[id].keys) || []))].filter(k => text.includes(k))
+  const keys = [...new Set((ids || []).flatMap(id => (FM[id] && FM[id].keys) || []))].filter(k => text.includes(k))
     .sort((a, b) => text.indexOf(a) - text.indexOf(b) || b.length - a.length);
   const pick = [];
   for (const k of keys) { if (pick.length >= 2) break; if (!pick.some(p => p.includes(k) || k.includes(p))) pick.push(k); }
@@ -555,7 +627,7 @@ function markKeys(text, ids) {
   return html;
 }
 
-let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS, RUNNER, SCHED;
+let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS, RUNNER, SCHED, SCI_UNITS, SCI_SCHED;
 const view = $('#view');
 async function load() {
   const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
@@ -565,9 +637,12 @@ async function load() {
   BOSS = await get(D + 'ch01/boss.json');
   RUNNER = await get(D + 'ch01/runner.json');
   SCHED = await get(D + 'ch01/schedule.json');
+  SCI_UNITS = (await get('data/science/units.json')).units;
+  SCI_SCHED = await get('data/science/g4/schedule.json');
+  await loadSci(get);
   F = Object.fromEntries(facts.map(f => [f.id, f]));
   // 하루 몫 기록: 예전에 끝낸 장면·보스전은 두 몫 모두 끝낸 것으로
-  st.parts ??= {}; st.seen ??= {};
+  st.parts ??= {}; st.seen ??= {}; st.sci ??= {}; st.sci.done ??= {}; st.sci.wrong ??= {};
   for (const id of st.done) { st.parts[`${id}:1`] ??= '이전'; st.parts[`${id}:2`] ??= '이전'; }
   if (st.bossBest && !st.parts.boss) st.parts.boss = '이전';
 }
@@ -609,14 +684,231 @@ function home() {
   </section>`;
 }
 
-/* ───────── 각자 공부 ───────── */
+/* ───────── 자기주도 (예전 '각자 공부') ─────────
+   맨 위 줄은 '자기주도' 하나만(render에서 바꿈), 본문 큰 제목 없이 안내 한 줄.
+   셋째 카드의 '과학'만 열림(docs/과학_자기주도_기획.md 11장 0단계), 나머지는 준비 중 */
 function kids() {
+  const open = { 셋째: { 과학: '#sci' } };
   return `
   <section>
-    <h2 class="pg-title" style="margin-bottom:14px">각자 공부</h2>
+    <p class="kids-lead">스스로 공부하고, 한 만큼 기록해요</p>
     <div class="kids">${[['첫째','고1 · 시험 대비'],['둘째','중1~3 · 시험 대비'],['셋째','초5~6 · 기초 개념']].map(([n, m]) => `
-      <div class="card kid"><h3>${n}</h3><p class="muted" style="margin:2px 0 0">${m}</p><div class="chips">${['국어','사회','과학'].map(s => `<span class="chip">${s} 준비 중</span>`).join('')}</div></div>`).join('')}</div>
+      <div class="card kid"><h3>${n}</h3><p class="muted" style="margin:2px 0 0">${m}</p><div class="chips">${['국어','사회','과학'].map(sj => open[n] && open[n][sj] ? `<a class="chip on" href="${open[n][sj]}">${sj}${SVGI.right}</a>` : `<span class="chip">${sj} 준비 중</span>`).join('')}</div></div>`).join('')}</div>
   </section>`;
+}
+/* 자기주도 과학: 단원 순서(어디까지 왔는지). 날짜는 정하지 않는다 — 기획 3장 12/4 수정 */
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const sciUnits = () => SCI_SCHED.weeks.map(id => SCI_UNITS.find(u => u.id === id));
+const sciDoneN = u => Object.keys(st.sci.done).filter(k => k.startsWith(u.id + ':')).length;
+function sci() {
+  const pl = sciPlan(), N = SCI_SCHED.sessionsPerUnit;
+  const last = Object.values(st.sci.done).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
+  const l = pl.state === 'open' && SCI[pl.unit.id].L.lessons[pl.no - 1];
+  return `
+  <section>
+    <p class="kids-lead"><a class="back" href="#kids">${SVGI.left}</a>셋째 · 과학 <span class="muted">4학년 복습 → 5학년 1학기 예습</span></p>
+    <div class="card sci-top">
+      <p class="motto">Slow and steady wins the race.</p>
+      <p class="muted" style="margin:4px 0 0">한 단원은 ${N}번(개념 ${N - 1}번 + 단원 마무리). 한 차례를 끝내면 다음 차례가 열려요.</p>
+      <p class="muted" style="margin:2px 0 0">한 번에 15~20분: 앱에서 개념 → 노트에 정리 → 확인 문제 → 생각 질문</p>
+    </div>
+    ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#sci-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
+      : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
+    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`).join(' ')).join('')}</span></div>` : ''}
+    <ol class="sci-weeks">${sciUnits().map((u, i) => {
+      const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
+      const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SCI[u.id] ? '' : '준비 중';
+      return `<li class="${cur ? 'now' : ''} ${d >= N ? 'fin' : ''}"><${tag} class="wrow"${go ? ' href="#sci-day"' : ''}><span class="wk">${i + 1}</span><b>${u.grade}-${u.term} ${u.no}. ${esc(u.name)}</b><span class="st">${stt}</span></${tag}></li>`; }).join('')}</ol>
+  </section>`;
+}
+/* ───────── 자기주도 과학: 하루 흐름 (docs/과학_자기주도_기획.md 4~7장, 11장 2단계) ─────────
+   오늘 차례 열기 → 개념(용어마다 한 장: 그림·쉬운 설명·생활 속 예, 읽을 시간이 지나야 다음)
+   → 노트 틀(화면을 보고 노트에 옮겨 쓰기) → 확인 문제 → 생각 질문 → '노트 다 썼어요' = 오늘 완료.
+   날짜는 정하지 않는다: 차례는 끝낸 순서대로 하나씩 열리고, 공부한 날짜는 아이가 적는다(기본값 오늘, 오늘 이후 불가).
+   그 날짜가 노트 틀 [날짜]와 기록에 쓰인다. ?test=all 이면 '차례 바로 열기'(기록 안 함).
+   단원 마무리(4번째)와 주 진행·잊을 때쯤 다시는 3단계 */
+const SCI = {}; // 단원 id → { unit, F, L, Q, W }
+async function loadSci(get) {
+  for (const u of SCI_UNITS.filter(x => x.status === 'ready')) {
+    const b = `data/science/${u.dir}/`;
+    const [f, L, Q, W] = await Promise.all(['facts', 'lessons', 'questions', 'wrapup'].map(n => get(b + n + '.json')));
+    SCI[u.id] = { unit: u, F: Object.fromEntries(f.map(x => [x.id, x])), L, Q, W };
+  }
+}
+const sciKey = (u, no) => `${u.id}:${no}`;
+const unitLabel = u => `${u.grade}-${u.term} ${u.name}`;
+function sciPlan() {
+  const N = SCI_SCHED.sessionsPerUnit;
+  for (const u of sciUnits()) {
+    const no = Array.from({ length: N }, (_, i) => i + 1).find(i => !st.sci.done[sciKey(u, i)]);
+    if (!no) continue;
+    if (!SCI[u.id]) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} 자료를 준비하고 있어요` };
+    if (!SCI[u.id].L.lessons[no - 1]) return { state: 'wrapup', unit: u, no, msg: `${unitLabel(u)} ${no}/${N} 단원 마무리 화면은 다음 단계에서 열려요` };
+    return { state: 'open', unit: u, no };
+  }
+  return { state: 'all-done', msg: '모든 단원을 마쳤어요' };
+}
+
+/* 개념 그림: 코드로 그린 단순 도식(N극 빨강, S극 파랑) */
+const MAG = (x, y, w, h, flip = false, lbl = true) => {
+  const a = flip ? ['#4f7bd9', 'S'] : ['#e0504a', 'N'], b = flip ? ['#e0504a', 'N'] : ['#4f7bd9', 'S'];
+  return `<g><rect x="${x}" y="${y}" width="${w / 2}" height="${h}" rx="4" fill="${a[0]}"/><rect x="${x + w / 2}" y="${y}" width="${w / 2}" height="${h}" rx="4" fill="${b[0]}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#1b1f3b" stroke-width="2.5"/>${lbl ? `<text x="${x + w / 4}" y="${y + h / 2 + 6}" text-anchor="middle" class="fl">${a[1]}</text><text x="${x + w * 3 / 4}" y="${y + h / 2 + 6}" text-anchor="middle" class="fl">${b[1]}</text>` : ''}</g>`;
+};
+const CLIP = (x, y, r = 0) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0v-14a5 5 0 0 1 10 0v18a3.5 3.5 0 0 1-7 0v-14" fill="none" stroke="#9aa3b5" stroke-width="2.6" stroke-linecap="round"/>`;
+const ARW = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#f2b631" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b631"/></marker></defs>';
+const T = (x, y, s, cls = 'ft') => `<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
+const SCI_FIG = {
+  'fig-attract': `${MAG(20, 50, 110, 34)}${ARW(205, 67, 150, 67)}${CLIP(222, 80, -90)}${T(232, 112, '철로 만든 클립')}${T(75, 112, '자석')}`,
+  'fig-iron': `${MAG(95, 22, 110, 30)}${CLIP(115, 66)}${CLIP(140, 67, 8)}<path d="M178 53v38" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/><path d="M172 53h12" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/>${T(150, 116, '철로 된 물체가 붙어요')}`,
+  'fig-poles': `${MAG(70, 42, 160, 34, false, false)}${CLIP(60, 98, 20)}${CLIP(76, 102)}${CLIP(92, 99, -15)}${CLIP(208, 99, 15)}${CLIP(224, 102)}${CLIP(240, 98, -20)}${CLIP(150, 94)}${T(83, 32, '극')}${T(217, 32, '극')}${T(150, 128, '클립이 가장 많이 붙는 곳 = 극')}`,
+  'fig-ns': `${MAG(60, 40, 180, 40)}${T(105, 104, 'N극')}${T(195, 104, 'S극')}`,
+  'fig-repel': `${MAG(10, 22, 80, 26)}${MAG(96, 22, 80, 26)}${T(240, 40, '착 붙어요', 'ft ok')}${MAG(10, 84, 80, 26, true)}${MAG(126, 84, 80, 26)}${ARW(58, 74, 22, 74)}${ARW(158, 74, 194, 74)}${T(250, 100, '밀려나요')}`,
+  'fig-compass': `<circle cx="150" cy="68" r="52" fill="#f4f1e8" stroke="#1b1f3b" stroke-width="3"/>${T(150, 30, '북', 'fd')}${T(150, 114, '남', 'fd')}${T(110, 74, '서', 'fd')}${T(190, 74, '동', 'fd')}<path d="M150 36L159 68H141z" fill="#e0504a" stroke="#1b1f3b" stroke-width="2"/><path d="M150 100L159 68H141z" fill="#4f7bd9" stroke="#1b1f3b" stroke-width="2"/><circle cx="150" cy="68" r="4" fill="#1b1f3b"/>`,
+  'fig-needle': `<path d="M150 14v20" stroke="#f2b631" stroke-width="3" marker-end="url(#ah)" transform="rotate(180 150 24)"/>${T(150, 12, '북쪽')}<path d="M150 40L166 70H134z" fill="#e0504a" stroke="#1b1f3b" stroke-width="2.5"/><path d="M150 100L166 70H134z" fill="#4f7bd9" stroke="#1b1f3b" stroke-width="2.5"/>${T(150, 64, 'N', 'fl')}${T(150, 90, 'S', 'fl')}${T(150, 120, '남쪽')}`,
+};
+const sciFig = id => SCI_FIG[id] ? `<svg class="sfig" viewBox="0 0 300 130" role="img" aria-hidden="true">${DEFS}${SCI_FIG[id]}</svg>` : '';
+
+function sciDayView(u, no) {
+  const l = SCI[u.id].L.lessons[no - 1];
+  return `
+  <section class="sciday">
+    <div class="sd-head"><a class="back" href="#sci" aria-label="과학 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SCI_SCHED.sessionsPerUnit} ${l ? esc(l.title) : '단원 마무리'}</span></div></div>
+    <div class="steps sd-steps">${['개념', '노트', '문제', '생각'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
+    <div id="sdb"></div>
+  </section>`;
+}
+function startSciDay(u, no) {
+  stopPlay();
+  const D = SCI[u.id], l = D.L.lessons[no - 1], box = $('#sdb');
+  const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => clearTimeout(p.tm) };
+  const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
+  const qs = D.Q.filter(q => q.lesson === no);
+  let wrongN = 0;
+  const maxDay = isoDay(now());
+  p.date = maxDay;
+  const dateField = () => `<span class="sd-datebox"><span class="sd-date-show">${fmtMD(parseYmd(p.date))}</span><input type="date" class="sd-date" value="${p.date}" max="${maxDay}" aria-label="공부한 날짜 고르기"></span>`;
+  const bindDate = () => box.querySelectorAll('.sd-date').forEach(inp => { inp.onclick = () => { try { inp.showPicker(); } catch {} }; inp.onchange = () => {
+    if (!inp.value || inp.value > maxDay) inp.value = p.date; // 오늘 이후는 못 고름
+    p.date = inp.value;
+    box.querySelectorAll('.sd-date-show').forEach(sh => { sh.textContent = fmtMD(parseYmd(p.date)); });
+  }; });
+  // '다음' 버튼: 처음 보는 글이면 읽을 시간이 지나야 눌림(14장 규칙 그대로)
+  function nextBtn(label, text, fn) {
+    const rk = hashText(text), wait = st.seen[rk] ? 0 : readWait(text);
+    const nb = $('#sdNext');
+    nb.textContent = label; nb.onclick = () => { st.seen[rk] = 1; save(); fn(); };
+    clearTimeout(p.tm);
+    if (wait) {
+      nb.disabled = true; nb.style.setProperty('--wt', wait + 's'); nb.classList.add('waitfill');
+      requestAnimationFrame(() => requestAnimationFrame(() => nb.classList.add('go')));
+      p.tm = setTimeout(() => { nb.disabled = false; nb.classList.remove('waitfill', 'go'); }, wait * 1000);
+    }
+  }
+  const foot = () => `<div class="sd-foot"><button class="btn" id="sdNext"></button></div>`;
+
+  // 1. 개념: 용어마다 한 장
+  function concept(i) {
+    setStep(0);
+    const t = l.terms[i];
+    box.innerHTML = `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">오늘 용어 ${i + 1}/${l.terms.length}</span></div>
+      <h3 class="sd-term">${esc(t.term)}</h3>
+      ${sciFig(t.fig)}
+      <p class="sd-explain">${markKeys(t.explain, t.facts, D.F)}</p>
+      <p class="sd-ex"><b>생활 속 예</b>${esc(t.example)}</p>
+    </div>${foot()}`;
+    nextBtn(i < l.terms.length - 1 ? '다음 용어' : '노트 틀 보기', t.explain + t.example, () => i < l.terms.length - 1 ? concept(i + 1) : note());
+  }
+  // 2. 노트 틀: 매일 같은 모양, 빈칸 그대로
+  function note() {
+    setStep(1);
+    box.innerHTML = `<div class="sd-lead">화면을 보고 노트에 옮겨 써요. ${esc(D.L.noteHint)}.</div>
+    <div class="nb">
+      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(l.title)}</div>
+      <div class="nb-row nb-th"><span>용어</span><span>내 말로 뜻 한 줄</span></div>
+      ${l.terms.map(t => `<div class="nb-row"><span>${esc(t.term)}</span><span></span></div>`).join('')}
+      <div class="nb-wide">그림 또는 생활 속 예 하나</div>
+      <div class="nb-wide">생각 질문: <span class="muted">문제를 풀고 나서 적어요</span><br>내 생각:</div>
+    </div>
+    ${no === 1 ? '<p class="muted sd-note">새 단원이니 노트 새 쪽에서 시작해요.</p>' : ''}${foot()}`;
+    bindDate();
+    const nb = $('#sdNext'); nb.textContent = '노트에 옮겨 썼어요'; nb.onclick = () => quiz(0);
+  }
+  // 3. 확인 문제: 한 문제씩, 틀리면 오답 노트로
+  function quiz(i) {
+    setStep(2);
+    const q = qs[i];
+    if (!q) { think(); return; }
+    const top = `<div class="row sd-top"><span class="sd-tag">확인 문제 ${i + 1}/${qs.length}</span></div>`;
+    const prompt = q.type === 'blank' ? esc(q.prompt).replace('___', '<span class="blank">?</span>') : esc(q.prompt);
+    let body = '';
+    if (q.type === 'ox') body = `<div class="ox">${[[true, 'O'], [false, 'X']].map(([v, s]) => `<button class="opt" data-a="${v}"><b>${s}</b></button>`).join('')}</div>`;
+    else if (q.type === 'match') {
+      const rights = [...q.pairs.map(x => x.right)].reverse();
+      body = `<p class="muted sd-note">왼쪽을 누르고, 짝이 되는 오른쪽을 눌러요.</p><div class="mt">${q.pairs.map((x, k) => `<button class="opt" data-l="${k}">${esc(x.left)}</button><button class="opt" data-r="${esc(rights[k])}">${esc(rights[k])}</button>`).join('')}</div>`;
+    } else body = q.choices.map((c, k) => `<button class="opt" data-a="${k + 1}"><span class="jua">${NUM[k]}</span><span>${esc(c)}</span></button>`).join('');
+    box.innerHTML = `<div class="card sd-card">${top}<p class="sd-q">${prompt}</p>${body}<div id="sdRes"></div></div>${foot()}`;
+    const nb = $('#sdNext'); nb.textContent = '다음'; nb.hidden = true;
+    const done = ok => {
+      if (!ok) { wrongN++; st.sci.wrong[q.id] = p.date; } else if (st.sci.wrong[q.id]) st.sci.wrong[q.id] = st.sci.wrong[q.id]; // 오답 노트에서 빼는 건 3단계(다시 맞혔을 때)
+      save(); SFX.play(ok ? 'correct' : 'think');
+      box.querySelectorAll('[data-a],[data-l],[data-r]').forEach(b => b.disabled = true);
+      const right = q.type === 'ox' ? (q.answer ? 'O' : 'X') : q.type === 'match' ? '' : `${NUM[q.answer - 1]} ${q.choices[q.answer - 1]}`;
+      $('#sdRes').innerHTML = `<p class="sd-res ${ok ? 'ok' : 'no'}">${ok ? '맞았어요' : `다시 생각해 보자${right ? ` · 정답 ${esc(right)}` : ''}`}</p><p class="sd-exp">${esc(q.explain)}</p>`;
+      const bl = box.querySelector('.blank'); if (bl && q.choices) { bl.textContent = q.choices[q.answer - 1]; bl.classList.add('filled'); }
+      nb.hidden = false; nb.onclick = () => quiz(i + 1); nb.focus({ preventScroll: true });
+    };
+    if (q.type === 'match') {
+      let pick = null, miss = false, left = q.pairs.length;
+      box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-l]').forEach(x => x.classList.remove('sel')); pick = b; b.classList.add('sel'); });
+      box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        if (!pick) return;
+        const pair = q.pairs[+pick.dataset.l];
+        if (pair.right === b.dataset.r) { pick.classList.replace('sel', 'right'); b.classList.add('right'); pick.disabled = b.disabled = true; pick = null; SFX.play('pop'); if (--left === 0) done(!miss); }
+        else { miss = true; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); SFX.play('think'); }
+      });
+    } else box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      const v = b.dataset.a, ok = q.type === 'ox' ? String(q.answer) === v : +v === q.answer;
+      b.classList.add(ok ? 'right' : 'tried');
+      if (!ok) { const r = box.querySelector(`[data-a="${q.type === 'ox' ? String(q.answer) : q.answer}"]`); if (r) r.classList.add('right'); }
+      done(ok);
+    });
+  }
+  // 4. 생각 질문: 노트 맨 아래에 내 생각, 채점 없음
+  function think() {
+    setStep(3);
+    box.innerHTML = `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">생각 질문 · ${esc(l.think.kind)}</span></div>
+      <p class="sd-q">${esc(l.think.text)}</p>
+      <p class="sd-ex">노트 맨 아래 '내 생각:'에 내 말로 적어요. 정답은 없어요.</p>
+    </div>
+    <label class="card sd-dayrow"><span>공부한 날짜</span>${dateField()}</label>${foot()}`;
+    bindDate();
+    nextBtn('노트 다 썼어요', l.think.text, finish);
+  }
+  // 5. 오늘 완료
+  function finish() {
+    setStep(4);
+    if (!NO_SAVE) { st.sci.done[sciKey(u, no)] = p.date; save(); } // 아이가 적은 공부한 날짜
+    SFX.play('clear');
+    box.innerHTML = `<div class="card sd-card sd-done">
+      ${SVGI.check}
+      <h3>차례 완료</h3>
+      <p>${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(l.title)}</p>
+      <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
+      <p class="muted">확인 문제 ${qs.length - wrongN}/${qs.length}${wrongN ? ' · 헷갈린 문제는 다음에 다시 나와요' : ''}</p>
+      <p class="motto">Slow and steady wins the race.</p>
+      ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
+    </div>
+    <div class="sd-foot row2"><a class="btn white" href="#home">홈</a><a class="btn" href="#sci">과학 지도</a></div>
+    ${l.video ? `<p class="sd-video"><a href="${esc(l.video.url)}" target="_blank" rel="noopener">영상으로 더 보기</a></p>` : ''}`;
+  }
+  concept(0);
+}
+function sciLockView(msg) {
+  return `<section><div class="card lockcard">${SVGI.calendar}<h3>${esc(msg)}</h3><p>과학 지도에서 단원과 날짜를 볼 수 있어요.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="#sci">과학 지도</a></div></div></section>`;
 }
 
 /* ───────── 지도 ───────── */
@@ -1186,13 +1478,13 @@ const iga = w => (w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '이' : '가'; // 
 const eul = w => (w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를';
 function runEraNote() {
   const e = runEras();
-  return e.next ? `다음 시대: ${e.next.scene}${eul(e.next.scene)} 끝내면 ${e.next.era.replace(/ 시대$/, '')}` : '모든 시대가 열렸어요';
+  return e.next ? `다음: ${e.next.era.replace(/ 시대$/, '')}` : '모든 시대 열림';
 }
 // 홈 카드용 짧은 판 수
 function runsShort() {
-  if (TEST_ALL) return '테스트: 판 수 제한 없음';
+  if (TEST_ALL) return '테스트: 제한 없음';
   const n = runsLeft();
-  return n > 0 ? `오늘 남은 판 ${n}` : missionDoneToday() ? '오늘 판을 다 달렸어요' : `오늘 미션을 끝내면 ${SCHED.runsAfterMission}판`;
+  return n > 0 ? `남은 판 ${n}` : missionDoneToday() ? '오늘 판 끝' : `미션 뒤 ${SCHED.runsAfterMission}판`;
 }
 // 문제 순서: ① 오답 노트 ② 잊을 때쯤 다시(이틀 넘게 전에 맞힌 것) ③ 아직 안 푼 것 ④ 나머지
 function runPick(gates, n) {
@@ -1923,6 +2215,16 @@ function render() {
   else if (h === 'map') { html = map(); tab = 'map'; }
   else if (h === 'dex') { html = dex(); tab = 'dex'; }
   else if (h === 'kids') { html = kids(); tab = 'kids'; }
+  else if (h === 'sci') { html = sci(); tab = 'kids'; }
+  else if (h.startsWith('sci-day')) {
+    tab = 'kids';
+    const want = +h.split('~')[1] || 0, pl = sciPlan();
+    let u = pl.state === 'open' ? pl.unit : null, no = pl.no;
+    if (TEST_ALL) { u = (pl.unit && SCI[pl.unit.id]) ? pl.unit : SCI_UNITS.find(x => SCI[x.id]); no = want || pl.no || 1; }
+    if (!u) html = sciLockView(pl.msg);
+    else if (!SCI[u.id].L.lessons[no - 1]) html = sciLockView('단원 마무리(4번째) 화면은 다음 단계에서 열려요');
+    else { html = sciDayView(u, no); after = () => startSciDay(u, no); }
+  }
   else if (h === 'run') { html = runView(); tab = 'run'; after = startRun; }
   else if (h === 'game' && GAME_ON) { html = gameView(); tab = 'map'; after = startGame; }
   else if (h === 'game') { html = map(); tab = 'map'; } // 받아먹기 꺼 둠
@@ -1931,6 +2233,7 @@ function render() {
   document.documentElement.classList.toggle('on-run', h === 'run');
   document.documentElement.classList.toggle('on-boss', h === 'boss' && !bossAccess().locked);
   view.innerHTML = html;
+  $('.top h1').innerHTML = tab === 'kids' ? '자기주도' : '가족 공부<span>한국사</span>';
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.r === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (after) after();
 }
@@ -1946,7 +2249,7 @@ view.addEventListener('click', e => {
   else if (t.id === 'finish') { SFX.play('clear'); const sid = t.dataset.scene, pl = plan(); if (pl.state === 'open' && pl.next.id === `${sid}:2`) markPortion(pl.next.id); if (!st.done.includes(sid)) st.done.push(sid); save(); location.hash = '#home'; }
   else if (t.id === 'reset') { st = { done: [], answers: {}, flags: [], relics: [] }; save(); render(); }
 });
-document.querySelector('.tabs').innerHTML = [['home', '홈', 'home'], ['map', '1장', 'map'], ['run', '달리기', 'run'], ['dex', '도감', 'book'], ['kids', '각자', 'people']]
+document.querySelector('.tabs').innerHTML = [['home', '홈', 'home'], ['map', '1장', 'map'], ['run', '달리기', 'run'], ['dex', '도감', 'book'], ['kids', '자기주도', 'people']]
   .map(([r, label, ic]) => `<a href="#${r}" data-r="${r}">${SVGI[ic]}<span>${label}</span></a>`).join('');
 const sndBtn = $('#snd');
 const drawSnd = () => { const on = SFX.on; sndBtn.setAttribute('aria-pressed', on); sndBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기'); sndBtn.innerHTML = (on ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8M18.5 5.5c3 2.6 3 10.4 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>') + (on ? '소리' : '조용'); };
@@ -1955,11 +2258,12 @@ sndBtn.addEventListener('click', () => { SFX.set(!SFX.on); drawSnd(); SFX.play('
 document.addEventListener('click', e => {
   const b = e.target.closest('button, a.btn');
   if (!b || b.id === 'snd') return;
-  if (['sayNext', 'bnext', 'rnext', 'gnext', 'bgo', 'next'].includes(b.id)) { SFX.play('next'); return; }
+  if (['sayNext', 'bnext', 'rnext', 'gnext', 'bgo', 'next', 'sdNext'].includes(b.id)) { SFX.play('next'); return; }
   const d = b.dataset;
-  if (d.pick || d.c || d.bc || d.k || d.o || d.r || d.w || b.id === 'rep' || b.classList.contains('target')) return;
+  if (d.pick || d.c || d.bc || d.k || d.o || d.r || d.w || d.a || d.l || b.id === 'rep' || b.classList.contains('target')) return;
   SFX.play('tap');
 }, true);
+if (QS.get('from') === 'doovely' && !location.hash) history.replaceState(null, '', '#kids');
 load().then(render).catch(err => { view.innerHTML = `<p style="padding:40px 0">데이터를 불러오지 못했어요: ${esc(err.message)}</p>`; });
 }
 </script>
