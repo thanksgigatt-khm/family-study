@@ -75,8 +75,9 @@
     "mode": "hangeom",
     "material": {
       "kind": "image",
-      "caption": "탁자 모양 고인돌",
-      "image": null
+      "caption": "그림: 탁자식 고인돌",
+      "image": "assets/hanguksa/ch01/relic_dolmen.png",
+      "drawn": true
     },
     "prompt": "이 무덤이 만들어진 시대에 대한 설명으로 옳은 것은?",
     "choices": [

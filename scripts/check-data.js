@@ -126,9 +126,13 @@ function checkByType(w, q, type = q.type) {
   if (q.material && q.material.image && !isUrl(q.material.image) && !fs.existsSync(path.join(ROOT, q.material.image))) {
     err(w, `자료 그림 파일 없음: ${q.material.image}`);
   }
-  // 사진은 반드시 출처 표기(기관·공공누리 유형·누리집)가 붙어야 함 — docs/한국사_사진_이용확인표.md
-  if (q.material && q.material.image && !(nonEmpty(q.material.credit) && /공공누리 제\d유형/.test(q.material.credit))) {
-    err(w, '자료 사진에 출처(credit, "공공누리 제N유형" 포함)가 없음');
+  // 자료 그림 — docs/한국사_사진_이용확인표.md
+  //   기관 사진: 출처(credit)에 기관·"공공누리 제N유형"·누리집
+  //   직접 그린 그림: drawn: true + 자료 이름(caption)이 '그림:'으로 시작
+  if (q.material && q.material.image) {
+    const m = q.material;
+    if (m.drawn) { if (!/^그림:/.test(m.caption || '')) err(w, "직접 그린 그림은 자료 이름(caption)이 '그림:'으로 시작해야 함"); }
+    else if (!(nonEmpty(m.credit) && /공공누리 제\d유형/.test(m.credit))) err(w, '자료 사진에 출처(credit, "공공누리 제N유형" 포함)가 없음');
   }
 }
 
@@ -180,6 +184,12 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       if (f.status === 'verified' && insts.size < 2) err(w, `verified인데 출처 기관이 ${insts.size}곳 (서로 다른 기관 2곳 이상 필요)`);
       if (f.status === 'single' && insts.size >= 2) warn(w, '출처 기관이 2곳 이상인데 single — verified로 올릴 수 있는지 확인');
       if (f.status !== 'verified' && !nonEmpty(f.note)) warn(w, `${f.status} 사실에 사유(note)가 없음`);
+      // 핵심어(이야기 모드에서 색을 다르게 보여 줌): verified 사실만, 사실 문장에 그대로 들어 있어야 함
+      if (f.keys !== undefined) {
+        if (f.status !== 'verified') err(w, '핵심어(keys)는 verified 사실에만');
+        if (!Array.isArray(f.keys) || f.keys.length === 0 || f.keys.length > 3) err(w, '핵심어(keys)는 1~3개');
+        else for (const k of f.keys) if (!nonEmpty(k) || !f.text.includes(k)) err(w, `핵심어 '${k}'가 사실 문장에 없음`);
+      }
       counts.facts++;
     }
 
@@ -340,6 +350,57 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       }
     }
 
+    // 학습 주간·하루 몫 (docs/한국사_러너게임_기획.md 13장)
+    const sched = readJson(path.join(dir, 'schedule.json'), null);
+    if (sched) {
+      const w = `${dir}/schedule`, sceneIds = (story?.scenes ?? []).map((x) => x.id);
+      if (!isDate(sched.start) || new Date(sched.start + 'T00:00:00').getDay() !== 1) err(w, 'start는 월요일 날짜(YYYY-MM-DD)');
+      const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+      if (!Array.isArray(sched.studyDays) || !sched.studyDays.length || sched.studyDays.some((d) => !DAYS.includes(d))) err(w, `studyDays는 ${DAYS.join('·')} 중에서`);
+      const listed = (sched.weeks ?? []).flat();
+      for (const id of sceneIds) if (listed.filter((x) => x === id).length !== 1) err(w, `장면 ${id}가 weeks에 한 번만 있어야 함`);
+      for (const x of listed) if (x !== 'boss' && !sceneIds.includes(x)) err(w, `weeks에 없는 장면 ${x}`);
+      if (listed.filter((x) => x === 'boss').length !== 1 || listed[listed.length - 1] !== 'boss') err(w, "weeks 맨 끝에 'boss' 한 번");
+      for (const k of ['recap', 'runsAfterMission', 'maxRunsPerDay']) if (!Number.isInteger(sched[k]) || sched[k] < 0) err(w, `${k}는 0 이상 정수`);
+      if (sched.runsAfterMission > sched.maxRunsPerDay) err(w, 'runsAfterMission이 maxRunsPerDay보다 큼');
+      const r = sched.read ?? {};
+      if (!(r.perChar > 0 && r.min >= 0 && r.max >= r.min)) err(w, 'read: perChar > 0, 0 ≤ min ≤ max');
+    }
+
+    // 러너 '해치의 시간 달리기' (docs/한국사_러너게임_기획.md 2·3장)
+    //   시대의 문: 짧은 한 줄 문제 + 보기 3개(3줄, 각 6글자 이하) + verified 근거
+    //   시간 혼란 물건: 그 시대 구간에 없던 물건 + 해치 한 줄 + verified 근거
+    //   facts의 사실은 모두 어떤 장면에 들어 있어야 함(앱은 그 장면을 끝냈을 때만 냄)
+    const runner = readJson(path.join(dir, 'runner.json'), null);
+    if (runner) {
+      const inScene = new Set((story?.scenes ?? []).flatMap((s) => s.facts ?? []));
+      const ERAS = new Set(['paleolithic', 'neolithic', 'bronze', 'gojoseon']);
+      const len = (s) => [...String(s).replace(/\s/g, '')].length;
+      const sceneCheck = (w, refs) => { for (const id of refs ?? []) if (facts.has(id) && !inScene.has(id)) err(w, `${id}가 어느 장면에도 없음 — 문제가 영영 안 나옴`); };
+      checkUnique(`${dir}/runner gates`, (runner.gates ?? []).map((g) => g.id), 'id');
+      for (const g of runner.gates ?? []) {
+        const w = `${dir}/runner ${g.id}`;
+        if (!nonEmpty(g.q)) err(w, '문제(q) 없음');
+        else if ([...g.q].length > 22) err(w, `문제가 너무 김(${[...g.q].length}자, 22자 이하 한 줄)`);
+        if (!Array.isArray(g.choices) || g.choices.length !== 3) err(w, '보기는 3개(3줄)');
+        else {
+          checkUnique(w, g.choices, '보기');
+          for (const c of g.choices) if (!nonEmpty(c) || len(c) > 6) err(w, `보기 '${c}'는 1~6글자(띄어쓰기 빼고)`);
+          if (!Number.isInteger(g.answer) || g.answer < 1 || g.answer > 3) err(w, '정답(answer)은 1~3');
+        }
+        if (!nonEmpty(g.explain)) err(w, '해설(explain) 없음');
+        checkFactRefs(w, g.facts, facts); sceneCheck(w, g.facts);
+        counts.runner = (counts.runner ?? 0) + 1;
+      }
+      checkUnique(`${dir}/runner odd`, (runner.odd ?? []).map((o) => o.id), 'id');
+      for (const o of runner.odd ?? []) {
+        const w = `${dir}/runner ${o.id}`;
+        if (!nonEmpty(o.name) || !nonEmpty(o.line) || !nonEmpty(o.icon)) err(w, '이름(name)·해치 한 줄(line)·모양(icon) 필요');
+        if (!Array.isArray(o.eras) || o.eras.length === 0 || o.eras.some((e) => !ERAS.has(e))) err(w, `나오는 구간(eras)은 ${[...ERAS].join('·')} 중에서`);
+        checkFactRefs(w, o.facts, facts); sceneCheck(w, o.facts);
+      }
+    }
+
     // 영상
     for (const v of readJson(path.join(dir, 'videos.json'), [])) {
       const w = `${dir}/videos ${v.id}`;
@@ -355,7 +416,7 @@ for (const subj of subjectsDoc?.subjects ?? []) {
 }
 
 // ── 결과 ──────────────────────────────────────────────
-console.log(`사실 ${counts.facts} · 시험형 ${counts.questions} · 가족 퀴즈 ${counts.family} · 영상 ${counts.videos} · 대본 ${counts.scripts ?? 0} · 출처 ${sources.size}`);
+console.log(`사실 ${counts.facts} · 시험형 ${counts.questions} · 가족 퀴즈 ${counts.family} · 영상 ${counts.videos} · 대본 ${counts.scripts ?? 0} · 러너 문 ${counts.runner ?? 0} · 출처 ${sources.size}`);
 if (warnings.length) {
   console.log(`\n경고 ${warnings.length}개${STRICT ? '' : ' (배포 전에는 --strict로 오류 처리)'}`);
   for (const m of warnings) console.log('  ! ' + m);
