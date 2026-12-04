@@ -96,6 +96,17 @@ section{padding-block:22px}
 .sci-weeks a.wrow .st{color:var(--accent);font-weight:700;display:inline-flex;align-items:center}
 .sci-weeks .st svg{width:14px;height:14px}
 .sd-go{margin-bottom:12px}
+.sd-wrongnote{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);margin:-6px 0 12px}
+.sd-wrongnote svg{width:16px;height:16px;color:var(--accent)}
+.sd-again{margin-left:auto;font-size:12px;font-weight:700;color:#ffd27a;border:1px solid rgba(255,210,122,.45);border-radius:999px;padding:1px 8px}
+.sd-small{font-size:13px;color:var(--sub);margin:0 0 6px}
+.sd-chips{margin-top:0}
+.sd-q .blank.wide{min-width:84px}
+.nb-map{min-height:300px;display:flex;flex-direction:column}
+.map-words{flex:1;display:flex;flex-wrap:wrap;justify-content:space-around;align-content:space-around;gap:16px 10px;padding:16px 4px;min-height:200px}
+.map-words span{border:1.5px solid #6b6550;border-radius:10px;padding:5px 10px;font-weight:700;background:#fffdf6;transform:rotate(calc(var(--r) * 3deg))}
+.map-ex{font-size:13px;color:#5b5641;border-top:1.5px dashed #c9c0a5;padding-top:8px}
+.map-ex b{color:#23263d;margin-right:6px}.map-ex i{font-style:normal;color:#b0793a}
 .big-btn span+span{margin-top:1px}
 .sci-weeks li.fin .st{color:var(--green);font-weight:700}
 .sd-datebox{position:relative;display:inline-block;border-bottom:1.5px dashed currentColor;cursor:pointer}
@@ -107,7 +118,8 @@ section{padding-block:22px}
 .sd-head{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
 .sd-head .back{display:inline-flex;color:var(--sub)}.sd-head .back svg{width:22px;height:22px}
 .sd-head b{display:block;font-size:16px}.sd-head span{font-size:13px;color:var(--sub)}
-.sd-steps{margin-bottom:10px}
+.steps.sd-steps{margin-bottom:10px;flex-wrap:nowrap;gap:5px}
+.steps.sd-steps span{white-space:nowrap;padding:2px 10px}
 .sd-card{padding:14px 16px}
 .sd-top{margin-bottom:4px}
 .sd-tag{font-size:12px;font-weight:700;color:var(--accent)}
@@ -703,10 +715,11 @@ const sciDoneN = u => Object.keys(st.sci.done).filter(k => k.startsWith(u.id + '
 function sci() {
   const pl = sciPlan(), N = SCI_SCHED.sessionsPerUnit;
   const last = Object.values(st.sci.done).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
-  const l = pl.state === 'open' && SCI[pl.unit.id].L.lessons[pl.no - 1];
+  const l = pl.state === 'open' && { title: sciTitle(pl.unit, pl.no) };
   return `
   <section>
     <p class="kids-lead"><a class="back" href="#kids">${SVGI.left}</a>셋째 · 과학 <span class="muted">4학년 복습 → 5학년 1학기 예습</span></p>
+    ${(() => { const k = Object.keys(st.sci.wrong).filter(id => sciAllQ()[id]).length; return k ? `<p class="sd-wrongnote">${SVGI.book}오답 노트 ${k}문제 · 다음 차례 확인 문제에 먼저 나와요</p>` : ''; })()}
     <div class="card sci-top">
       <p class="motto">Slow and steady wins the race.</p>
       <p class="muted" style="margin:4px 0 0">한 단원은 ${N}번(개념 ${N - 1}번 + 단원 마무리). 한 차례를 끝내면 다음 차례가 열려요.</p>
@@ -714,7 +727,7 @@ function sci() {
     </div>
     ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#sci-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
       : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
-    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`).join(' ')).join('')}</span></div>` : ''}
+    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => [...SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SCI[u.id].W ? `<a href="#sci-day~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).join('')}</span></div>` : ''}
     <ol class="sci-weeks">${sciUnits().map((u, i) => {
       const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
       const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SCI[u.id] ? '' : '준비 중';
@@ -737,13 +750,19 @@ async function loadSci(get) {
 }
 const sciKey = (u, no) => `${u.id}:${no}`;
 const unitLabel = u => `${u.grade}-${u.term} ${u.name}`;
+// 차례 no가 있는지: 1~(N-1) = 개념 차례(lessons.json), N = 단원 마무리(wrapup.json)
+const sciIsWrap = no => no === SCI_SCHED.sessionsPerUnit;
+const sciHasTurn = (u, no) => !!SCI[u.id] && (sciIsWrap(no) ? !!SCI[u.id].W : !!SCI[u.id].L.lessons[no - 1]);
+const sciTitle = (u, no) => sciIsWrap(no) ? '단원 마무리' : SCI[u.id].L.lessons[no - 1].title;
+// 모든 단원의 문제(id → { q, unit })
+function sciAllQ() { const m = {}; for (const id in SCI) { for (const q of SCI[id].Q) m[q.id] = { q, unit: id }; for (const q of (SCI[id].W && SCI[id].W.questions) || []) m[q.id] = { q, unit: id }; } return m; }
 function sciPlan() {
   const N = SCI_SCHED.sessionsPerUnit;
   for (const u of sciUnits()) {
     const no = Array.from({ length: N }, (_, i) => i + 1).find(i => !st.sci.done[sciKey(u, i)]);
     if (!no) continue;
     if (!SCI[u.id]) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} 자료를 준비하고 있어요` };
-    if (!SCI[u.id].L.lessons[no - 1]) return { state: 'wrapup', unit: u, no, msg: `${unitLabel(u)} ${no}/${N} 단원 마무리 화면은 다음 단계에서 열려요` };
+    if (!sciHasTurn(u, no)) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} ${no}/${N} 자료를 준비하고 있어요` };
     return { state: 'open', unit: u, no };
   }
   return { state: 'all-done', msg: '모든 단원을 마쳤어요' };
@@ -769,22 +788,36 @@ const SCI_FIG = {
 };
 const sciFig = id => SCI_FIG[id] ? `<svg class="sfig" viewBox="0 0 300 130" role="img" aria-hidden="true">${DEFS}${SCI_FIG[id]}</svg>` : '';
 
+const SCI_STEPS = { day: ['개념', '노트', '문제', '생각'], wrap: ['돌아보기', '연결 그림', '문제', '마무리'] };
 function sciDayView(u, no) {
-  const l = SCI[u.id].L.lessons[no - 1];
   return `
   <section class="sciday">
-    <div class="sd-head"><a class="back" href="#sci" aria-label="과학 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SCI_SCHED.sessionsPerUnit} ${l ? esc(l.title) : '단원 마무리'}</span></div></div>
-    <div class="steps sd-steps">${['개념', '노트', '문제', '생각'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
+    <div class="sd-head"><a class="back" href="#sci" aria-label="과학 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SCI_SCHED.sessionsPerUnit} ${esc(sciTitle(u, no))}</span></div></div>
+    <div class="steps sd-steps">${SCI_STEPS[sciIsWrap(no) ? 'wrap' : 'day'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
     <div id="sdb"></div>
   </section>`;
 }
 function startSciDay(u, no) {
   stopPlay();
-  const D = SCI[u.id], l = D.L.lessons[no - 1], box = $('#sdb');
+  const D = SCI[u.id], wrap = sciIsWrap(no), l = wrap ? null : D.L.lessons[no - 1], box = $('#sdb');
   const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => clearTimeout(p.tm) };
   const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
-  const qs = D.Q.filter(q => q.lesson === no);
-  let wrongN = 0;
+  // 확인 문제 고르기(기획 7장): ① 오답 노트(오래된 것부터) ② 오늘 차례.
+  //   개념 차례: 오답 노트 최대 2문제 + 그 차례 문제. 단원 마무리: 이 단원 오답 먼저 채우고 나머지는 단원 문제로, 모두 5문제.
+  //   오답 노트 문제는 이미 끝낸 차례에서 나온 것이라 안 배운 내용은 나오지 않는다.
+  const AQ = sciAllQ();
+  const wrongIds = Object.keys(st.sci.wrong).filter(id => AQ[id]).sort((a, b) => String(st.sci.wrong[a]).localeCompare(String(st.sci.wrong[b])));
+  let qs;
+  if (wrap) {
+    const mine = wrongIds.filter(id => AQ[id].unit === u.id).map(id => AQ[id].q).slice(0, 5);
+    qs = [...mine, ...D.W.questions.filter(q => !mine.includes(q))].slice(0, 5);
+  } else {
+    const today_ = D.Q.filter(q => q.lesson === no);
+    qs = [...wrongIds.map(id => AQ[id].q).filter(q => !today_.includes(q)).slice(0, 2), ...today_];
+  }
+  const isReview = q => !!st.sci.wrong[q.id] && !p.wrongNow.has(q.id);
+  p.wrongNow = new Set(); // 이번에 처음 틀린 문제
+  let wrongN = 0, fixedN = 0;
   const maxDay = isoDay(now());
   p.date = maxDay;
   const dateField = () => `<span class="sd-datebox"><span class="sd-date-show">${fmtMD(parseYmd(p.date))}</span><input type="date" class="sd-date" value="${p.date}" max="${maxDay}" aria-label="공부한 날짜 고르기"></span>`;
@@ -839,8 +872,9 @@ function startSciDay(u, no) {
   function quiz(i) {
     setStep(2);
     const q = qs[i];
-    if (!q) { think(); return; }
-    const top = `<div class="row sd-top"><span class="sd-tag">확인 문제 ${i + 1}/${qs.length}</span></div>`;
+    if (!q) { wrap ? closing() : think(); return; }
+    const again = isReview(q);
+    const top = `<div class="row sd-top"><span class="sd-tag">${wrap ? '단원 문제' : '확인 문제'} ${i + 1}/${qs.length}</span>${again ? '<span class="sd-again">오답 노트 · 다시 풀기</span>' : ''}</div>`;
     const prompt = q.type === 'blank' ? esc(q.prompt).replace('___', '<span class="blank">?</span>') : esc(q.prompt);
     let body = '';
     if (q.type === 'ox') body = `<div class="ox">${[[true, 'O'], [false, 'X']].map(([v, s]) => `<button class="opt" data-a="${v}"><b>${s}</b></button>`).join('')}</div>`;
@@ -851,11 +885,12 @@ function startSciDay(u, no) {
     box.innerHTML = `<div class="card sd-card">${top}<p class="sd-q">${prompt}</p>${body}<div id="sdRes"></div></div>${foot()}`;
     const nb = $('#sdNext'); nb.textContent = '다음'; nb.hidden = true;
     const done = ok => {
-      if (!ok) { wrongN++; st.sci.wrong[q.id] = p.date; } else if (st.sci.wrong[q.id]) st.sci.wrong[q.id] = st.sci.wrong[q.id]; // 오답 노트에서 빼는 건 3단계(다시 맞혔을 때)
+      if (!ok) { wrongN++; if (!st.sci.wrong[q.id]) p.wrongNow.add(q.id); st.sci.wrong[q.id] = p.date; }
+      else if (again) { delete st.sci.wrong[q.id]; (st.sci.fixed ??= {})[q.id] = p.date; fixedN++; } // 다시 맞히면 오답 노트에서 뺌
       save(); SFX.play(ok ? 'correct' : 'think');
       box.querySelectorAll('[data-a],[data-l],[data-r]').forEach(b => b.disabled = true);
       const right = q.type === 'ox' ? (q.answer ? 'O' : 'X') : q.type === 'match' ? '' : `${NUM[q.answer - 1]} ${q.choices[q.answer - 1]}`;
-      $('#sdRes').innerHTML = `<p class="sd-res ${ok ? 'ok' : 'no'}">${ok ? '맞았어요' : `다시 생각해 보자${right ? ` · 정답 ${esc(right)}` : ''}`}</p><p class="sd-exp">${esc(q.explain)}</p>`;
+      $('#sdRes').innerHTML = `<p class="sd-res ${ok ? 'ok' : 'no'}">${ok ? (again ? '맞았어요 · 오답 노트에서 뺐어요' : '맞았어요') : `다시 생각해 보자${right ? ` · 정답 ${esc(right)}` : ''}`}</p><p class="sd-exp">${esc(q.explain)}</p>`;
       const bl = box.querySelector('.blank'); if (bl && q.choices) { bl.textContent = q.choices[q.answer - 1]; bl.classList.add('filled'); }
       nb.hidden = false; nb.onclick = () => quiz(i + 1); nb.focus({ preventScroll: true });
     };
@@ -874,6 +909,47 @@ function startSciDay(u, no) {
       if (!ok) { const r = box.querySelector(`[data-a="${q.type === 'ox' ? String(q.answer) : q.answer}"]`); if (r) r.classList.add('right'); }
       done(ok);
     });
+  }
+  /* 단원 마무리(4번째 날): 새 개념 대신 단원 전체 돌아보기 */
+  const unitTerms = () => [...new Set(D.L.lessons.flatMap(x => x.terms.map(t => t.term)))];
+  // 1. 돌아보기: 생각이 바뀐 것
+  function reflect() {
+    setStep(0);
+    const txt = D.W.changed;
+    box.innerHTML = `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">단원 돌아보기</span></div>
+      <p class="sd-small">이번 단원에서 배운 용어</p>
+      <div class="chips sd-chips">${unitTerms().map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      <p class="sd-small" style="margin-top:14px">노트 새 쪽 맨 위에 적어요</p>
+      <p class="sd-q">${esc(txt).replace(/___/g, '<span class="blank wide"></span>')}</p>
+      <p class="sd-ex">이 단원을 배우기 전에 자석에 대해 생각했던 것과, 지금 생각을 비교해 보아요.</p>
+    </div>${foot()}`;
+    nextBtn('다 적었어요', txt, mapping);
+  }
+  // 2. 개념 연결 그림: 용어를 노트 한 쪽에 놓고 선으로 잇기
+  function mapping() {
+    setStep(1);
+    const terms = D.W.map.terms;
+    box.innerHTML = `<div class="sd-lead">${esc(D.W.map.hint)}</div>
+    <div class="nb nb-map">
+      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · 단원 마무리</div>
+      <div class="map-words">${terms.map((t, i) => `<span style="--r:${(i % 3) - 1}">${esc(t)}</span>`).join('')}</div>
+      <div class="map-ex"><b>예</b> 자석 <i>— 끌어당긴다 →</i> 철</div>
+    </div>${foot()}`;
+    bindDate();
+    nextBtn('연결 그림 다 그렸어요', D.W.map.hint + terms.join(''), () => quiz(0));
+  }
+  // 4. 마무리: 공부한 날짜 → 노트 다 썼어요
+  function closing() {
+    setStep(3);
+    box.innerHTML = `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">단원 마무리</span></div>
+      <p class="sd-q">노트에 '생각이 바뀐 것'과 '개념 연결 그림'을 다 썼나요?</p>
+      <p class="sd-ex">다 썼으면 공부한 날짜를 확인하고 눌러요.</p>
+    </div>
+    <label class="card sd-dayrow"><span>공부한 날짜</span>${dateField()}</label>${foot()}`;
+    bindDate();
+    const nb = $('#sdNext'); nb.textContent = '노트 다 썼어요'; nb.onclick = finish;
   }
   // 4. 생각 질문: 노트 맨 아래에 내 생각, 채점 없음
   function think() {
@@ -894,17 +970,18 @@ function startSciDay(u, no) {
     SFX.play('clear');
     box.innerHTML = `<div class="card sd-card sd-done">
       ${SVGI.check}
-      <h3>차례 완료</h3>
-      <p>${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(l.title)}</p>
+      <h3>${wrap ? '단원 완료' : '차례 완료'}</h3>
+      <p>${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(sciTitle(u, no))}</p>
       <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
-      <p class="muted">확인 문제 ${qs.length - wrongN}/${qs.length}${wrongN ? ' · 헷갈린 문제는 다음에 다시 나와요' : ''}</p>
+      <p class="muted">${wrap ? '단원 문제' : '확인 문제'} ${qs.length - wrongN}/${qs.length}${fixedN ? ` · 오답 노트에서 ${fixedN}문제를 뺐어요` : ''}${wrongN ? ' · 헷갈린 문제는 다음 차례에 다시 나와요' : ''}</p>
+      ${wrap ? `<p>${esc(unitLabel(u))} 단원을 다 마쳤어요</p>` : ''}
       <p class="motto">Slow and steady wins the race.</p>
       ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
     </div>
     <div class="sd-foot row2"><a class="btn white" href="#home">홈</a><a class="btn" href="#sci">과학 지도</a></div>
-    ${l.video ? `<p class="sd-video"><a href="${esc(l.video.url)}" target="_blank" rel="noopener">영상으로 더 보기</a></p>` : ''}`;
+    ${l && l.video ? `<p class="sd-video"><a href="${esc(l.video.url)}" target="_blank" rel="noopener">영상으로 더 보기</a></p>` : ''}`;
   }
-  concept(0);
+  if (wrap) reflect(); else concept(0);
 }
 function sciLockView(msg) {
   return `<section><div class="card lockcard">${SVGI.calendar}<h3>${esc(msg)}</h3><p>과학 지도에서 단원과 날짜를 볼 수 있어요.</p>
@@ -2222,7 +2299,7 @@ function render() {
     let u = pl.state === 'open' ? pl.unit : null, no = pl.no;
     if (TEST_ALL) { u = (pl.unit && SCI[pl.unit.id]) ? pl.unit : SCI_UNITS.find(x => SCI[x.id]); no = want || pl.no || 1; }
     if (!u) html = sciLockView(pl.msg);
-    else if (!SCI[u.id].L.lessons[no - 1]) html = sciLockView('단원 마무리(4번째) 화면은 다음 단계에서 열려요');
+    else if (!sciHasTurn(u, no)) html = sciLockView(`${unitLabel(u)} ${no}/${SCI_SCHED.sessionsPerUnit} 자료를 준비하고 있어요`);
     else { html = sciDayView(u, no); after = () => startSciDay(u, no); }
   }
   else if (h === 'run') { html = runView(); tab = 'run'; after = startRun; }
