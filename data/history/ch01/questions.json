@@ -15,7 +15,9 @@
     "material": {
       "kind": "image",
       "caption": "주먹도끼",
-      "image": null
+      "image": "assets/hanguksa/ch01/photo_handaxe_nmk.jpg",
+      "imageLabel": "주먹도끼",
+      "credit": "사진: 국립중앙박물관 '주먹도끼'(신수19143), 공공누리 제1유형, museum.go.kr"
     },
     "prompt": "이 도구를 주로 쓰던 시대의 생활로 옳은 것은?",
     "choices": [
@@ -44,7 +46,9 @@
     "material": {
       "kind": "image",
       "caption": "빗살무늬 토기와 가락바퀴",
-      "image": null
+      "image": "assets/hanguksa/ch01/photo_comb_pottery_nmk.jpg",
+      "imageLabel": "빗살무늬 토기 (가락바퀴 사진은 준비 중)",
+      "credit": "사진: 국립중앙박물관 '빗살무늬토기'(신수22891), 공공누리 제1유형, museum.go.kr"
     },
     "prompt": "이 유물이 처음 쓰인 시대의 모습으로 옳은 것은?",
     "choices": [

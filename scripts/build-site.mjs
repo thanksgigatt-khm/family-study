@@ -16,7 +16,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2346b8">
+<meta name="theme-color" content="#0d1330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="가족 공부">
@@ -41,8 +41,8 @@ const manifest = {
   start_url: './#home',
   scope: './',
   display: 'standalone',
-  background_color: '#2346b8',
-  theme_color: '#2346b8',
+  background_color: '#0d1330',
+  theme_color: '#0d1330',
   icons: [
     { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
     { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

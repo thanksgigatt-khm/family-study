@@ -126,6 +126,10 @@ function checkByType(w, q, type = q.type) {
   if (q.material && q.material.image && !isUrl(q.material.image) && !fs.existsSync(path.join(ROOT, q.material.image))) {
     err(w, `자료 그림 파일 없음: ${q.material.image}`);
   }
+  // 사진은 반드시 출처 표기(기관·공공누리 유형·누리집)가 붙어야 함 — docs/한국사_사진_이용확인표.md
+  if (q.material && q.material.image && !(nonEmpty(q.material.credit) && /공공누리 제\d유형/.test(q.material.credit))) {
+    err(w, '자료 사진에 출처(credit, "공공누리 제N유형" 포함)가 없음');
+  }
 }
 
 // 문제가 쓰는 사실 검사
