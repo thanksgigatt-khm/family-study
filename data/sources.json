@@ -1431,5 +1431,385 @@
     "url": "https://www.msdmanuals.com/ko/home/%EA%B0%90%EC%97%BC/%EB%B0%95%ED%85%8C%EB%A6%AC%EC%95%84-%EA%B0%90%EC%97%BC-%EA%B0%9C%EC%9A%94/%EB%B0%95%ED%85%8C%EB%A6%AC%EC%95%84-%EA%B0%9C%EC%9A%94",
     "checkedAt": "2026-12-22",
     "note": "구 모양(구균), 막대 모양 및 나선 모양 / 흙, 해수 … 서식 / 독소를 생성하거나 조직을 침범하여 질환을 야기"
+  },
+  {
+    "id": "S-stdict-389449",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "희소성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%9D%AC%EC%86%8C%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "인간의 물질적 욕구에 비하여 그 충족 수단이 질적·양적으로 제한되어 있거나 부족한 상태"
+  },
+  {
+    "id": "S-stdict-272215",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "자원",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EC%9B%90",
+    "checkedAt": "2026-12-22",
+    "note": "인간 생활 및 경제 생산에 이용되는 원료로서의 광물, 산림, 수산물 따위"
+  },
+  {
+    "id": "S-stdict-186076",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "선택",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%A0%ED%83%9D",
+    "checkedAt": "2026-12-22",
+    "note": "여럿 가운데서 필요한 것을 골라 뽑음"
+  },
+  {
+    "id": "S-stdict-506072",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "합리적",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%A9%EB%A6%AC%EC%A0%81",
+    "checkedAt": "2026-12-22",
+    "note": "이론이나 이치에 합당한 것"
+  },
+  {
+    "id": "S-stdict-443169",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "생산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%9D%EC%82%B0",
+    "checkedAt": "2026-12-22",
+    "note": "인간이 생활하는 데 필요한 각종 물건을 만들어 냄"
+  },
+  {
+    "id": "S-stdict-447392",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "소비",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%86%8C%EB%B9%84",
+    "checkedAt": "2026-12-22",
+    "note": "돈이나 물자, 시간, 노력 따위를 들이거나 써서 없앰"
+  },
+  {
+    "id": "S-stdict-176874",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "생산자",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%9D%EC%82%B0%EC%9E%90",
+    "checkedAt": "2026-12-22",
+    "note": "재화의 생산에 종사하는 사람"
+  },
+  {
+    "id": "S-stdict-188447",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "소비자",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%86%8C%EB%B9%84%EC%9E%90",
+    "checkedAt": "2026-12-22",
+    "note": "재화를 소비하는 사람"
+  },
+  {
+    "id": "S-stdict-403873",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "근교 농업",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B7%BC%EA%B5%90%20%EB%86%8D%EC%97%85",
+    "checkedAt": "2026-12-22",
+    "note": "대도시 주변에서 하는 농업. … 도시민의 소비에 응하여 채소, 과실, 꽃 따위를 집약적으로 재배하는"
+  },
+  {
+    "id": "S-stdict-263313",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "의존",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%98%EC%A1%B4",
+    "checkedAt": "2026-12-22",
+    "note": "다른 것에 의지하여 존재함"
+  },
+  {
+    "id": "S-stdict-21291",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "경제 활동",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B2%BD%EC%A0%9C%20%ED%99%9C%EB%8F%99",
+    "checkedAt": "2026-12-22",
+    "note": "재화나 용역의 생산과 소비, 소득이나 부의 분배 따위의 경제 분야에 관련된 모든 개별적인 행동"
+  },
+  {
+    "id": "S-kdi-concept-rational",
+    "institution": "kdi",
+    "institutionName": "KDI 한국개발연구원",
+    "site": "KDI 경제교육·정보센터",
+    "title": "경제개념: 합리적 선택",
+    "url": "https://eiec.kdi.re.kr/material/conceptList.do",
+    "checkedAt": "2026-12-22",
+    "note": "선택에 따른 비용과 편익을 고려하여 비용대비 편익의 극대화를 추구하는 것이 합리적 선택 / 최소 비용으로 최대 효과"
+  },
+  {
+    "id": "S-kdi-edu1735",
+    "institution": "kdi",
+    "institutionName": "KDI 한국개발연구원",
+    "site": "KDI 경제교육·정보센터",
+    "title": "교육과정별 경제교육: 어쩌다 농부(중학교)",
+    "url": "https://eiec.kdi.re.kr/material/ecoEduView.do?idx=1735",
+    "checkedAt": "2026-12-22",
+    "note": "인간의 욕구는 무한하다 … 자원의 양은 유한하다 / 그 결과 우리는 선택의 문제에 직면 / 편익과 비용을 고려 … 합리적 선택"
+  },
+  {
+    "id": "S-kdi-edu1573",
+    "institution": "kdi",
+    "institutionName": "KDI 한국개발연구원",
+    "site": "KDI 경제교육·정보센터",
+    "title": "교육과정별 경제교육: 경제란 무엇일까?",
+    "url": "https://eiec.kdi.re.kr/material/ecoEduView.do?idx=1573",
+    "checkedAt": "2026-12-22",
+    "note": "희소성은 경제 문제가 발생하는 근본적인 원인"
+  },
+  {
+    "id": "S-kgnews-siheunggrape",
+    "institution": "kgnews",
+    "institutionName": "경기신문",
+    "site": "경기신문",
+    "title": "[현장에서] 햇살 머금은 시흥 포도, 한 송이에 담긴 농부의 시간 (2026.8.19)",
+    "url": "https://www.kgnews.co.kr/news/article.html?no=908193",
+    "checkedAt": "2026-12-22",
+    "note": "시흥의 한 포도농장 / 포도농장의 직판장에서는 갓 수확한 포도들을 상자에 담아 판매 / 도로변직판장에서 싱싱한 포도를 저렴하게 구입"
+  },
+  {
+    "id": "S-stdict-편익",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "편익",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%8E%B8%EC%9D%B5",
+    "checkedAt": "2026-12-22",
+    "note": "편리하고 유익함 (재검사 에이전트 확인)"
+  },
+  {
+    "id": "S-stdict-413863",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "달",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%AC",
+    "checkedAt": "2026-12-22",
+    "note": "지구의 위성. 햇빛을 반사하여 밤에 밝은 빛을 낸다. 표면에 많은 분화구가 있으며 대기는 없다"
+  },
+  {
+    "id": "S-stdict-243565",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "운석 구덩이",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9A%B4%EC%84%9D%20%EA%B5%AC%EB%8D%A9%EC%9D%B4",
+    "checkedAt": "2026-12-22",
+    "note": "운석이 낙하할 때의 충격파로 지표면에 생기는 둥근 구덩이"
+  },
+  {
+    "id": "S-stdict-144143",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "보름달",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B3%B4%EB%A6%84%EB%8B%AC",
+    "checkedAt": "2026-12-22",
+    "note": "음력 보름날 밤에 뜨는 둥근달"
+  },
+  {
+    "id": "S-stdict-328237",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "초승달",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B4%88%EC%8A%B9%EB%8B%AC",
+    "checkedAt": "2026-12-22",
+    "note": "음력 초하루부터 며칠 동안 보이는 달"
+  },
+  {
+    "id": "S-stdict-439382",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "상현달",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%81%ED%98%84%EB%8B%AC",
+    "checkedAt": "2026-12-22",
+    "note": "음력 매달 7~8일경 초저녁에 남쪽 하늘에서 떠서 자정에 서쪽 하늘로 지는 달"
+  },
+  {
+    "id": "S-stdict-362560",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "하현달",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%98%ED%98%84%EB%8B%AC",
+    "checkedAt": "2026-12-22",
+    "note": "음력 매달 22~23일경 자정에 동쪽 하늘에서 떠서 새벽에 남쪽 하늘로 지는 달"
+  },
+  {
+    "id": "S-stdict-342163",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "태양계",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%9C%EC%96%91%EA%B3%84",
+    "checkedAt": "2026-12-22",
+    "note": "태양과 그것을 중심으로 공전하는 천체의 집합. 태양, 8개의 행성…"
+  },
+  {
+    "id": "S-stdict-497906",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "태양",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%9C%EC%96%91",
+    "checkedAt": "2026-12-22",
+    "note": "태양계의 중심이 되는 항성"
+  },
+  {
+    "id": "S-stdict-502798",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "행성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%96%89%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "스스로 빛을 내지 못하고, 중심 별의 빛을 받아 반사한다. 태양계에는 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성의 여덟 개 행성"
+  },
+  {
+    "id": "S-stdict-502074",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "항성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%AD%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "중심부의 핵융합 반응으로 스스로 빛을 내며"
+  },
+  {
+    "id": "S-stdict-307454",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지구",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EA%B5%AC",
+    "checkedAt": "2026-12-22",
+    "note": "태양에서 셋째로 가까운 행성. 인류가 사는 천체로, 달을 위성으로 가진다"
+  },
+  {
+    "id": "S-stdict-425410",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "목성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%AA%A9%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "태양계의 행성 가운데 가장 큰 천체로 … 주성분은 수소"
+  },
+  {
+    "id": "S-stdict-495559",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "토성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%86%A0%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "태양계의 행성 가운데 둘째로 큰 행성으로, 둘레에 아름다운 큰 고리 같은 테가 있다"
+  },
+  {
+    "id": "S-stdict-148614",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "별자리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B3%84%EC%9E%90%EB%A6%AC",
+    "checkedAt": "2026-12-22",
+    "note": "별의 위치를 정하기 위하여 밝은 별을 중심으로 천구를 몇 부분으로 나눈 것"
+  },
+  {
+    "id": "S-stdict-344245",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "큰곰자리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%81%B0%EA%B3%B0%EC%9E%90%EB%A6%AC",
+    "checkedAt": "2026-12-22",
+    "note": "북두칠성을 중심으로 북극에 가까이 있는 별자리. 북극성 주위에서 가장 크고 밝게 빛나는 별자리"
+  },
+  {
+    "id": "S-stdict-157595",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "북극성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B6%81%EA%B7%B9%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "작은곰자리에서 가장 밝은 별. 위치가 거의 변하지 않아, 방위나 위도의 지침이 된다"
+  },
+  {
+    "id": "S-kasi-moon",
+    "institution": "kasi",
+    "institutionName": "한국천문연구원",
+    "site": "천문우주지식정보",
+    "title": "지구의 위성 달",
+    "url": "https://astro.kasi.re.kr/learning/pageView/5143",
+    "checkedAt": "2026-12-22",
+    "note": "운석이 그대로 월면에 충돌하여 크레이터를 만들고 / 달의 모습이 대략 한 달을 주기로 변화 / 월령표: 상현 7, 보름달 14, 하현 21"
+  },
+  {
+    "id": "S-kasi-planetclass",
+    "institution": "kasi",
+    "institutionName": "한국천문연구원",
+    "site": "천문우주지식정보",
+    "title": "행성의 분류",
+    "url": "https://astro.kasi.re.kr/learning/pageView/5112",
+    "checkedAt": "2026-12-22",
+    "note": "내행성: 지구보다 안쪽 궤도를 도는 행성 → 수성, 금성 / 외행성: 화성, 목성, 토성, 천왕성, 해왕성"
+  },
+  {
+    "id": "S-kasi-planettype",
+    "institution": "kasi",
+    "institutionName": "한국천문연구원",
+    "site": "천문우주지식정보",
+    "title": "행성의 분류(태양계 개요)",
+    "url": "https://astro.kasi.re.kr/kor/post/solarSystemOverview/71367",
+    "checkedAt": "2026-12-22",
+    "note": "목성형 행성 … 모두 토성처럼 고리를 가지고 있다"
+  },
+  {
+    "id": "S-kasi-saturn",
+    "institution": "kasi",
+    "institutionName": "한국천문연구원",
+    "site": "천문우주지식정보",
+    "title": "토성의 물리적 성질",
+    "url": "https://astro.kasi.re.kr/kor/post/saturnInfo/71404",
+    "checkedAt": "2026-12-22",
+    "note": "토성은 목성에 이어 태양계에서 두 번째로 큰 행성"
+  },
+  {
+    "id": "S-encykorea-E0024645",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "북극성",
+    "url": "https://encykorea.aks.ac.kr/Article/E0024645",
+    "checkedAt": "2026-12-22",
+    "note": "천구의 북극 가까이에 있으며 위치가 거의 변하지 않는 별 / 예로부터 북쪽 방위를 찾는 길잡이 구실"
+  },
+  {
+    "id": "S-encykorea-E0024655",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "북두칠성",
+    "url": "https://encykorea.aks.ac.kr/Article/E0024655",
+    "checkedAt": "2026-12-22",
+    "note": "북극 하늘에 7개의 별이 국자 모양을 이루고 있는 별자리"
   }
 ]
