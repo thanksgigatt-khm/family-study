@@ -1,0 +1,153 @@
+[
+  {
+    "id": "NQ1-01",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "N01"
+    ],
+    "prompt": "달 표면에는 운석이 부딪쳐 생긴 둥근 구덩이가 많다.",
+    "answer": true,
+    "explain": "달 표면에는 둥근 구덩이가 많아요."
+  },
+  {
+    "id": "NQ1-02",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "N02"
+    ],
+    "prompt": "달의 모양이 다시 처음 모양으로 돌아오기까지 대략 얼마가 걸릴까요?",
+    "choices": [
+      "하루",
+      "일주일",
+      "한 달",
+      "일 년"
+    ],
+    "answer": 3,
+    "explain": "달의 모양은 대략 한 달을 주기로 바뀌어요."
+  },
+  {
+    "id": "NQ1-03",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "match",
+    "facts": [
+      "N03"
+    ],
+    "prompt": "음력 날짜와 보이는 달을 짝지어요.",
+    "pairs": [
+      {
+        "left": "음력 7~8일 무렵",
+        "right": "상현달"
+      },
+      {
+        "left": "음력 보름날",
+        "right": "보름달"
+      },
+      {
+        "left": "음력 22~23일 무렵",
+        "right": "하현달"
+      }
+    ],
+    "explain": "상현달 → 보름달 → 하현달 순서로 보여요."
+  },
+  {
+    "id": "NQ2-01",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "N04"
+    ],
+    "prompt": "태양계의 중심에 있는 천체: ___",
+    "choices": [
+      "태양",
+      "지구",
+      "달",
+      "목성"
+    ],
+    "answer": 1,
+    "explain": "태양계의 중심은 태양이에요."
+  },
+  {
+    "id": "NQ2-02",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "N05"
+    ],
+    "prompt": "태양계에는 행성이 8개 있다.",
+    "answer": true,
+    "explain": "수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성이에요."
+  },
+  {
+    "id": "NQ2-03",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "N06"
+    ],
+    "prompt": "태양계에서 가장 큰 행성은?",
+    "choices": [
+      "목성",
+      "지구",
+      "수성",
+      "화성"
+    ],
+    "answer": 1,
+    "explain": "목성이 가장 크고, 토성이 둘째로 커요."
+  },
+  {
+    "id": "NQ3-01",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "N07"
+    ],
+    "prompt": "스스로 빛을 내는 천체는?",
+    "choices": [
+      "북극성",
+      "지구",
+      "목성",
+      "화성"
+    ],
+    "answer": 1,
+    "explain": "북극성은 별이에요. 지구, 목성, 화성은 행성이라 스스로 빛을 내지 못해요."
+  },
+  {
+    "id": "NQ3-02",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "N09"
+    ],
+    "prompt": "북두칠성은 7개의 별이 국자 모양을 이룬다.",
+    "answer": true,
+    "explain": "북쪽 하늘의 북두칠성은 국자 모양이에요."
+  },
+  {
+    "id": "NQ3-03",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "N10"
+    ],
+    "prompt": "위치가 거의 변하지 않아 북쪽을 찾는 길잡이가 되는 별: ___",
+    "choices": [
+      "북극성",
+      "태양",
+      "금성",
+      "달"
+    ],
+    "answer": 1,
+    "explain": "북극성으로 북쪽을 찾을 수 있어요."
+  }
+]
