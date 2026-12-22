@@ -409,7 +409,7 @@
     "institution": "moe",
     "institutionName": "교육부",
     "site": "교육부 고시 제2022-33호 [별책 9]",
-    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화, (11) 땅의 변화, (12) 다양한 생물과 우리 생활, (13) 밤하늘 관찰",
+    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화, (11) 땅의 변화, (12) 다양한 생물과 우리 생활, (13) 밤하늘 관찰, (14) 생물과 환경",
     "url": "https://dn22.vivasam.com/VS/ES/scn/106407/promo_library/ref_common/%EA%B3%BC%ED%95%99%EA%B3%BC%20%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95.pdf",
     "checkedAt": "2026-12-22",
     "note": "고시 원문 PDF(비상교육 비바샘 게시본). 국가교육과정정보센터 원문 주소를 찾으면 바꾼다"
@@ -2171,5 +2171,245 @@
     "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EB%B0%A9%20%EC%84%A0%EA%B1%B0",
     "checkedAt": "2026-12-22",
     "note": "지방 자치법에 따라 지방 의회 의원 및 지방 자치 단체장을 선출하는 선거"
+  },
+  {
+    "id": "S-stdict-446546",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "생태계",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%9D%ED%83%9C%EA%B3%84",
+    "checkedAt": "2026-12-22",
+    "note": "어느 환경 안에서 사는 생물군과 그 생물들을 제어하는 제반 요인을 포함한 복합 체계"
+  },
+  {
+    "id": "S-stdict-398222",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "광합성",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B4%91%ED%95%A9%EC%84%B1",
+    "checkedAt": "2026-12-22",
+    "note": "광화학 반응에 의하여 유기물을 합성하는 작용"
+  },
+  {
+    "id": "S-stdict-328537",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "초식 동물",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B4%88%EC%8B%9D%20%EB%8F%99%EB%AC%BC",
+    "checkedAt": "2026-12-22",
+    "note": "식물을 주로 먹고 사는 동물"
+  },
+  {
+    "id": "S-stdict-469635",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "육식 동물",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A1%EC%8B%9D%20%EB%8F%99%EB%AC%BC",
+    "checkedAt": "2026-12-22",
+    "note": "동물의 고기를 먹고 사는 동물 (고양이, 늑대 따위)"
+  },
+  {
+    "id": "S-stdict-155066",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "분해자",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B6%84%ED%95%B4%EC%9E%90",
+    "checkedAt": "2026-12-22",
+    "note": "생태계에서, 죽은 생물체나 동물의 배설물 또는 그 분해물을 분해하는 미생물. 세균이나 곰팡이 따위"
+  },
+  {
+    "id": "S-stdict-113360",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "먹이 사슬",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%A8%B9%EC%9D%B4%20%EC%82%AC%EC%8A%AC",
+    "checkedAt": "2026-12-22",
+    "note": "생태계에서 먹이를 중심으로 이어진 생물 간의 관계"
+  },
+  {
+    "id": "S-stdict-420875",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "먹이 그물",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%A8%B9%EC%9D%B4%20%EA%B7%B8%EB%AC%BC",
+    "checkedAt": "2026-12-22",
+    "note": "여러 생물의 먹이 사슬이 가로세로로 얽혀서, 그물처럼 복잡하게 이루어져 있는 먹이 관계"
+  },
+  {
+    "id": "S-stdict-376509",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "환경 오염",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%98%EA%B2%BD%20%EC%98%A4%EC%97%BC",
+    "checkedAt": "2026-12-22",
+    "note": "교통 기관이나 공장에서 배출하는 가스나 폐수 또는 농약 따위로 동식물이나 인간의 생활 환경이 더럽혀지는 일"
+  },
+  {
+    "id": "S-stdict-77638",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "대기 오염",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8C%80%EA%B8%B0%20%EC%98%A4%EC%97%BC",
+    "checkedAt": "2026-12-22",
+    "note": "매연, 먼지, 일산화 탄소 따위와 같은 물질이 공기와 섞이는 일"
+  },
+  {
+    "id": "S-stdict-199203",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "수질 오염",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%98%EC%A7%88%20%EC%98%A4%EC%97%BC",
+    "checkedAt": "2026-12-22",
+    "note": "자연 수자원이 오염되어 이용 가치가 떨어지거나 생활에 피해를 주는 현상"
+  },
+  {
+    "id": "S-stdict-496781",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "토양 오염",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%86%A0%EC%96%91%20%EC%98%A4%EC%97%BC",
+    "checkedAt": "2026-12-22",
+    "note": "유해한 중금속이나 화학 물질이 토양에 축적되는 일"
+  },
+  {
+    "id": "S-stdict-148559",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "보전",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B3%B4%EC%A0%84",
+    "checkedAt": "2026-12-22",
+    "note": "온전하게 보호하여 유지함"
+  },
+  {
+    "id": "S-stdict-490043",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "칠면초",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%A0%EB%A9%B4%EC%B4%88",
+    "checkedAt": "2026-12-22",
+    "note": "바닷가에서 자라는데 경기도, 전라도 … 등지에 분포한다. 잎은 녹색에서 붉은색으로 변한다"
+  },
+  {
+    "id": "S-natgeo-producers",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Producers",
+    "url": "https://education.nationalgeographic.org/resource/producers/",
+    "checkedAt": "2026-12-22",
+    "note": "Producers are the foundation of every food web / Green plants … photosynthesis (2023-10-31)"
+  },
+  {
+    "id": "S-natgeo-consumers",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Consumers",
+    "url": "https://education.nationalgeographic.org/resource/consumers/",
+    "checkedAt": "2026-12-22",
+    "note": "consumers—animals that get their energy by eating plants or other animals (2023-10-19)"
+  },
+  {
+    "id": "S-natgeo-decomposers",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Decomposers",
+    "url": "https://education.nationalgeographic.org/resource/decomposers/",
+    "checkedAt": "2026-12-22",
+    "note": "They break apart dead organisms … / Fungi are important decomposers (2023-10-19)"
+  },
+  {
+    "id": "S-natgeo-food-web",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Food Web",
+    "url": "https://education.nationalgeographic.org/resource/food-web/",
+    "checkedAt": "2026-12-22",
+    "note": "A food web consists of all the food chains in a single ecosystem / A rabbit eats the grass. A fox eats the rabbit / bears … forced to rely more heavily on other food sources, such as ants"
+  },
+  {
+    "id": "S-natgeo-abiotic-factors",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Abiotic Factors",
+    "url": "https://education.nationalgeographic.org/resource/abiotic-factors/",
+    "checkedAt": "2026-12-22",
+    "note": "abiotic factors, which are the nonliving physical and chemical aspects of an ecosystem (sunlight, soil, climate)"
+  },
+  {
+    "id": "S-ebsco-biotic",
+    "institution": "ebsco",
+    "institutionName": "EBSCO Information Services",
+    "site": "EBSCO Research Starters",
+    "title": "Biotic and abiotic factors (2024)",
+    "url": "https://www.ebsco.com/research-starters/biology/biotic-and-abiotic-factors",
+    "checkedAt": "2026-12-22",
+    "note": "Biotic factors are all living organisms, including microorganisms, plants, animals / Abiotic factors are all nonliving things / sunlight, water, air(atmosphere), soil"
+  },
+  {
+    "id": "S-gb-fish-pollution",
+    "institution": "gyeongbuk",
+    "institutionName": "경상북도 민물고기연구센터",
+    "site": "경상북도 민물고기연구센터",
+    "title": "환경오염 > 원인",
+    "url": "https://www.gb.go.kr/fish/page/14791/12228.do",
+    "checkedAt": "2026-12-22",
+    "note": "수질오염이란 … 물에 폐수나 오염물등 유해한 물질이 흘러 들어가 / 산소를 필요로 하는 물고기나 다른 생물들이 질식사하게 된다"
+  },
+  {
+    "id": "S-etoday-gaetgol",
+    "institution": "etoday",
+    "institutionName": "이투데이(브라보 마이 라이프)",
+    "site": "브라보 마이 라이프",
+    "title": "짭조름한 갯내음, 시흥 갯골생태공원 (2021-09-20)",
+    "url": "https://bravo.etoday.co.kr/view/atc_view/12758",
+    "checkedAt": "2026-12-22",
+    "note": "생태공원 곳곳에서 자라고 있는 칠면초, 나문재, 퉁퉁마디 / 염생식물과 각종 어류와 양서류가 서식하고 있어서 국가습지보호구역이기도 하다"
+  },
+  {
+    "id": "S-bizhankook-gaetgol",
+    "institution": "bizhankook",
+    "institutionName": "비즈한국(일요신문사)",
+    "site": "비즈한국",
+    "title": "시흥갯골생태공원 염전 체험 (2019-07-16)",
+    "url": "https://www.bizhankook.com/bk/article/18132",
+    "checkedAt": "2026-12-22",
+    "note": "칠면초는 … 염전 주변에 많은 염생식물 / 시흥의 갯골은 국가습지보호구역으로 지정되었고 / 경기도 시흥시 장곡동"
+  },
+  {
+    "id": "S-stdict-탄소동화작용",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "탄소 동화 작용",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%84%EC%86%8C%20%EB%8F%99%ED%99%94%20%EC%9E%91%EC%9A%A9",
+    "checkedAt": "2026-12-22",
+    "note": "식물이 공기 중의 이산화 탄소와 뿌리에서 흡수한 물로 잎의 엽록체 안에서 빛 에너지를 이용하여 탄수화물을 만드는 작용"
+  },
+  {
+    "id": "S-natgeo-dead-zone",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Dead Zone",
+    "url": "https://education.nationalgeographic.org/resource/dead-zone/",
+    "checkedAt": "2026-12-22",
+    "note": "dump wastewater with harmful levels of nutrients into … rivers, lakes or the ocean / stop fish from breathing / most aquatic species cannot survive"
   }
 ]
