@@ -1,0 +1,211 @@
+[
+  {
+    "id": "A01",
+    "unit": "g4-2-3",
+    "text": "기체는 일정한 모양과 부피가 없이 담긴 그릇을 채우는 물질의 상태이고, 공기는 여러 가지 기체가 섞인 것이다.",
+    "keys": [
+      "그릇",
+      "공기"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-407630",
+      "S-natgeo-air"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 기체 + NatGeo Air(mixture of gases)"
+  },
+  {
+    "id": "A02",
+    "unit": "g4-2-3",
+    "text": "공기는 질소가 약 78%, 산소가 약 21%이고, 아르곤과 이산화 탄소 같은 기체가 조금 들어 있다.",
+    "keys": [
+      "질소",
+      "산소"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-397541",
+      "S-natgeo-atmosphere",
+      "S-noaa-atmosphere"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 공기(산소:질소 약 1:4) + NatGeo Atmosphere + NOAA JetStream"
+  },
+  {
+    "id": "A03",
+    "unit": "g4-2-3",
+    "text": "공기를 넣어 부풀린 풍선은 공기를 뺀 풍선보다 무거워, 기체에도 무게가 있음을 알 수 있다.",
+    "keys": [
+      "무게",
+      "풍선"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-noaa-heavyair",
+      "S-moe-sci2022"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "NOAA Heavy Air(부푼 풍선이 더 무거움) + 교육과정 4과15-01 해설(공기를 넣거나 뺀 상태의 무게 비교로 기체가 무게가 있음을 설명)"
+  },
+  {
+    "id": "A04",
+    "unit": "g4-2-3",
+    "text": "기체는 온도가 높아지면 부피가 커지고 온도가 낮아지면 부피가 작아져, 병 입구에 씌운 풍선은 뜨거운 물에서 부풀고 차가운 물에서 오그라든다.",
+    "keys": [
+      "온도",
+      "부피"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-nasa-inflating",
+      "S-ucar-bottles",
+      "S-openstax-gas"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "NASA Glenn(뜨거운 물 병 풍선) + UCAR(찬물 수축, 따뜻한 물 풍선) + OpenStax(온도↑ 부피↑)"
+  },
+  {
+    "id": "A05",
+    "unit": "g4-2-3",
+    "text": "여름철에는 뜨거운 공기 때문에 자동차 타이어가 팽창할 수 있다.",
+    "keys": [
+      "타이어"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-korea-cartire",
+      "S-nasa-inflating"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "정책브리핑(새만금개발청): 여름철 뜨거운 공기에 타이어가 팽창 + NASA(따뜻한 공기가 더 많은 공간 차지). 타이어 공기압 조절 조언은 업계 이견이 있어 넣지 않음"
+  },
+  {
+    "id": "A06",
+    "unit": "g4-2-3",
+    "text": "기체는 누르는 힘인 압력을 높이면 부피가 작아지고 압력을 낮추면 부피가 커져, 입구를 막은 주사기의 피스톤을 누르면 공기의 부피가 줄어든다.",
+    "keys": [
+      "압력",
+      "주사기"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-407630",
+      "S-openstax-gas",
+      "S-nasa-boyle"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 기체(압력의 증감으로 부피가 쉽게 변함) + OpenStax(주사기 압축) + NASA Boyle's Law"
+  },
+  {
+    "id": "A07",
+    "unit": "g4-2-3",
+    "text": "기압이 낮은 높은 산이나 비행기 안에서는 과자 봉지 속 공기의 부피가 커져 봉지가 부푼다.",
+    "keys": [
+      "과자 봉지",
+      "비행기"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-gakken-snackbag",
+      "S-hankyung-popcorn",
+      "S-nasa-boyle"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "Gakken×아사히(산 위 봉지 부풂 = 기압 낮음) + 한국경제(비행기 안 과자 봉지, 보일의 법칙) + NASA(압력↓ 부피↑)"
+  },
+  {
+    "id": "A08",
+    "unit": "g4-2-3",
+    "text": "산소는 색과 냄새가 없고 다른 물질이 타는 것을 돕는 기체로, 숨을 쉬는 데 꼭 필요하며 병원에서 환자를 치료하는 데에도 쓴다.",
+    "keys": [
+      "산소",
+      "타는"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-170060",
+      "S-mfds-oxygen",
+      "S-rsc-oxygen",
+      "S-healthkr-oxygen"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 산소(호흡, 질식자 치료) + 식약처 공전(불꽃 끈 나무조각에 격렬한 불꽃) + RSC(촛불이 더 밝게) + 약학정보원(조연성, 산소결핍증 치료)"
+  },
+  {
+    "id": "A09",
+    "unit": "g4-2-3",
+    "text": "이산화 탄소는 색과 냄새가 없고 불을 끄는 성질이 있어 소화기에 쓰이며, 탄산음료의 톡 쏘는 거품도 이산화 탄소다.",
+    "keys": [
+      "이산화 탄소",
+      "소화기",
+      "탄산음료"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-mfds-co2",
+      "S-ucar-co2",
+      "S-kfsi-extinguisher",
+      "S-mfds-beverage",
+      "S-stdict-263041"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "식약처 공전(무색·무취, 불을 꺼지게) + UCAR(소화기, soda fizz) + 한국소방안전원(이산화탄소 소화) + 식품공전(탄산가스 함유 탄산음료) + 표준국어대사전(청량음료·소화제)"
+  },
+  {
+    "id": "A10",
+    "unit": "g4-2-3",
+    "text": "질소는 음식과 만나도 음식을 변하게 하지 않아, 과자 봉지에 넣어 과자가 부서지거나 맛이 변하는 것을 막는다.",
+    "keys": [
+      "질소",
+      "과자"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-asiae-nitrogen",
+      "S-hkcfs-nitrogen",
+      "S-rsc-nitrogen"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "아시아경제(부서지기 쉬운 과자 보호, 산소와 만나면 변질) + 홍콩 식물안전중심(not reacting with food, crushed 방지) + RSC(unreactive, preserve foods)"
+  },
+  {
+    "id": "A11",
+    "unit": "g4-2-3",
+    "text": "헬륨은 공기보다 가벼운 기체라서 풍선이나 비행선을 띄우는 데 쓴다.",
+    "keys": [
+      "헬륨",
+      "풍선"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-371686",
+      "S-rsc-helium",
+      "S-si-helium"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 헬륨(수소 다음으로 가벼움, 기구용 기체) + RSC(balloons, airships) + Smithsonian(공기보다 가벼우면 뜸)"
+  }
+]

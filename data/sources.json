@@ -409,7 +409,7 @@
     "institution": "moe",
     "institutionName": "교육부",
     "site": "교육부 고시 제2022-33호 [별책 9]",
-    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화, (11) 땅의 변화, (12) 다양한 생물과 우리 생활, (13) 밤하늘 관찰, (14) 생물과 환경",
+    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화, (11) 땅의 변화, (12) 다양한 생물과 우리 생활, (13) 밤하늘 관찰, (14) 생물과 환경, (15) 여러 가지 기체",
     "url": "https://dn22.vivasam.com/VS/ES/scn/106407/promo_library/ref_common/%EA%B3%BC%ED%95%99%EA%B3%BC%20%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95.pdf",
     "checkedAt": "2026-12-22",
     "note": "고시 원문 PDF(비상교육 비바샘 게시본). 국가교육과정정보센터 원문 주소를 찾으면 바꾼다"
@@ -2651,5 +2651,285 @@
     "url": "https://www.metroseoul.co.kr/article/20230706500040",
     "checkedAt": "2026-12-22",
     "note": "바다거북이 해로와 육지거북이 토로는 아름다운 시흥의 바다와 풍요로운 시흥의 땅에서 태어난 거북이를 토대로 제작"
+  },
+  {
+    "id": "S-stdict-407630",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "기체",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B8%B0%EC%B2%B4",
+    "checkedAt": "2026-12-22",
+    "note": "일정한 모양과 부피를 갖지 않고 용기를 채우려는 성질 … 압력의 증감으로 부피가 쉽게 변하며"
+  },
+  {
+    "id": "S-stdict-397541",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "공기",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B3%B5%EA%B8%B0",
+    "checkedAt": "2026-12-22",
+    "note": "산소와 질소가 약 1 대 4의 비율로 혼합된 것을 주성분으로 … 소량의 아르곤·헬륨 … 이산화 탄소"
+  },
+  {
+    "id": "S-stdict-170060",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "산소",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%82%B0%EC%86%8C",
+    "checkedAt": "2026-12-22",
+    "note": "맛과 빛깔과 냄새가 없는 물질 / 사람의 호흡과 동식물의 생활에 없어서는 안 되는 기체 / 질식자의 치료"
+  },
+  {
+    "id": "S-stdict-263041",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "이산화 탄소",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EC%82%B0%ED%99%94%20%ED%83%84%EC%86%8C",
+    "checkedAt": "2026-12-22",
+    "note": "무색 기체로, 공기보다 1.5배 무거우며 … 청량음료, 소화제, 냉동제 따위를 만드는 데 쓴다"
+  },
+  {
+    "id": "S-stdict-371686",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "헬륨",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%97%AC%EB%A5%A8",
+    "checkedAt": "2026-12-22",
+    "note": "무색무취의 비활성 기체 / 수소 다음으로 가벼우며 / 기구용(氣球用) 기체"
+  },
+  {
+    "id": "S-natgeo-air",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Education",
+    "site": "National Geographic Education",
+    "title": "Air",
+    "url": "https://education.nationalgeographic.org/resource/air",
+    "checkedAt": "2026-12-22",
+    "note": "Air is the invisible mixture of gases that surrounds Earth"
+  },
+  {
+    "id": "S-natgeo-atmosphere",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Education",
+    "site": "National Geographic Education",
+    "title": "Atmosphere",
+    "url": "https://education.nationalgeographic.org/resource/atmosphere/",
+    "checkedAt": "2026-12-22",
+    "note": "about 78% nitrogen, 21% oxygen, 0.9% argon, and 0.1% other gases"
+  },
+  {
+    "id": "S-noaa-atmosphere",
+    "institution": "noaa",
+    "institutionName": "NOAA",
+    "site": "NOAA",
+    "title": "JetStream: The Atmosphere",
+    "url": "https://www.noaa.gov/jetstream/atmosphere",
+    "checkedAt": "2026-12-22",
+    "note": "N2 78.084% / O2 20.946% / Ar 0.934% / CO2 0.042%"
+  },
+  {
+    "id": "S-noaa-heavyair",
+    "institution": "noaa",
+    "institutionName": "NOAA",
+    "site": "NOAA",
+    "title": "JetStream Learning Lesson: Heavy Air",
+    "url": "https://www.noaa.gov/jetstream/ll-heavyair",
+    "checkedAt": "2026-12-22",
+    "note": "inflated balloon now weighs more than the deflated one (due to the air inside of the balloon)"
+  },
+  {
+    "id": "S-nasa-inflating",
+    "institution": "nasa",
+    "institutionName": "NASA Glenn Research Center",
+    "site": "NASA Glenn Research Center",
+    "title": "Inflating Balloon",
+    "url": "https://www.grc.nasa.gov/WWW/k-12/Summer_Training/FranktonES/inflating_balloon_activity.html",
+    "checkedAt": "2026-12-22",
+    "note": "warm air takes up more space than the same amount of cold air it makes the balloon inflate"
+  },
+  {
+    "id": "S-ucar-bottles",
+    "institution": "ucar",
+    "institutionName": "UCAR Center for Science Education",
+    "site": "UCAR Center for Science Education",
+    "title": "Modeling the Behavior of Air with Bottles",
+    "url": "https://scied.ucar.edu/activity/modeling-the-behavior-of-air-with-bottles",
+    "checkedAt": "2026-12-22",
+    "note": "cold water causes the air inside the bottle to cool and shrink / warm water should cause the balloon to rise"
+  },
+  {
+    "id": "S-openstax-gas",
+    "institution": "openstax",
+    "institutionName": "OpenStax (Rice University)",
+    "site": "OpenStax (Rice University)",
+    "title": "Chemistry 2e 9.2 Relating Pressure, Volume, Amount, and Temperature",
+    "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "checkedAt": "2026-12-22",
+    "note": "volume increases as the temperature increases / gas in the syringe is compressed into a smaller volume"
+  },
+  {
+    "id": "S-nasa-boyle",
+    "institution": "nasa",
+    "institutionName": "NASA Glenn Research Center",
+    "site": "NASA Glenn Research Center",
+    "title": "Boyle's Law",
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/boyles-law/",
+    "checkedAt": "2026-12-22",
+    "note": "When the pressure is 1.33 kilopascals the volume decreases"
+  },
+  {
+    "id": "S-korea-cartire",
+    "institution": "korea",
+    "institutionName": "대한민국 정책브리핑(새만금개발청)",
+    "site": "대한민국 정책브리핑(새만금개발청)",
+    "title": "여름철 자동차 안전수칙 (2021-08-11)",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148891474",
+    "checkedAt": "2026-12-22",
+    "note": "여름철 뜨거운 공기에 타이어가 팽창할 수 있어요"
+  },
+  {
+    "id": "S-gakken-snackbag",
+    "institution": "gakken",
+    "institutionName": "Gakken × 朝日新聞 Kids Net",
+    "site": "Gakken × 朝日新聞 Kids Net",
+    "title": "Why does the air get so thin when you climb a mountain?",
+    "url": "https://kids.gakken.co.jp/en/kagaku/kagaku110/science0305/",
+    "checkedAt": "2026-12-22",
+    "note": "The bulging bag is evidence that the atmospheric pressure is lower at higher elevations"
+  },
+  {
+    "id": "S-hankyung-popcorn",
+    "institution": "hankyung",
+    "institutionName": "한국경제 생글생글",
+    "site": "한국경제 생글생글",
+    "title": "(138) 톡톡톡, 팝콘의 원리 (2023-04)",
+    "url": "https://sgsg.hankyung.com/article/2023040721921",
+    "checkedAt": "2026-12-22",
+    "note": "과자 봉지는 압력이 작아진 비행기 안에서 팽팽하게 부풀어 오른다 / 보일의 법칙"
+  },
+  {
+    "id": "S-mfds-oxygen",
+    "institution": "mfds",
+    "institutionName": "식품의약품안전처",
+    "site": "식품의약품안전처",
+    "title": "식품첨가물공전 산소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-192.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "무색, 무취의 가스 / 불꽃을 끈 나무조각과 접촉시키면 격렬한 불꽃을 일으킨다"
+  },
+  {
+    "id": "S-rsc-oxygen",
+    "institution": "rsc",
+    "institutionName": "Royal Society of Chemistry",
+    "site": "Royal Society of Chemistry",
+    "title": "Oxygen – Element information, properties and uses",
+    "url": "https://periodic-table.rsc.org/element/8/oxygen",
+    "checkedAt": "2026-12-22",
+    "note": "A colourless, odourless gas / a candle burned more brightly in it / take in oxygen for respiration"
+  },
+  {
+    "id": "S-healthkr-oxygen",
+    "institution": "kpic",
+    "institutionName": "약학정보원",
+    "site": "약학정보원",
+    "title": "의료용산소 의약품 정보",
+    "url": "https://www.health.kr/drug/2009071501269",
+    "checkedAt": "2026-12-22",
+    "note": "무색 무취의 조연성 가스 / 효능: 산소결핍증 치료"
+  },
+  {
+    "id": "S-mfds-co2",
+    "institution": "mfds",
+    "institutionName": "식품의약품안전처",
+    "site": "식품의약품안전처",
+    "title": "식품첨가물공전 이산화탄소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-350.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "무색, 무미, 무취의 가스 … 백색의 덩어리(드라이 아이스) / 불을 꺼지게 하고"
+  },
+  {
+    "id": "S-mfds-beverage",
+    "institution": "mfds",
+    "institutionName": "식품의약품안전처",
+    "site": "식품의약품안전처",
+    "title": "식품공전 9. 음료류",
+    "url": "https://www.foodsafetykorea.go.kr/popup/safefoodlife/food/foodRvlv/foodRvlvDetail.do?rvlv_no=30",
+    "checkedAt": "2026-12-22",
+    "note": "탄산음료류라 함은 탄산가스를 함유한 탄산음료, 탄산수"
+  },
+  {
+    "id": "S-ucar-co2",
+    "institution": "ucar",
+    "institutionName": "UCAR Center for Science Education",
+    "site": "UCAR Center for Science Education",
+    "title": "Carbon Dioxide",
+    "url": "https://scied.ucar.edu/carbon-dioxide",
+    "checkedAt": "2026-12-22",
+    "note": "colorless and non-flammable / used in some fire extinguishers / The fizz in soda pop"
+  },
+  {
+    "id": "S-kfsi-extinguisher",
+    "institution": "kfsi",
+    "institutionName": "한국소방안전원",
+    "site": "한국소방안전원",
+    "title": "웹진 소방방화시설의 역사 Ⅰ (소화기 및 소화약제)",
+    "url": "https://www.kfsi.or.kr/contents/webzine/202103/sub01-03.html",
+    "checkedAt": "2026-12-22",
+    "note": "이산화탄소의 주된 소화효과는 질식"
+  },
+  {
+    "id": "S-asiae-nitrogen",
+    "institution": "asiae",
+    "institutionName": "아시아경제",
+    "site": "아시아경제",
+    "title": "과자에 질소 충전하는 진짜 이유 (2015-04-25)",
+    "url": "https://view.asiae.co.kr/article/2015042417081825991",
+    "checkedAt": "2026-12-22",
+    "note": "부서지기 쉬운 과자를 보호 / 식품은 산소와 만나면 맛이 변질"
+  },
+  {
+    "id": "S-hkcfs-nitrogen",
+    "institution": "hkcfs",
+    "institutionName": "香港 食物安全中心(Centre for Food Safety)",
+    "site": "香港 食物安全中心(Centre for Food Safety)",
+    "title": "Nitrogen – A Packaging Gas and Beyond (2021-04)",
+    "url": "https://cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_177_02.html",
+    "checkedAt": "2026-12-22",
+    "note": "not reacting with any food components / protects delicate foods inside the package from being crushed"
+  },
+  {
+    "id": "S-rsc-nitrogen",
+    "institution": "rsc",
+    "institutionName": "Royal Society of Chemistry",
+    "site": "Royal Society of Chemistry",
+    "title": "Nitrogen – Element information",
+    "url": "https://periodic-table.rsc.org/element/7/nitrogen",
+    "checkedAt": "2026-12-22",
+    "note": "unreactive atmosphere … used in this way to preserve foods / 78% of the air"
+  },
+  {
+    "id": "S-rsc-helium",
+    "institution": "rsc",
+    "institutionName": "Royal Society of Chemistry",
+    "site": "Royal Society of Chemistry",
+    "title": "Helium – Element information",
+    "url": "https://periodic-table.rsc.org/element/2/helium",
+    "checkedAt": "2026-12-22",
+    "note": "low density helium is often used to fill decorative balloons, weather balloons and airships"
+  },
+  {
+    "id": "S-si-helium",
+    "institution": "si",
+    "institutionName": "Smithsonian National Air and Space Museum",
+    "site": "Smithsonian National Air and Space Museum",
+    "title": "Helium Balloons",
+    "url": "https://howthingsfly.si.edu/media/helium-balloons",
+    "checkedAt": "2026-12-22",
+    "note": "helium plus the balloon is lighter than the air it displaces, the balloon will float"
   }
 ]
