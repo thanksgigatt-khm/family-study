@@ -262,5 +262,42 @@
     "status": "verified",
     "recheck": "passed",
     "note": "표준국어대사전: 북극성을 중심으로 북두칠성의 맞은편에 있는 'W' 자 모양의 별자리. EarthSky: The Big Dipper and the W-shaped constellation Cassiopeia circle around Polaris. (한국천문연구원 자료는 찾지 못함) 별도 재검사(12/22 보완): 통과."
+  },
+  {
+    "id": "N14",
+    "unit": "g4-2-1",
+    "text": "수성, 금성, 지구, 화성은 단단한 표면이 있는 행성이고, 목성, 토성, 천왕성, 해왕성은 단단한 표면 없이 기체로 둘러싸인 큰 행성이다.",
+    "keys": [
+      "단단한 표면",
+      "기체"
+    ],
+    "sources": [
+      "S-kasi-planettype",
+      "S-nasa-planets"
+    ],
+    "level": "기본",
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "12/22 3묶음: 땅이 있는 행성과 기체로 된 행성. 한국천문연구원 행성의 분류(지구형: 암석·금속, 목성형: 기체로 되어 있음) + NASA Planets(solid surfaces / no hard surfaces, swirling gases). 별도 재검사(12/22 3묶음): 통과."
+  },
+  {
+    "id": "N15",
+    "unit": "g4-2-1",
+    "text": "태양은 스스로 빛과 열을 내는 별로, 태양의 빛과 에너지가 지구에 닿아 지구의 생물이 살 수 있다.",
+    "keys": [
+      "빛과 열",
+      "생물"
+    ],
+    "sources": [
+      "S-kasi-sunenergy",
+      "S-nasa-sunfacts",
+      "S-encykorea-E0022981"
+    ],
+    "level": "기본",
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "12/22 3묶음: 태양의 특징. 한국천문연구원(빛과 에너지를 지구에도 공급) + NASA(life on Earth is only possible because of the Sun's light and energy) + 한국민족문화대백과 별(빛과 열을 내는 별 태양). 별도 재검사(12/22 3묶음): 통과."
   }
 ]

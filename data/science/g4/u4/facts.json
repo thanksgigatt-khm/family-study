@@ -254,5 +254,24 @@
     "status": "verified",
     "recheck": "passed",
     "note": "12/22 곰팡이 관찰 안전(혜미 요청). EPA Hold the Mold(봉지 밀봉, 냄새 맡지 않기) + EPA 곰팡이 안내(맨손으로 만지지 않기) + FIU(포자가 알레르기 원인). 별도 재검사(12/22 C): 안전 문장은 옳으나 기관이 EPA 하나뿐이라 지적 → FIU를 더해 두 기관."
+  },
+  {
+    "id": "B14",
+    "unit": "g4-1-4",
+    "text": "편모충류 같은 아주 작은 원생생물이 바다에서 갑자기 많이 늘어나면 바닷물이 붉게 보이는 적조가 생기고, 물고기와 조개가 해를 입는다.",
+    "keys": [
+      "적조",
+      "물고기"
+    ],
+    "sources": [
+      "S-stdict-284257",
+      "S-stdict-346821",
+      "S-noaa-hab"
+    ],
+    "level": "기본",
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "12/22 3묶음: 원생생물이 생활에 주는 영향. 표준국어대사전 적조(편모충류 등의 이상 번식 … 어패류가 크게 해) + 편모충류(원생동물) + NOAA(red tide, microscopic algae kill fish). 별도 재검사(12/22 3묶음): 통과."
   }
 ]

@@ -1780,7 +1780,7 @@
     "title": "행성의 분류(태양계 개요)",
     "url": "https://astro.kasi.re.kr/kor/post/solarSystemOverview/71367",
     "checkedAt": "2026-12-22",
-    "note": "목성형 행성 … 모두 토성처럼 고리를 가지고 있다"
+    "note": "목성형 행성 … 모두 토성처럼 고리를 가지고 있다 / 지구형 행성은 암석·금속, 목성형 행성은 기체로 되어 있음"
   },
   {
     "id": "S-kasi-saturn",
@@ -2280,7 +2280,7 @@
     "title": "토양 오염",
     "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%86%A0%EC%96%91%20%EC%98%A4%EC%97%BC",
     "checkedAt": "2026-12-22",
-    "note": "유해한 중금속이나 화학 물질이 토양에 축적되는 일"
+    "note": "인간이나 동식물에 유해한 중금속이나 화학 물질이 토양에 축적되는 일 … 합성 농약으로 인한 오염"
   },
   {
     "id": "S-stdict-148559",
@@ -2370,7 +2370,7 @@
     "title": "환경오염 > 원인",
     "url": "https://www.gb.go.kr/fish/page/14791/12228.do",
     "checkedAt": "2026-12-22",
-    "note": "수질오염이란 … 물에 폐수나 오염물등 유해한 물질이 흘러 들어가 / 산소를 필요로 하는 물고기나 다른 생물들이 질식사하게 된다"
+    "note": "수질오염이란 … 물에 폐수나 오염물등 유해한 물질이 흘러 들어가 / 산소를 필요로 하는 물고기나 다른 생물들이 질식사하게 된다 / 토양오염: 폐수ㆍ하수ㆍ폐기물의 투기, 농약ㆍ비료의 살포"
   },
   {
     "id": "S-etoday-gaetgol",
@@ -3656,5 +3656,175 @@
     "url": "http://siheung.grandculture.net/siheung/toc/GC06900113",
     "checkedAt": "2026-12-22",
     "note": "시흥대야역, 신천역, 신현역, 시흥시청역, 시흥능곡역의 5개"
+  },
+  {
+    "id": "S-kma-pohang",
+    "institution": "kma",
+    "institutionName": "기상청",
+    "site": "기상청 날씨누리",
+    "title": "포항지진 (주요 지진)",
+    "url": "https://www.weather.go.kr/w/earthquake/archive/major-eqk/pohang.do",
+    "checkedAt": "2026-12-22",
+    "note": "2017/11/15 14:29:31, 규모 5.4, 1978년 이후 두 번째로 큰 규모 / 이재민 1,945명, 재산피해 850억여 원(2017 재해연보)"
+  },
+  {
+    "id": "S-mois-pohang",
+    "institution": "mois",
+    "institutionName": "행정안전부",
+    "site": "행정안전부(정책브리핑)",
+    "title": "포항 지진 관련 행안부 브리핑",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156241593",
+    "checkedAt": "2026-12-22",
+    "note": "포항에서 지진이 발생한 지 20일 / 집을 떠나 구호소 … 지진피해 복구비 1445억원"
+  },
+  {
+    "id": "S-stdict-284257",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "적조",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A0%81%EC%A1%B0",
+    "checkedAt": "2026-12-22",
+    "note": "편모충류 등의 이상 번식으로 바닷물이 붉게 물들어 보이는 현상. 바닷물이 부패하기 때문에 어패류가 크게 해를 입는다"
+  },
+  {
+    "id": "S-stdict-346821",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "편모충류",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%8E%B8%EB%AA%A8%EC%B6%A9%EB%A5%98",
+    "checkedAt": "2026-12-22",
+    "note": "편모충강의 원생동물을 일상적으로 통틀어 이르는 말. 대개 바닷물이나 민물에서 산다"
+  },
+  {
+    "id": "S-noaa-hab",
+    "institution": "noaa",
+    "institutionName": "NOAA",
+    "site": "NOAA National Ocean Service",
+    "title": "What is a harmful algal bloom? / red tide",
+    "url": "https://oceanservice.noaa.gov/facts/redtide.html",
+    "checkedAt": "2026-12-22",
+    "note": "many people call these blooms red tides … microscopic algae that produce toxins that kill fish"
+  },
+  {
+    "id": "S-nasa-planets",
+    "institution": "nasa",
+    "institutionName": "NASA",
+    "site": "NASA Science",
+    "title": "Planets",
+    "url": "https://science.nasa.gov/solar-system/planets/",
+    "checkedAt": "2026-12-22",
+    "note": "inner planets … terrestrial planets because they have solid surfaces / giant planets … don't have hard surfaces. Instead, they have swirling gases above a core"
+  },
+  {
+    "id": "S-kasi-sunenergy",
+    "institution": "kasi",
+    "institutionName": "한국천문연구원",
+    "site": "천문우주지식정보",
+    "title": "태양",
+    "url": "https://astro.kasi.re.kr/learning/pageView/5127",
+    "checkedAt": "2026-12-22",
+    "note": "엄청난 빛과 에너지를 쏟아내는데 이는 약 1억 5,000만 km 거리에 있는 지구에조차 … 에너지를 공급"
+  },
+  {
+    "id": "S-nasa-sunfacts",
+    "institution": "nasa",
+    "institutionName": "NASA",
+    "site": "NASA Science",
+    "title": "Sun: Facts",
+    "url": "https://science.nasa.gov/sun/facts/",
+    "checkedAt": "2026-12-22",
+    "note": "life on Earth is only possible because of the Sun's light and energy"
+  },
+  {
+    "id": "S-encykorea-E0022981",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "별",
+    "url": "https://encykorea.aks.ac.kr/Contents/Item/E0022981",
+    "checkedAt": "2026-12-22",
+    "note": "우리 태양계에서 이런 크기에 빛과 열을 내는 별로서는 태양이 있을 뿐"
+  },
+  {
+    "id": "S-natgeo-family",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Family",
+    "title": "Save the earth as a family",
+    "url": "https://www.nationalgeographic.com/family/keeping-it-green/save-the-earth-as-a-family/",
+    "checkedAt": "2026-12-22",
+    "note": "reusable water bottle / tracking or reporting the litter they spot"
+  },
+  {
+    "id": "S-unicef-family",
+    "institution": "unicef",
+    "institutionName": "UNICEF",
+    "site": "UNICEF Romania",
+    "title": "Climate action for families",
+    "url": "https://www.unicef.org/romania/stories/climate-action-families",
+    "checkedAt": "2026-12-22",
+    "note": "reducing waste … encourage children to use reusable water bottles and carry reusable bags"
+  },
+  {
+    "id": "S-ngii-child-249",
+    "institution": "ngii",
+    "institutionName": "국토지리정보원",
+    "site": "어린이 지도여행 지도백과",
+    "title": "지도백과06 (지도의 색)",
+    "url": "https://www.ngii.go.kr/child/content.do?sq=249",
+    "checkedAt": "2026-12-22",
+    "note": "갈색: 산, 고원처럼 지형이 높은 곳 … 고도가 높아질수록 짙은 갈색 / 들판처럼 지형이 낮은 곳에는 녹색"
+  },
+  {
+    "id": "S-miraen-soc41-1",
+    "institution": "miraen",
+    "institutionName": "미래엔",
+    "site": "미래엔 초등 인터랙티브 학습지 (2015 개정 교재)",
+    "title": "사회 4-1 1단원 지도로 본 우리 지역 단원 정리",
+    "url": "https://download.mirae-n.com/primary_online/interactive/society/4-1/%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9/%EB%AF%B8%EB%9E%98%EC%97%94_%EC%B4%88%EB%93%B1_%EC%9D%B8%ED%84%B0%EB%9E%99%ED%8B%B0%EB%B8%8C%ED%95%99%EC%8A%B5%EC%A7%80_%EC%82%AC%ED%9A%8C4-1_1_07%EC%A7%80%EB%8F%84%EB%A1%9C%EB%B3%B8%EC%9A%B0%EB%A6%AC%EC%A7%80%EC%97%AD_%EB%8B%A8%EC%9B%90%EC%A0%95%EB%A6%AC_%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "지도에서는 땅의 높낮이를 등고선과 색깔로 나타냅니다 / 땅의 높이가 높을수록 색깔이 진해집니다 / 도로 교통 지도, 안내도, 지하철 노선도, 약도 — 우리 생활에서 활용되는 다양한 지도"
+  },
+  {
+    "id": "S-miraen-soc41-3",
+    "institution": "miraen",
+    "institutionName": "미래엔",
+    "site": "미래엔 초등 인터랙티브 학습지 (2015 개정 교재)",
+    "title": "사회 4-1 3단원 지역 문제 해결하기",
+    "url": "https://download.mirae-n.com/primary_online/interactive/society/4-1/%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9/%EB%AF%B8%EB%9E%98%EC%97%94_%EC%B4%88%EB%93%B1_%EC%9D%B8%ED%84%B0%EB%9E%99%ED%8B%B0%EB%B8%8C%ED%95%99%EC%8A%B5%EC%A7%80_%EC%82%AC%ED%9A%8C4-1_3_07%EC%A7%80%EC%97%AD%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0%ED%95%98%EA%B8%B0_%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "각 해결 방안의 장단점과 필요한 비용 등을 비교해 가장 적절한 방법을 선택 / 효과적인 방법"
+  },
+  {
+    "id": "S-kdi-gdp1898",
+    "institution": "kdi",
+    "institutionName": "KDI 한국개발연구원",
+    "site": "KDI 경제교육·정보센터",
+    "title": "중고 거래가 활발해지면 GDP는? (GDP 설명)",
+    "url": "https://eiec.kdi.re.kr/material/pageoneView.do?idx=1898",
+    "checkedAt": "2026-12-22",
+    "note": "한 나라 안에서 일정 기간 동안 새롭게 생산한 최종 재화와 서비스의 시장 가치"
+  },
+  {
+    "id": "S-stdict-448962",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "서비스",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9C%EB%B9%84%EC%8A%A4",
+    "checkedAt": "2026-12-22",
+    "note": "생산된 재화를 운반·배급하거나 생산·소비에 필요한 노무를 제공함"
+  },
+  {
+    "id": "S-visang-o2sci32",
+    "institution": "visang",
+    "institutionName": "비상교육",
+    "site": "오투 초등 과학 3-2 요점 정리 PDF (이전 교육과정)",
+    "title": "2단원 자석의 이용",
+    "url": "https://www.visang.com/upload/contents/171ecoho/html/data/%EA%B3%BC%ED%95%99/3%ED%95%99%EB%85%84/%EC%9A%94%EC%A0%90PDF/3-2%EB%8B%A8%EC%9B%90.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "자석과 물체는 떨어져 있어도 서로 끌어당기는 힘이 작용 / 자석과 클립 사이에 종이, 유리판, 플라스틱판을 넣어도 … 서로 끌어당깁니다 / 냉장고 문에 있는 자석"
   }
 ]
