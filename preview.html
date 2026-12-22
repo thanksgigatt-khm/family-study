@@ -13,7 +13,9 @@
    - 이모지 쓰지 않음(기호가 필요하면 SVG) */
 :root{color-scheme:dark;--bg:#0d1330;--panel:#161e45;--panel2:#1f2a5c;--ink:#eef1ff;--sub:#a3acd6;--line:rgba(255,255,255,.13);--out:#1b1f3b;--accent:#f2b631;--gold:var(--accent);--soft:var(--panel2);--blue:#8ea8ff;--green:#3fb871;--f:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;--f-title:Jua,var(--f)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;margin:0;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+button,input,textarea,select{word-break:keep-all;overflow-wrap:break-word}
+.sd-explain,.sd-ex,.sd-q,.sd-exp,.sd-lead,.sd-wrongnote{text-wrap:pretty}
 h1,h2,h3{font-family:var(--f);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:0}
 .jua{font-family:var(--f);font-weight:700;letter-spacing:-.01em}
 .title-font{font-family:var(--f-title)!important;font-weight:400!important;letter-spacing:0}
