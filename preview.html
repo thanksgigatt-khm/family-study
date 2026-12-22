@@ -727,7 +727,7 @@ function sci() {
     </div>
     ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#sci-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
       : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
-    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => [...SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SCI[u.id].W ? `<a href="#sci-day~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).join('')}</span></div>` : ''}
+    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => [...SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SCI[u.id].W ? `<a href="#sci-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SCI_UNITS.filter(u => SCI[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
     <ol class="sci-weeks">${sciUnits().map((u, i) => {
       const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
       const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SCI[u.id] ? '' : '준비 중';
@@ -777,6 +777,14 @@ const CLIP = (x, y, r = 0) => `<path transform="translate(${x} ${y}) rotate(${r}
 const ARW = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#f2b631" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`;
 const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b631"/></marker></defs>';
 const T = (x, y, s, cls = 'ft') => `<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
+const ICE = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s / 6}" fill="#a9d8f0" stroke="#1b1f3b" stroke-width="2.5"/><path d="M${x + s * 0.25} ${y + s * 0.3}l${s * 0.2} -${s * 0.1}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+const CUP = (x, y, w, h, f) => `<path d="M${x + w * 0.08} ${y + h - h * f}L${x + w * 0.12} ${y + h}H${x + w * 0.88}L${x + w * 0.92} ${y + h - h * f}z" fill="#6fb7e9"/><path d="M${x} ${y}L${x + w * 0.12} ${y + h}H${x + w * 0.88}L${x + w} ${y}" fill="none" stroke="#1b1f3b" stroke-width="2.5" stroke-linejoin="round"/>`;
+const TUBE = (x, y, h, f, ice = false) => { const w = 28, H = h + 6, top = y + H * (1 - f); return `<path d="M${x} ${top}V${y + h}a${w / 2} ${w / 2} 0 0 0 ${w} 0V${top}z" fill="${ice ? '#a9d8f0' : '#6fb7e9'}"/><path d="M${x} ${top}h${w}" stroke="#1b1f3b" stroke-width="1.5"/><path d="M${x} ${y}V${y + h}a${w / 2} ${w / 2} 0 0 0 ${w} 0V${y}" fill="none" stroke="#1b1f3b" stroke-width="2.5"/>`; };
+const LVL = (x1, y, x2) => `<path d="M${x1} ${y}H${x2}" stroke="#f2b631" stroke-width="2" stroke-dasharray="5 4"/>`;
+const VAP = (x, y) => `<path d="M${x} ${y}q-6-7 0-14t0-14" fill="none" stroke="#9aa3b5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>`;
+const POT = (x, y, w, h) => `<path d="M${x + 3} ${y + h * 0.25}H${x + w - 3}V${y + h - 3}H${x + 3}z" fill="#6fb7e9"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}M${x - 8} ${y + 8}H${x}M${x + w} ${y + 8}H${x + w + 8}" fill="none" stroke="#1b1f3b" stroke-width="2.5" stroke-linejoin="round"/>`;
+const BUB = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#eaf6fd" stroke="#1b1f3b" stroke-width="1.5"/>`;
+const DROP = (x, y) => `<path d="M${x} ${y - 6}q5 7 0 10q-5-3 0-10z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="1.5"/>`;
 const SCI_FIG = {
   'fig-attract': `${MAG(20, 50, 110, 34)}${ARW(205, 67, 150, 67)}${CLIP(222, 80, -90)}${T(232, 112, '철로 만든 클립')}${T(75, 112, '자석')}`,
   'fig-iron': `${MAG(95, 22, 110, 30)}${CLIP(115, 66)}${CLIP(140, 67, 8)}<path d="M178 53v38" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/><path d="M172 53h12" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/>${T(150, 116, '철로 된 물체가 붙어요')}`,
@@ -785,6 +793,15 @@ const SCI_FIG = {
   'fig-repel': `${MAG(10, 22, 80, 26)}${MAG(96, 22, 80, 26)}${T(240, 40, '착 붙어요', 'ft ok')}${MAG(10, 84, 80, 26, true)}${MAG(126, 84, 80, 26)}${ARW(58, 74, 22, 74)}${ARW(158, 74, 194, 74)}${T(250, 100, '밀려나요')}`,
   'fig-compass': `<circle cx="150" cy="68" r="52" fill="#f4f1e8" stroke="#1b1f3b" stroke-width="3"/>${T(150, 30, '북', 'fd')}${T(150, 114, '남', 'fd')}${T(110, 74, '서', 'fd')}${T(190, 74, '동', 'fd')}<path d="M150 36L159 68H141z" fill="#e0504a" stroke="#1b1f3b" stroke-width="2"/><path d="M150 100L159 68H141z" fill="#4f7bd9" stroke="#1b1f3b" stroke-width="2"/><circle cx="150" cy="68" r="4" fill="#1b1f3b"/>`,
   'fig-needle': `<path d="M150 14v20" stroke="#f2b631" stroke-width="3" marker-end="url(#ah)" transform="rotate(180 150 24)"/>${T(150, 12, '북쪽')}<path d="M150 40L166 70H134z" fill="#e0504a" stroke="#1b1f3b" stroke-width="2.5"/><path d="M150 100L166 70H134z" fill="#4f7bd9" stroke="#1b1f3b" stroke-width="2.5"/>${T(150, 64, 'N', 'fl')}${T(150, 90, 'S', 'fl')}${T(150, 120, '남쪽')}`,
+  // 4-1 물의 상태 변화: 물 파랑, 얼음 연한 하늘색, 수증기 회색 물결선(관찰할 수 있는 현상만)
+  'fig-states': `${ICE(30, 40, 46)}${T(53, 112, '얼음 (고체)')}${ARW(88, 63, 112, 63)}${CUP(124, 34, 52, 56, 0.55)}${T(150, 112, '물 (액체)')}${ARW(188, 63, 212, 63)}${VAP(230, 80)}${VAP(248, 74)}${VAP(266, 80)}${T(250, 112, '수증기 (기체)')}`,
+  'fig-freeze': `${TUBE(70, 30, 60, 0.55)}${LVL(56, 30 + 66 * 0.45, 112)}${T(84, 120, '물')}${ARW(124, 64, 172, 64)}${T(148, 52, '얼면')}${TUBE(202, 30, 60, 0.7, true)}${LVL(188, 30 + 66 * 0.45, 244)}${T(216, 120, '얼음')}${T(272, 40, '높이↑', 'ft ok')}${T(150, 16, '부피는 늘어나고, 무게는 그대로')}`,
+  'fig-melt': `${TUBE(70, 30, 60, 0.7, true)}${LVL(56, 30 + 66 * 0.3, 112)}${T(84, 120, '얼음')}${ARW(124, 64, 172, 64)}${T(148, 52, '녹으면')}${TUBE(202, 30, 60, 0.55)}${LVL(188, 30 + 66 * 0.3, 244)}${T(216, 120, '물')}${T(272, 60, '높이↓', 'ft ok')}${T(150, 16, '부피는 줄어들고, 무게는 그대로')}`,
+  'fig-evap': `<path d="M70 80h160l-14 24H84z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/><path d="M62 80h176" stroke="#1b1f3b" stroke-width="2.5" stroke-linecap="round"/>${VAP(110, 76)}${VAP(150, 70)}${VAP(190, 76)}${T(150, 122, '물 표면에서 수증기로 변해요')}`,
+  'fig-boil': `${POT(95, 46, 110, 50)}${BUB(120, 84)}${BUB(140, 74)}${BUB(162, 88)}${BUB(180, 70)}${BUB(130, 62)}${VAP(125, 36)}${VAP(150, 30)}${VAP(175, 36)}<path d="M120 112q6-10 0-16q10 6 8 16zM146 112q6-10 0-16q10 6 8 16zM172 112q6-10 0-16q10 6 8 16z" fill="#f2b631" stroke="#1b1f3b" stroke-width="1.5"/>${T(258, 60, '물속에서도')}${T(258, 78, '기포가 생겨요')}`,
+  'fig-same': `<path d="M30 92h80l-8 12H38z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/>${T(70, 122, '증발')}${POT(190, 64, 80, 40)}${BUB(214, 92)}${BUB(236, 84)}${T(230, 122, '끓음')}${ARW(84, 84, 130, 66)}${ARW(216, 60, 170, 66)}${VAP(142, 68)}${VAP(158, 64)}${T(150, 22, '둘 다 물 → 수증기')}`,
+  'fig-cond': `${CUP(122, 30, 56, 70, 0.6)}${ICE(134, 64, 14)}${ICE(152, 70, 13)}${DROP(118, 58)}${DROP(182, 50)}${DROP(116, 84)}${DROP(184, 78)}${DROP(180, 96)}${VAP(60, 70)}${VAP(240, 70)}${ARW(76, 56, 104, 64)}${ARW(224, 56, 196, 64)}${T(64, 30, '공기 중의 수증기')}${T(150, 124, '차가운 컵에 닿아 물방울로')}`,
+  'fig-collect': `<path d="M96 30h108l-12 40H108z" fill="#a9d8f0" stroke="#1b1f3b" stroke-width="2.5"/>${ICE(122, 38, 16)}${ICE(146, 42, 14)}${ICE(166, 36, 15)}${DROP(104, 52)}${DROP(196, 52)}${DROP(150, 78)}${DROP(150, 92)}<path d="M120 102h60v18h-60z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/>${T(250, 50, '차가운 그릇')}${T(250, 112, '물방울을 모아요')}`,
 };
 const sciFig = id => SCI_FIG[id] ? `<svg class="sfig" viewBox="0 0 300 130" role="img" aria-hidden="true">${DEFS}${SCI_FIG[id]}</svg>` : '';
 
@@ -922,7 +939,7 @@ function startSciDay(u, no) {
       <div class="chips sd-chips">${unitTerms().map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       <p class="sd-small" style="margin-top:14px">노트 새 쪽 맨 위에 적어요</p>
       <p class="sd-q">${esc(txt).replace(/___/g, '<span class="blank wide"></span>')}</p>
-      <p class="sd-ex">이 단원을 배우기 전에 자석에 대해 생각했던 것과, 지금 생각을 비교해 보아요.</p>
+      <p class="sd-ex">이 단원을 배우기 전에 ${esc(D.W.topic || u.name)}에 대해 생각했던 것과, 지금 생각을 비교해 보아요.</p>
     </div>${foot()}`;
     nextBtn('다 적었어요', txt, mapping);
   }
@@ -934,7 +951,7 @@ function startSciDay(u, no) {
     <div class="nb nb-map">
       <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · 단원 마무리</div>
       <div class="map-words">${terms.map((t, i) => `<span style="--r:${(i % 3) - 1}">${esc(t)}</span>`).join('')}</div>
-      <div class="map-ex"><b>예</b> 자석 <i>— 끌어당긴다 →</i> 철</div>
+      ${D.W.map.example ? `<div class="map-ex"><b>예</b> ${esc(D.W.map.example[0])} <i>— ${esc(D.W.map.example[1])} →</i> ${esc(D.W.map.example[2])}</div>` : ''}
     </div>${foot()}`;
     bindDate();
     nextBtn('연결 그림 다 그렸어요', D.W.map.hint + terms.join(''), () => quiz(0));
@@ -2295,9 +2312,10 @@ function render() {
   else if (h === 'sci') { html = sci(); tab = 'kids'; }
   else if (h.startsWith('sci-day')) {
     tab = 'kids';
-    const want = +h.split('~')[1] || 0, pl = sciPlan();
+    // 테스트 주소: #sci-day~단원id~N (예전 #sci-day~N도 받음)
+    const hp = h.split('~'), want = +hp[hp.length - 1] || 0, pl = sciPlan(), wantU = hp.length > 2 && SCI[hp[1]] ? SCI[hp[1]].unit : null;
     let u = pl.state === 'open' ? pl.unit : null, no = pl.no;
-    if (TEST_ALL) { u = (pl.unit && SCI[pl.unit.id]) ? pl.unit : SCI_UNITS.find(x => SCI[x.id]); no = want || pl.no || 1; }
+    if (TEST_ALL) { u = wantU || ((pl.unit && SCI[pl.unit.id]) ? pl.unit : SCI_UNITS.find(x => SCI[x.id])); no = want || pl.no || 1; }
     if (!u) html = sciLockView(pl.msg);
     else if (!sciHasTurn(u, no)) html = sciLockView(`${unitLabel(u)} ${no}/${SCI_SCHED.sessionsPerUnit} 자료를 준비하고 있어요`);
     else { html = sciDayView(u, no); after = () => startSciDay(u, no); }
