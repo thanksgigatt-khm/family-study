@@ -639,7 +639,15 @@ function markKeys(text, ids, FM = F) {
   return html;
 }
 
-let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS, RUNNER, SCHED, SCI_UNITS, SCI_SCHED;
+let chapters, facts, questions, story, F, SCRIPTS = {}, MG, BOSS, RUNNER, SCHED;
+/* 자기주도 과목(과학·사회): 같은 틀(단원 순서 → 개념 3번 + 단원 마무리 1번)을 과목만 바꿔 쓴다.
+   CS = 지금 보는 과목 키(화면 주소 #sci / #soc, 기록 st.sci / st.soc), 자료는 data/<dir>/ */
+const SUBJ = {
+  sci: { name: '과학', dir: 'science', lead: '4학년 복습 → 5학년 1학기 예습', units: [], sched: null, D: {} },
+  soc: { name: '사회', dir: 'social', lead: '4학년 복습', units: [], sched: null, D: {} },
+};
+let CS = 'sci';
+const SJ = () => SUBJ[CS], SR = () => st[CS];
 const view = $('#view');
 async function load() {
   const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
@@ -649,12 +657,10 @@ async function load() {
   BOSS = await get(D + 'ch01/boss.json');
   RUNNER = await get(D + 'ch01/runner.json');
   SCHED = await get(D + 'ch01/schedule.json');
-  SCI_UNITS = (await get('data/science/units.json')).units;
-  SCI_SCHED = await get('data/science/g4/schedule.json');
   await loadSci(get);
   F = Object.fromEntries(facts.map(f => [f.id, f]));
   // 하루 몫 기록: 예전에 끝낸 장면·보스전은 두 몫 모두 끝낸 것으로
-  st.parts ??= {}; st.seen ??= {}; st.sci ??= {}; st.sci.done ??= {}; st.sci.wrong ??= {};
+  st.parts ??= {}; st.seen ??= {}; for (const k in SUBJ) { st[k] ??= {}; st[k].done ??= {}; st[k].wrong ??= {}; }
   for (const id of st.done) { st.parts[`${id}:1`] ??= '이전'; st.parts[`${id}:2`] ??= '이전'; }
   if (st.bossBest && !st.parts.boss) st.parts.boss = '이전';
 }
@@ -700,7 +706,7 @@ function home() {
    맨 위 줄은 '자기주도' 하나만(render에서 바꿈), 본문 큰 제목 없이 안내 한 줄.
    셋째 카드의 '과학'만 열림(docs/과학_자기주도_기획.md 11장 0단계), 나머지는 준비 중 */
 function kids() {
-  const open = { 셋째: { 과학: '#sci' } };
+  const open = { 셋째: { 사회: '#soc', 과학: '#sci' } };
   return `
   <section>
     <p class="kids-lead">스스로 공부하고, 한 만큼 기록해요</p>
@@ -710,28 +716,28 @@ function kids() {
 }
 /* 자기주도 과학: 단원 순서(어디까지 왔는지). 날짜는 정하지 않는다 — 기획 3장 12/4 수정 */
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const sciUnits = () => SCI_SCHED.weeks.map(id => SCI_UNITS.find(u => u.id === id));
-const sciDoneN = u => Object.keys(st.sci.done).filter(k => k.startsWith(u.id + ':')).length;
+const sciUnits = () => SJ().sched.weeks.map(id => SJ().units.find(u => u.id === id));
+const sciDoneN = u => Object.keys(SR().done).filter(k => k.startsWith(u.id + ':')).length;
 function sci() {
-  const pl = sciPlan(), N = SCI_SCHED.sessionsPerUnit;
-  const last = Object.values(st.sci.done).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
+  const pl = sciPlan(), N = SJ().sched.sessionsPerUnit;
+  const last = Object.values(SR().done).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
   const l = pl.state === 'open' && { title: sciTitle(pl.unit, pl.no) };
   return `
   <section>
-    <p class="kids-lead"><a class="back" href="#kids">${SVGI.left}</a>셋째 · 과학 <span class="muted">4학년 복습 → 5학년 1학기 예습</span></p>
-    ${(() => { const k = Object.keys(st.sci.wrong).filter(id => sciAllQ()[id]).length; return k ? `<p class="sd-wrongnote">${SVGI.book}오답 노트 ${k}문제 · 다음 차례 확인 문제에 먼저 나와요</p>` : ''; })()}
+    <p class="kids-lead"><a class="back" href="#kids">${SVGI.left}</a>셋째 · ${SJ().name} <span class="muted">${esc(SJ().lead)}</span></p>
+    ${(() => { const k = Object.keys(SR().wrong).filter(id => sciAllQ()[id]).length; return k ? `<p class="sd-wrongnote">${SVGI.book}오답 노트 ${k}문제 · 다음 차례 확인 문제에 먼저 나와요</p>` : ''; })()}
     <div class="card sci-top">
       <p class="motto">Slow and steady wins the race.</p>
       <p class="muted" style="margin:4px 0 0">한 단원은 ${N}번(개념 ${N - 1}번 + 단원 마무리). 한 차례를 끝내면 다음 차례가 열려요.</p>
       <p class="muted" style="margin:2px 0 0">한 번에 15~20분: 앱에서 개념 → 노트에 정리 → 확인 문제 → 생각 질문</p>
     </div>
-    ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#sci-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
+    ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#${CS}-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
       : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
-    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SCI_UNITS.filter(u => SCI[u.id]).map(u => [...SCI[u.id].L.lessons.map(x => `<a href="#sci-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SCI[u.id].W ? `<a href="#sci-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SCI_UNITS.filter(u => SCI[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
+    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SJ().units.filter(u => SJ().D[u.id]).map(u => [...SJ().D[u.id].L.lessons.map(x => `<a href="#${CS}-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SJ().D[u.id].W ? `<a href="#${CS}-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SJ().units.filter(u => SJ().D[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
     <ol class="sci-weeks">${sciUnits().map((u, i) => {
       const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
-      const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SCI[u.id] ? '' : '준비 중';
-      return `<li class="${cur ? 'now' : ''} ${d >= N ? 'fin' : ''}"><${tag} class="wrow"${go ? ' href="#sci-day"' : ''}><span class="wk">${i + 1}</span><b>${u.grade}-${u.term} ${u.no}. ${esc(u.name)}</b><span class="st">${stt}</span></${tag}></li>`; }).join('')}</ol>
+      const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SJ().D[u.id] ? '' : '준비 중';
+      return `<li class="${cur ? 'now' : ''} ${d >= N ? 'fin' : ''}"><${tag} class="wrow"${go ? ` href="#${CS}-day"` : ''}><span class="wk">${i + 1}</span><b>${u.grade}-${u.term} ${u.no}. ${esc(u.name)}</b><span class="st">${stt}</span></${tag}></li>`; }).join('')}</ol>
   </section>`;
 }
 /* ───────── 자기주도 과학: 하루 흐름 (docs/과학_자기주도_기획.md 4~7장, 11장 2단계) ─────────
@@ -740,28 +746,32 @@ function sci() {
    날짜는 정하지 않는다: 차례는 끝낸 순서대로 하나씩 열리고, 공부한 날짜는 아이가 적는다(기본값 오늘, 오늘 이후 불가).
    그 날짜가 노트 틀 [날짜]와 기록에 쓰인다. ?test=all 이면 '차례 바로 열기'(기록 안 함).
    단원 마무리(4번째)와 주 진행·잊을 때쯤 다시는 3단계 */
-const SCI = {}; // 단원 id → { unit, F, L, Q, W }
+// 과목마다 SUBJ[k].D: 단원 id → { unit, F, L, Q, W }
 async function loadSci(get) {
-  for (const u of SCI_UNITS.filter(x => x.status === 'ready')) {
-    const b = `data/science/${u.dir}/`;
+  for (const s of Object.values(SUBJ)) {
+  s.units = (await get(`data/${s.dir}/units.json`)).units;
+  s.sched = await get(`data/${s.dir}/g4/schedule.json`);
+  for (const u of s.units.filter(x => x.status === 'ready')) {
+    const b = `data/${s.dir}/${u.dir}/`;
     const [f, L, Q, W] = await Promise.all(['facts', 'lessons', 'questions', 'wrapup'].map(n => get(b + n + '.json')));
-    SCI[u.id] = { unit: u, F: Object.fromEntries(f.map(x => [x.id, x])), L, Q, W };
+    s.D[u.id] = { unit: u, F: Object.fromEntries(f.map(x => [x.id, x])), L, Q, W };
+  }
   }
 }
 const sciKey = (u, no) => `${u.id}:${no}`;
 const unitLabel = u => `${u.grade}-${u.term} ${u.name}`;
 // 차례 no가 있는지: 1~(N-1) = 개념 차례(lessons.json), N = 단원 마무리(wrapup.json)
-const sciIsWrap = no => no === SCI_SCHED.sessionsPerUnit;
-const sciHasTurn = (u, no) => !!SCI[u.id] && (sciIsWrap(no) ? !!SCI[u.id].W : !!SCI[u.id].L.lessons[no - 1]);
-const sciTitle = (u, no) => sciIsWrap(no) ? '단원 마무리' : SCI[u.id].L.lessons[no - 1].title;
+const sciIsWrap = no => no === SJ().sched.sessionsPerUnit;
+const sciHasTurn = (u, no) => !!SJ().D[u.id] && (sciIsWrap(no) ? !!SJ().D[u.id].W : !!SJ().D[u.id].L.lessons[no - 1]);
+const sciTitle = (u, no) => sciIsWrap(no) ? '단원 마무리' : SJ().D[u.id].L.lessons[no - 1].title;
 // 모든 단원의 문제(id → { q, unit })
-function sciAllQ() { const m = {}; for (const id in SCI) { for (const q of SCI[id].Q) m[q.id] = { q, unit: id }; for (const q of (SCI[id].W && SCI[id].W.questions) || []) m[q.id] = { q, unit: id }; } return m; }
+function sciAllQ() { const m = {}; for (const id in SJ().D) { for (const q of SJ().D[id].Q) m[q.id] = { q, unit: id }; for (const q of (SJ().D[id].W && SJ().D[id].W.questions) || []) m[q.id] = { q, unit: id }; } return m; }
 function sciPlan() {
-  const N = SCI_SCHED.sessionsPerUnit;
+  const N = SJ().sched.sessionsPerUnit;
   for (const u of sciUnits()) {
-    const no = Array.from({ length: N }, (_, i) => i + 1).find(i => !st.sci.done[sciKey(u, i)]);
+    const no = Array.from({ length: N }, (_, i) => i + 1).find(i => !SR().done[sciKey(u, i)]);
     if (!no) continue;
-    if (!SCI[u.id]) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} 자료를 준비하고 있어요` };
+    if (!SJ().D[u.id]) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} 자료를 준비하고 있어요` };
     if (!sciHasTurn(u, no)) return { state: 'not-ready', unit: u, msg: `${unitLabel(u)} ${no}/${N} 자료를 준비하고 있어요` };
     return { state: 'open', unit: u, no };
   }
@@ -785,6 +795,10 @@ const VAP = (x, y) => `<path d="M${x} ${y}q-6-7 0-14t0-14" fill="none" stroke="#
 const POT = (x, y, w, h) => `<path d="M${x + 3} ${y + h * 0.25}H${x + w - 3}V${y + h - 3}H${x + 3}z" fill="#6fb7e9"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}M${x - 8} ${y + 8}H${x}M${x + w} ${y + 8}H${x + w + 8}" fill="none" stroke="#1b1f3b" stroke-width="2.5" stroke-linejoin="round"/>`;
 const BUB = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#eaf6fd" stroke="#1b1f3b" stroke-width="1.5"/>`;
 const DROP = (x, y) => `<path d="M${x} ${y - 6}q5 7 0 10q-5-3 0-10z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="1.5"/>`;
+const HOUSE = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 12L12 0L24 12V28H0z" fill="#fff" stroke="#1b1f3b" stroke-width="2.5" stroke-linejoin="round"/><rect x="9" y="17" width="7" height="11" fill="#c9b48a"/></g>`;
+const SCHOOL = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="0" y="10" width="28" height="22" fill="#fff" stroke="#1b1f3b" stroke-width="2.5"/><path d="M14 10V-6" stroke="#1b1f3b" stroke-width="2.5"/><path d="M14 -6h12l-3 4 3 4H14" fill="#e0504a" stroke="#1b1f3b" stroke-width="1.5"/><rect x="10" y="20" width="8" height="12" fill="#c9b48a"/></g>`;
+const MT = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 30L18 0L36 30z" fill="#8bbf6a" stroke="#1b1f3b" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+const ROSE = (cx, cy, r) => `<path d="M${cx} ${cy - r}L${cx + r * 0.2} ${cy}H${cx - r * 0.2}z" fill="#e0504a" stroke="#1b1f3b" stroke-width="2"/><path d="M${cx} ${cy + r}L${cx + r * 0.2} ${cy}H${cx - r * 0.2}z" fill="#fff" stroke="#1b1f3b" stroke-width="2"/><path d="M${cx - r} ${cy}L${cx} ${cy - r * 0.2}V${cy + r * 0.2}z" fill="#fff" stroke="#1b1f3b" stroke-width="2"/><path d="M${cx + r} ${cy}L${cx} ${cy - r * 0.2}V${cy + r * 0.2}z" fill="#fff" stroke="#1b1f3b" stroke-width="2"/>`;
 const SCI_FIG = {
   'fig-attract': `${MAG(20, 50, 110, 34)}${ARW(205, 67, 150, 67)}${CLIP(222, 80, -90)}${T(232, 112, '철로 만든 클립')}${T(75, 112, '자석')}`,
   'fig-iron': `${MAG(95, 22, 110, 30)}${CLIP(115, 66)}${CLIP(140, 67, 8)}<path d="M178 53v38" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/><path d="M172 53h12" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/>${T(150, 116, '철로 된 물체가 붙어요')}`,
@@ -801,7 +815,17 @@ const SCI_FIG = {
   'fig-boil': `${POT(95, 46, 110, 50)}${BUB(120, 84)}${BUB(140, 74)}${BUB(162, 88)}${BUB(180, 70)}${BUB(130, 62)}${VAP(125, 36)}${VAP(150, 30)}${VAP(175, 36)}<path d="M120 112q6-10 0-16q10 6 8 16zM146 112q6-10 0-16q10 6 8 16zM172 112q6-10 0-16q10 6 8 16z" fill="#f2b631" stroke="#1b1f3b" stroke-width="1.5"/>${T(258, 60, '물속에서도')}${T(258, 78, '기포가 생겨요')}`,
   'fig-same': `<path d="M30 92h80l-8 12H38z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/>${T(70, 122, '증발')}${POT(190, 64, 80, 40)}${BUB(214, 92)}${BUB(236, 84)}${T(230, 122, '끓음')}${ARW(84, 84, 130, 66)}${ARW(216, 60, 170, 66)}${VAP(142, 68)}${VAP(158, 64)}${T(150, 22, '둘 다 물 → 수증기')}`,
   'fig-cond': `${CUP(122, 30, 56, 70, 0.6)}${ICE(134, 64, 14)}${ICE(152, 70, 13)}${DROP(118, 58)}${DROP(182, 50)}${DROP(116, 84)}${DROP(184, 78)}${DROP(180, 96)}${VAP(60, 70)}${VAP(240, 70)}${ARW(76, 56, 104, 64)}${ARW(224, 56, 196, 64)}${T(64, 30, '공기 중의 수증기')}${T(150, 124, '차가운 컵에 닿아 물방울로')}`,
-  'fig-collect': `<path d="M96 30h108l-12 40H108z" fill="#a9d8f0" stroke="#1b1f3b" stroke-width="2.5"/>${ICE(122, 38, 16)}${ICE(146, 42, 14)}${ICE(166, 36, 15)}${DROP(104, 52)}${DROP(196, 52)}${DROP(150, 78)}${DROP(150, 92)}<path d="M120 102h60v18h-60z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/>${T(250, 50, '차가운 그릇')}${T(250, 112, '물방울을 모아요')}`,
+  // 사회 4-1 지도로 만나는 우리 지역: 지도 요소(방위표·기호·범례·축척·등고선·행정 구역). 기호 모양은 예시일 뿐 외울 것 아님
+  'fig-map': `<rect x="40" y="14" width="150" height="102" rx="6" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2.5"/><path d="M40 70C80 60 120 86 190 66" stroke="#6fb7e9" stroke-width="7" fill="none"/><path d="M60 116L120 14" stroke="#c9b48a" stroke-width="6"/>${HOUSE(72, 36)}${SCHOOL(140, 82)}${MT(162, 40)}${T(252, 50, '줄여서')}${T(252, 70, '기호로')}${T(252, 90, '나타낸 그림')}`,
+  'fig-dir': `${ROSE(150, 66, 46)}${T(150, 14, '북', 'fd')}${T(150, 126, '남', 'fd')}${T(88, 71, '서', 'fd')}${T(212, 71, '동', 'fd')}`,
+  'fig-rose': `<rect x="30" y="14" width="170" height="102" rx="6" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2.5"/>${ROSE(172, 60, 16)}${T(172, 38, '북', 'fd')}${HOUSE(70, 64)}${SCHOOL(120, 78)}<path d="M30 14h170" stroke="#f2b631" stroke-width="5"/>${T(254, 46, '방위표가')}${T(254, 64, '없으면')}${T(254, 86, '위쪽 = 북쪽', 'ft ok')}`,
+  'fig-symbols': `${SCHOOL(44, 40)}${T(56, 104, '학교')}${MT(118, 46)}${T(124, 104, '산')}<path d="M168 60q10-10 20 0t20 0t20 0" stroke="#4f7bd9" stroke-width="5" fill="none" stroke-linecap="round"/>${T(198, 104, '강')}<path d="M246 40v50M266 40v50" stroke="#1b1f3b" stroke-width="3"/><path d="M256 42v8M256 60v8M256 78v8" stroke="#c9b48a" stroke-width="3"/>${T(256, 104, '도로')}${T(150, 124, '간단한 표시로 나타내요')}`,
+  'fig-legend': `<rect x="40" y="14" width="110" height="102" rx="6" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2.5"/>${SCHOOL(56, 30)}${MT(108, 66)}${SCHOOL(98, 26)}<rect x="170" y="14" width="96" height="102" rx="6" fill="#fff" stroke="#1b1f3b" stroke-width="2.5"/>${T(218, 32, '범례', 'fd')}${SCHOOL(180, 44, 0.6)}${T(234, 58, '학교')}${MT(186, 74, 0.6)}${T(234, 90, '산')}${ARW(160, 66, 152, 66)}`,
+  'fig-scale': `<rect x="24" y="22" width="110" height="80" rx="6" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2.5"/>${SCHOOL(56, 44)}${HOUSE(94, 52)}${T(79, 120, '조금 줄임 · 자세히')}<rect x="166" y="22" width="110" height="80" rx="6" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2.5"/>${SCHOOL(196, 50, 0.45)}${HOUSE(214, 54, 0.45)}${MT(240, 40, 0.5)}<path d="M176 86q30-10 90 0" stroke="#6fb7e9" stroke-width="4" fill="none"/>${T(221, 120, '많이 줄임 · 넓게')}${T(150, 14, '축척: 실제 거리를 줄인 정도')}`,
+  'fig-contour': `<path d="M30 112C60 30 110 18 140 18S220 40 250 112z" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="2"/>${[[140, 92, 84, 18], [140, 70, 56, 13], [140, 46, 28, 8]].map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>`).join('')}${T(272, 50, '높이가')}${T(272, 68, '같은 곳을')}${T(272, 86, '이은 선')}`,
+  'fig-districts': `<path d="M40 24L150 14L196 40L186 110L70 118L30 76z" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="3"/><path d="M96 18L104 66L40 70M104 66L186 74M120 66L110 116" fill="none" stroke="#1b1f3b" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M104 66L186 74L180 110L112 116z" fill="#f2b631" opacity=".55"/>${T(150, 96, '우리 지역')}${T(252, 50, '큰 선: 시·도')}${T(252, 72, '점선: 시·군·구', 'ft')}`,
+  'fig-geoinfo': `<path d="M30 30L110 18L150 44L140 108L50 116L22 76z" fill="#e8f1dc" stroke="#1b1f3b" stroke-width="3"/>${MT(56, 46, 0.8)}<circle cx="110" cy="80" r="7" fill="#e0504a" stroke="#1b1f3b" stroke-width="2"/>${T(86, 128, '우리 지역')}${['위치', '면적', '지형', '인구', '기온', '강수량'].map((w, k) => `<rect x="${k % 2 ? 236 : 170}" y="${10 + Math.floor(k / 2) * 38}" width="60" height="28" rx="14" fill="#fff" stroke="#1b1f3b" stroke-width="2"/>${T(k % 2 ? 266 : 200, 29 + Math.floor(k / 2) * 38, w)}`).join('')}`,
+  'fig-collect':`<path d="M96 30h108l-12 40H108z" fill="#a9d8f0" stroke="#1b1f3b" stroke-width="2.5"/>${ICE(122, 38, 16)}${ICE(146, 42, 14)}${ICE(166, 36, 15)}${DROP(104, 52)}${DROP(196, 52)}${DROP(150, 78)}${DROP(150, 92)}<path d="M120 102h60v18h-60z" fill="#6fb7e9" stroke="#1b1f3b" stroke-width="2.5"/>${T(250, 50, '차가운 그릇')}${T(250, 112, '물방울을 모아요')}`,
 };
 const sciFig = id => SCI_FIG[id] ? `<svg class="sfig" viewBox="0 0 300 130" role="img" aria-hidden="true">${DEFS}${SCI_FIG[id]}</svg>` : '';
 
@@ -809,21 +833,21 @@ const SCI_STEPS = { day: ['개념', '노트', '문제', '생각'], wrap: ['돌�
 function sciDayView(u, no) {
   return `
   <section class="sciday">
-    <div class="sd-head"><a class="back" href="#sci" aria-label="과학 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SCI_SCHED.sessionsPerUnit} ${esc(sciTitle(u, no))}</span></div></div>
+    <div class="sd-head"><a class="back" href="#${CS}" aria-label="${SJ().name} 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SJ().sched.sessionsPerUnit} ${esc(sciTitle(u, no))}</span></div></div>
     <div class="steps sd-steps">${SCI_STEPS[sciIsWrap(no) ? 'wrap' : 'day'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
     <div id="sdb"></div>
   </section>`;
 }
 function startSciDay(u, no) {
   stopPlay();
-  const D = SCI[u.id], wrap = sciIsWrap(no), l = wrap ? null : D.L.lessons[no - 1], box = $('#sdb');
+  const D = SJ().D[u.id], wrap = sciIsWrap(no), l = wrap ? null : D.L.lessons[no - 1], box = $('#sdb');
   const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => clearTimeout(p.tm) };
   const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
   // 확인 문제 고르기(기획 7장): ① 오답 노트(오래된 것부터) ② 오늘 차례.
   //   개념 차례: 오답 노트 최대 2문제 + 그 차례 문제. 단원 마무리: 이 단원 오답 먼저 채우고 나머지는 단원 문제로, 모두 5문제.
   //   오답 노트 문제는 이미 끝낸 차례에서 나온 것이라 안 배운 내용은 나오지 않는다.
   const AQ = sciAllQ();
-  const wrongIds = Object.keys(st.sci.wrong).filter(id => AQ[id]).sort((a, b) => String(st.sci.wrong[a]).localeCompare(String(st.sci.wrong[b])));
+  const wrongIds = Object.keys(SR().wrong).filter(id => AQ[id]).sort((a, b) => String(SR().wrong[a]).localeCompare(String(SR().wrong[b])));
   let qs;
   if (wrap) {
     const mine = wrongIds.filter(id => AQ[id].unit === u.id).map(id => AQ[id].q).slice(0, 5);
@@ -832,7 +856,7 @@ function startSciDay(u, no) {
     const today_ = D.Q.filter(q => q.lesson === no);
     qs = [...wrongIds.map(id => AQ[id].q).filter(q => !today_.includes(q)).slice(0, 2), ...today_];
   }
-  const isReview = q => !!st.sci.wrong[q.id] && !p.wrongNow.has(q.id);
+  const isReview = q => !!SR().wrong[q.id] && !p.wrongNow.has(q.id);
   p.wrongNow = new Set(); // 이번에 처음 틀린 문제
   let wrongN = 0, fixedN = 0;
   const maxDay = isoDay(now());
@@ -875,7 +899,7 @@ function startSciDay(u, no) {
     setStep(1);
     box.innerHTML = `<div class="sd-lead">화면을 보고 노트에 옮겨 써요. ${esc(D.L.noteHint)}.</div>
     <div class="nb">
-      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(l.title)}</div>
+      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · ${no}/${SJ().sched.sessionsPerUnit} ${esc(l.title)}</div>
       <div class="nb-row nb-th"><span>용어</span><span>내 말로 뜻 한 줄</span></div>
       ${l.terms.map(t => `<div class="nb-row"><span>${esc(t.term)}</span><span></span></div>`).join('')}
       <div class="nb-wide">그림 또는 생활 속 예 하나</div>
@@ -902,8 +926,8 @@ function startSciDay(u, no) {
     box.innerHTML = `<div class="card sd-card">${top}<p class="sd-q">${prompt}</p>${body}<div id="sdRes"></div></div>${foot()}`;
     const nb = $('#sdNext'); nb.textContent = '다음'; nb.hidden = true;
     const done = ok => {
-      if (!ok) { wrongN++; if (!st.sci.wrong[q.id]) p.wrongNow.add(q.id); st.sci.wrong[q.id] = p.date; }
-      else if (again) { delete st.sci.wrong[q.id]; (st.sci.fixed ??= {})[q.id] = p.date; fixedN++; } // 다시 맞히면 오답 노트에서 뺌
+      if (!ok) { wrongN++; if (!SR().wrong[q.id]) p.wrongNow.add(q.id); SR().wrong[q.id] = p.date; }
+      else if (again) { delete SR().wrong[q.id]; (SR().fixed ??= {})[q.id] = p.date; fixedN++; } // 다시 맞히면 오답 노트에서 뺌
       save(); SFX.play(ok ? 'correct' : 'think');
       box.querySelectorAll('[data-a],[data-l],[data-r]').forEach(b => b.disabled = true);
       const right = q.type === 'ox' ? (q.answer ? 'O' : 'X') : q.type === 'match' ? '' : `${NUM[q.answer - 1]} ${q.choices[q.answer - 1]}`;
@@ -983,26 +1007,26 @@ function startSciDay(u, no) {
   // 5. 오늘 완료
   function finish() {
     setStep(4);
-    if (!NO_SAVE) { st.sci.done[sciKey(u, no)] = p.date; save(); } // 아이가 적은 공부한 날짜
+    if (!NO_SAVE) { SR().done[sciKey(u, no)] = p.date; save(); } // 아이가 적은 공부한 날짜
     SFX.play('clear');
     box.innerHTML = `<div class="card sd-card sd-done">
       ${SVGI.check}
       <h3>${wrap ? '단원 완료' : '차례 완료'}</h3>
-      <p>${esc(unitLabel(u))} · ${no}/${SCI_SCHED.sessionsPerUnit} ${esc(sciTitle(u, no))}</p>
+      <p>${esc(unitLabel(u))} · ${no}/${SJ().sched.sessionsPerUnit} ${esc(sciTitle(u, no))}</p>
       <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
       <p class="muted">${wrap ? '단원 문제' : '확인 문제'} ${qs.length - wrongN}/${qs.length}${fixedN ? ` · 오답 노트에서 ${fixedN}문제를 뺐어요` : ''}${wrongN ? ' · 헷갈린 문제는 다음 차례에 다시 나와요' : ''}</p>
       ${wrap ? `<p>${esc(unitLabel(u))} 단원을 다 마쳤어요</p>` : ''}
       <p class="motto">Slow and steady wins the race.</p>
       ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
     </div>
-    <div class="sd-foot row2"><a class="btn white" href="#home">홈</a><a class="btn" href="#sci">과학 지도</a></div>
+    <div class="sd-foot row2"><a class="btn white" href="#home">홈</a><a class="btn" href="#${CS}">${SJ().name} 지도</a></div>
     ${l && l.video ? `<p class="sd-video"><a href="${esc(l.video.url)}" target="_blank" rel="noopener">영상으로 더 보기</a></p>` : ''}`;
   }
   if (wrap) reflect(); else concept(0);
 }
 function sciLockView(msg) {
-  return `<section><div class="card lockcard">${SVGI.calendar}<h3>${esc(msg)}</h3><p>과학 지도에서 단원과 날짜를 볼 수 있어요.</p>
-    <div class="row" style="justify-content:center"><a class="btn" href="#sci">과학 지도</a></div></div></section>`;
+  return `<section><div class="card lockcard">${SVGI.calendar}<h3>${esc(msg)}</h3><p>${SJ().name} 지도에서 단원 순서를 볼 수 있어요.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="#${CS}">${SJ().name} 지도</a></div></div></section>`;
 }
 
 /* ───────── 지도 ───────── */
@@ -2309,15 +2333,16 @@ function render() {
   else if (h === 'map') { html = map(); tab = 'map'; }
   else if (h === 'dex') { html = dex(); tab = 'dex'; }
   else if (h === 'kids') { html = kids(); tab = 'kids'; }
-  else if (h === 'sci') { html = sci(); tab = 'kids'; }
-  else if (h.startsWith('sci-day')) {
+  else if (h === 'sci' || h === 'soc') { CS = h; html = sci(); tab = 'kids'; }
+  else if (/^(sci|soc)-day/.test(h)) {
+    CS = h.slice(0, 3);
     tab = 'kids';
     // 테스트 주소: #sci-day~단원id~N (예전 #sci-day~N도 받음)
-    const hp = h.split('~'), want = +hp[hp.length - 1] || 0, pl = sciPlan(), wantU = hp.length > 2 && SCI[hp[1]] ? SCI[hp[1]].unit : null;
+    const hp = h.split('~'), want = +hp[hp.length - 1] || 0, pl = sciPlan(), wantU = hp.length > 2 && SJ().D[hp[1]] ? SJ().D[hp[1]].unit : null;
     let u = pl.state === 'open' ? pl.unit : null, no = pl.no;
-    if (TEST_ALL) { u = wantU || ((pl.unit && SCI[pl.unit.id]) ? pl.unit : SCI_UNITS.find(x => SCI[x.id])); no = want || pl.no || 1; }
+    if (TEST_ALL) { u = wantU || ((pl.unit && SJ().D[pl.unit.id]) ? pl.unit : SJ().units.find(x => SJ().D[x.id])); no = want || pl.no || 1; }
     if (!u) html = sciLockView(pl.msg);
-    else if (!sciHasTurn(u, no)) html = sciLockView(`${unitLabel(u)} ${no}/${SCI_SCHED.sessionsPerUnit} 자료를 준비하고 있어요`);
+    else if (!sciHasTurn(u, no)) html = sciLockView(`${unitLabel(u)} ${no}/${SJ().sched.sessionsPerUnit} 자료를 준비하고 있어요`);
     else { html = sciDayView(u, no); after = () => startSciDay(u, no); }
   }
   else if (h === 'run') { html = runView(); tab = 'run'; after = startRun; }

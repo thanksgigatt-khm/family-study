@@ -415,23 +415,24 @@ for (const subj of subjectsDoc?.subjects ?? []) {
   }
 }
 
-// ── 자기주도 과학 (docs/과학_자기주도_기획.md 7~9장) ──────────
+// ── 자기주도 과학·사회 (docs/과학_자기주도_기획.md 7~9장) ──────────
 //   단원 목록 data/science/units.json, 진도 data/science/g4/schedule.json,
 //   단원 폴더마다 facts·lessons·questions·wrapup.json
-{
-  const unitsDoc = readJson('science/units.json', null);
+for (const SUBDIR of ['science', 'social']) {
+  if (!fs.existsSync(path.join(DATA, SUBDIR, 'units.json'))) continue;
+  const unitsDoc = readJson(`${SUBDIR}/units.json`, null);
   const units = unitsDoc?.units ?? [];
   const unitIds = new Set();
   const BASIC = new Set(subjectsDoc?.modes?.basic?.types ?? []);
   const KINDS = new Set(['왜?', '만약에?', '생활 연결', '궁금한 것']);
   for (const u of units) {
-    const w = `science/units ${u.id}`;
+    const w = `${SUBDIR}/units ${u.id}`;
     if (unitIds.has(u.id)) err(w, 'id 중복');
     unitIds.add(u.id);
     if (!nonEmpty(u.name)) err(w, '단원 이름 없음');
-    for (const s of u.standards ?? []) if (!/^\d과\d{2}-\d{2}$/.test(s.code ?? '') || !nonEmpty(s.text)) err(w, `성취기준 형식 오류: ${s.code}`);
+    for (const s of u.standards ?? []) if (!/^\d(과|사)\d{2}-\d{2}$/.test(s.code ?? '') || !nonEmpty(s.text)) err(w, `성취기준 형식 오류: ${s.code}`);
     if (u.status !== 'ready') continue;
-    const dir = `science/${u.dir}`;
+    const dir = `${SUBDIR}/${u.dir}`;
     if (!fs.existsSync(path.join(DATA, dir))) { err(w, '단원 폴더 없음'); continue; }
 
     // 사실표: 한국사와 같은 규칙(verified = 서로 다른 기관 2곳, 별도 재검사)
@@ -515,9 +516,9 @@ for (const subj of subjectsDoc?.subjects ?? []) {
   }
 
   // 진도
-  const sch = readJson('science/g4/schedule.json', null);
+  const sch = readJson(`${SUBDIR}/g4/schedule.json`, null);
   if (sch) {
-    const w = 'science/g4/schedule';
+    const w = `${SUBDIR}/g4/schedule`;
     if (!isDate(sch.start) || new Date(sch.start + 'T00:00:00').getDay() !== 1) err(w, 'start는 월요일 날짜(YYYY-MM-DD)');
     const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
     if (!Array.isArray(sch.studyDays) || !sch.studyDays.length || sch.studyDays.some((d) => !DAYS.includes(d))) err(w, 'studyDays 오류');

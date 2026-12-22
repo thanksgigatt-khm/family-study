@@ -588,5 +588,145 @@
     "url": "https://serc.snu.ac.kr/wp-content/uploads/sites/80/2022/a/30_1_4_2_%EC%83%81%ED%83%9C%EB%B3%80%ED%99%94%EC%8B%9C%EB%B3%80%ED%99%94.pdf",
     "checkedAt": "2026-12-22",
     "note": "중학교 수준 자료라 질량으로 설명함. 같은 장소에서 전자 저울로 재면 무게를 질량과 같게 다룰 수 있다고 적혀 있어 초등의 \"무게는 그대로\"의 근거로 씀"
+  },
+  {
+    "id": "S-moe-soc2022",
+    "institution": "moe",
+    "institutionName": "교육부",
+    "site": "교육부 고시 제2022-33호 [별책 7]",
+    "title": "사회과 교육과정 (2022 개정) — 초등 3~4학년 (5)~(10)",
+    "url": "https://textbook.gimmyoung.com/post/ntc/file/42/4324",
+    "checkedAt": "2026-12-22",
+    "note": "고시 원문 PDF(교과서 출판사 게시본, 316쪽). 국가교육과정정보센터(ncic.re.kr) 원문 주소를 찾으면 바꾼다"
+  },
+  {
+    "id": "S-stdict-312108",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지도",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EB%8F%84",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-432885",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "방위",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%A9%EC%9C%84",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-137181",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "방위표",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%A9%EC%9C%84%ED%91%9C",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-337824",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "축척",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B6%95%EC%B2%99",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-95106",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "등고선",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%93%B1%EA%B3%A0%EC%84%A0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-367341",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "행정 구역",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%96%89%EC%A0%95%20%EA%B5%AC%EC%97%AD",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-ngii-atlas-1174",
+    "institution": "ngii",
+    "institutionName": "국토지리정보원",
+    "site": "대한민국 국가지도집",
+    "title": "지도를 읽는 방법",
+    "url": "https://nationalatlas.ngii.go.kr/pages/page_1174.php",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-ngii-atlas-1879",
+    "institution": "ngii",
+    "institutionName": "국토지리정보원",
+    "site": "대한민국 국가지도집",
+    "title": "행정 구역",
+    "url": "https://nationalatlas.ngii.go.kr/pages/page_1879.php",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-ngii-child-248",
+    "institution": "ngii",
+    "institutionName": "국토지리정보원",
+    "site": "어린이 지도여행 지도백과",
+    "title": "지도백과05 축척",
+    "url": "https://www.ngii.go.kr/child/content.do?sq=248",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-ngii-child-250",
+    "institution": "ngii",
+    "institutionName": "국토지리정보원",
+    "site": "어린이 지도여행 지도백과",
+    "title": "지도백과07 땅의 높낮이를 나타내는 등고선",
+    "url": "https://www.ngii.go.kr/child/content.do?sq=250",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-homelearn-1439",
+    "institution": "iscream",
+    "institutionName": "아이스크림에듀",
+    "site": "홈런 초등 뉴스룸",
+    "title": "4학년 1학기 사회 요약 (2023.05.16)",
+    "url": "https://www.home-learn.co.kr/newsroom/news/A/1439",
+    "checkedAt": "2026-12-22",
+    "note": "아이스크림미디어 교과서(2015 개정) 기준. 2015 개정 4-1 1단원 지역의 위치와 특성 = 2022 개정 지도로 만나는 우리 지역의 지도 요소와 같은 내용"
+  },
+  {
+    "id": "S-visang-han41-18",
+    "institution": "visang",
+    "institutionName": "비상교육",
+    "site": "한끝 초등 사회 4-1 교사용 특별부록(2018)",
+    "title": "1-❶ 지도로 본 우리 지역 — 지도의 기본 요소",
+    "url": "https://cdn.visang.com/contents/181ecoho/html/data/%EC%82%AC%ED%9A%8C/(181)%20%EC%82%AC%ED%9A%8C%204%ED%95%99%EB%85%84/%EA%B5%90%EC%82%AC%EC%9A%A9%EB%B6%80%EB%A1%9D%20PDF/%ED%95%9C%EB%81%9D%EC%B4%88%EB%93%B1%EC%82%AC%ED%9A%8C4-1(18)_%EA%B5%90%EC%82%AC%EB%B6%80%EB%A1%9D.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "2015 개정 교재. pdftotext로 글자를 뽑아 확인"
+  },
+  {
+    "id": "S-opendict-751419",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "우리말샘",
+    "title": "지리 정보",
+    "url": "https://opendict.korean.go.kr/dictionary/view?sense_no=751419",
+    "checkedAt": "2026-12-22",
+    "note": "표준국어대사전에는 표제어가 없어 우리말샘을 씀"
+  },
+  {
+    "id": "S-jakg-2025-yoo",
+    "institution": "jakg",
+    "institutionName": "한국지리학회",
+    "site": "한국지리학회지 14권 1호(2025)",
+    "title": "2022 개정 초등 사회과 교육과정의 지리 영역에서 디지털 기술을 활용한 수업 방안 연구(유수진)",
+    "url": "https://doi.org/10.25202/JAKG.14.1.1",
+    "checkedAt": "2026-12-22",
+    "note": "PDF: cdn.apub.kr/journalsite/sites/jakg/2025-014-01/N0490140101/N0490140101.pdf. 5~6쪽 공공데이터 활용(지역별 기온·강수량, 인구 자료를 다른 지역과 비교)"
   }
 ]
