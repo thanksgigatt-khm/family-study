@@ -3471,5 +3471,35 @@
     "url": "https://news.tf.co.kr/read/ogmeta/2209194.htm",
     "checkedAt": "2026-12-22",
     "note": "탄소중립체험관을 오는 6월 5일 개관 / 상설전시관, 어린이 놀이공간, 야외 체험 공간"
+  },
+  {
+    "id": "S-rsc-evaporation",
+    "institution": "rsc",
+    "institutionName": "Royal Society of Chemistry",
+    "site": "RSC Education",
+    "title": "Evaporation in action (2021.7.5)",
+    "url": "https://edu.rsc.org/infographics/evaporation-in-action/4013865.article",
+    "checkedAt": "2026-12-22",
+    "note": "The 'steam' you can see emerging from a boiling kettle is actually tiny droplets of liquid water. Water vapour is invisible."
+  },
+  {
+    "id": "S-noaa-kitchen",
+    "institution": "noaa",
+    "institutionName": "NOAA",
+    "site": "NOAA Education",
+    "title": "Cooking up a storm: Atmospheric science in your kitchen (2021.11.22)",
+    "url": "https://www.noaa.gov/education/multimedia/video/cooking-up-storm-atmospheric-science-in-your-kitchen",
+    "checkedAt": "2026-12-22",
+    "note": "steam is water vapor — water in the form of a gas — which is not visible / we can't see it until we drop the temperature and water vapor condenses into liquid droplets"
+  },
+  {
+    "id": "S-stdict-483894",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "증류(蒸溜)",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword=%EC%A6%9D%EB%A5%98",
+    "checkedAt": "2026-12-22",
+    "note": "액체를 가열하여 생긴 기체를 냉각하여 다시 액체로 만드는 일"
   }
 ]
