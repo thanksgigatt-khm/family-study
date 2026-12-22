@@ -1811,5 +1811,335 @@
     "url": "https://encykorea.aks.ac.kr/Article/E0024655",
     "checkedAt": "2026-12-22",
     "note": "북극 하늘에 7개의 별이 국자 모양을 이루고 있는 별자리"
+  },
+  {
+    "id": "S-encykorea-E0062416",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "해",
+    "url": "https://encykorea.aks.ac.kr/Article/E0062416",
+    "checkedAt": "2026-12-22",
+    "note": "태양계의 중심인 고온의 기체로서 지구에서 가장 가까운 항성(恒星)"
+  },
+  {
+    "id": "S-iau-oae-mare",
+    "institution": "iau-oae",
+    "institutionName": "국제천문연맹 천문교육국(IAU OAE)",
+    "site": "Astro4Edu 용어집",
+    "title": "바다(마레)",
+    "url": "https://astro4edu.org/ko/resources/glossary/term/456/",
+    "checkedAt": "2026-12-22",
+    "note": "현무암으로 이루어진 달의 어두운 평평한 지역 / 물 한 방울 없는 매우 건조한 지역"
+  },
+  {
+    "id": "S-openstax-lunar",
+    "institution": "openstax",
+    "institutionName": "OpenStax",
+    "site": "Astronomy (Lumen Learning 게시)",
+    "title": "The Lunar Surface",
+    "url": "https://courses.lumenlearning.com/towson-astronomy/chapter/the-lunar-surface/",
+    "checkedAt": "2026-12-22",
+    "note": "the maria—flat plains of basaltic lava / maria consist mostly of dark-colored basalt / there is no atmosphere or water on the Moon"
+  },
+  {
+    "id": "S-mt-danuri",
+    "institution": "mt",
+    "institutionName": "머니투데이",
+    "site": "머니투데이",
+    "title": "여기 이런게 있었어?…다누리가 처음 담은 '달의 바다' (2023.2.13)",
+    "url": "https://www.mt.co.kr/tech/2023/02/13/2023021310190370301",
+    "checkedAt": "2026-12-22",
+    "note": "달의 바다는 육안으로 봤을 때 검은색으로 보이는 지형 / 항우연이 개발한 고해상도카메라로 촬영 (사진제공 한국항공우주연구원)"
+  },
+  {
+    "id": "S-starwalk-uma",
+    "institution": "starwalk",
+    "institutionName": "Vito Technology(Star Walk)",
+    "site": "Star Walk",
+    "title": "큰곰자리: 하늘의 큰곰 (2026.6.26)",
+    "url": "https://starwalk.space/ko/news/ursa-major-constellation-guide",
+    "checkedAt": "2026-12-22",
+    "note": "국자 바깥쪽 가장자리의 두 별, 메라크와 두베는 북극성을 가리켜 포인터 / 두 별 사이에 가상의 선을 긋고, 그 선을 약 다섯 배 더 연장"
+  },
+  {
+    "id": "S-earthsky-polaris",
+    "institution": "earthsky",
+    "institutionName": "EarthSky",
+    "site": "EarthSky",
+    "title": "Polaris is the present-day North Star of Earth (2026.5.12)",
+    "url": "https://earthsky.org/brightest-stars/polaris-the-present-day-north-star/",
+    "checkedAt": "2026-12-22",
+    "note": "draw a line from Merak through Dubhe, and go about five times the Merak/Dubhe distance to Polaris"
+  },
+  {
+    "id": "S-earthsky-dipper",
+    "institution": "earthsky",
+    "institutionName": "EarthSky",
+    "site": "EarthSky",
+    "title": "Use the Big Dipper to find Polaris, the North Star (2026.3.8)",
+    "url": "https://earthsky.org/tonight/use-big-dipper-to-locate-polaris-the-north-star",
+    "checkedAt": "2026-12-22",
+    "note": "line drawn from the 2 outermost stars in the bowl of the Big Dipper always points to Polaris / The Big Dipper and the W-shaped constellation Cassiopeia circle around Polaris"
+  },
+  {
+    "id": "S-almanac-dipper",
+    "institution": "almanac",
+    "institutionName": "The Old Farmer's Almanac",
+    "site": "Almanac.com",
+    "title": "Find the Big Dipper: A Sign of Spring in the Night Sky",
+    "url": "https://www.almanac.com/find-big-dipper-sign-spring-night-sky",
+    "checkedAt": "2026-12-22",
+    "note": "extend it about five times the distance between the two stars"
+  },
+  {
+    "id": "S-nasa-northstar",
+    "institution": "nasa",
+    "institutionName": "NASA",
+    "site": "NASA Science",
+    "title": "What is the North Star and How Do You Find It?",
+    "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/what-is-the-north-star-and-how-do-you-find-it/",
+    "checkedAt": "2026-12-22",
+    "note": "The two stars on the end of the Dipper's \"cup\" point the way to Polaris"
+  },
+  {
+    "id": "S-stdict-335292",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "카시오페이아자리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%B4%EC%8B%9C%EC%98%A4%ED%8E%98%EC%9D%B4%EC%95%84%EC%9E%90%EB%A6%AC",
+    "checkedAt": "2026-12-22",
+    "note": "북극성을 중심으로 북두칠성의 맞은편에 있는 'W' 자 모양의 별자리"
+  },
+  {
+    "id": "S-korea-mfds-mold",
+    "institution": "mfds",
+    "institutionName": "식품의약품안전청",
+    "site": "대한민국 정책브리핑",
+    "title": "“장마철 곰팡이 핀 식품 먹지 마세요” (2010.6.29)",
+    "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148696049",
+    "checkedAt": "2026-12-22",
+    "note": "곰팡이는 … 기온이 25∼30도, 상대습도 60~80% 이상인 장마철에 잘 생육한다"
+  },
+  {
+    "id": "S-herald-specialty",
+    "institution": "herald",
+    "institutionName": "헤럴드경제",
+    "site": "헤럴드경제",
+    "title": "[위크엔드] 임금님 밤, 참외축제...전국 방방곡곡 '특산물 기행' 떠나요 (2014.1.17)",
+    "url": "https://mbiz.heraldcorp.com/article/34547",
+    "checkedAt": "2026-12-22",
+    "note": "특산물이란 어떤 특정한 자연환경에 의해서 그 지역에서만 나오거나 특별히 많이 생산되는 … / 순무는 강화도의 흙과 해풍, 기온과 만나 맛이"
+  },
+  {
+    "id": "S-stdict-345073",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "특산물",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%8A%B9%EC%82%B0%EB%AC%BC",
+    "checkedAt": "2026-12-22",
+    "note": "어떤 지역의 특별한 산물"
+  },
+  {
+    "id": "S-miraen-exchange",
+    "institution": "mirae-n",
+    "institutionName": "미래엔",
+    "site": "미래엔 초등 인터랙티브 학습지",
+    "title": "사회 4-2 교류의 뜻과 필요성 (선생님용, 2015 교육과정 자료)",
+    "url": "https://download.mirae-n.com/primary_online/interactive/society/4-2/%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9/%EB%AF%B8%EB%9E%98%EC%97%94_%EC%B4%88%EB%93%B1_%EC%9D%B8%ED%84%B0%EB%9E%99%ED%8B%B0%EB%B8%8C%ED%95%99%EC%8A%B5%EC%A7%80_%EC%82%AC%ED%9A%8C4-2_1_07%EA%B5%90%EB%A5%98%EC%9D%98%20%EB%9C%BB%EA%B3%BC%20%ED%95%84%EC%9A%94%EC%84%B1_%EC%84%A0%EC%83%9D%EB%8B%98%EC%9A%A9.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "교류는 지역마다 생산물, 기술, 문화 등이 다르기 때문에 이루어집니다 (재검사 에이전트 확인)"
+  },
+  {
+    "id": "S-earthsky-cassiopeia",
+    "institution": "earthsky",
+    "institutionName": "EarthSky",
+    "site": "EarthSky",
+    "title": "Constellation Cassiopeia the Queen",
+    "url": "https://earthsky.org/constellations/constellation-cassiopeia-the-queen-lady-of-the-chair-how-to-find-history-myth/",
+    "checkedAt": "2026-12-22",
+    "note": "the Big Dipper's handle and Cassiopeia shine on opposite sides of Polaris (재검사 에이전트 확인)"
+  },
+  {
+    "id": "S-stdict-427875",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "민주주의",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%AF%BC%EC%A3%BC%EC%A3%BC%EC%9D%98",
+    "checkedAt": "2026-12-22",
+    "note": "국민이 권력을 가지고 그 권력을 스스로 행사하는 제도"
+  },
+  {
+    "id": "S-stdict-444978",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "선거",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%A0%EA%B1%B0",
+    "checkedAt": "2026-12-22",
+    "note": "일정한 조직이나 집단이 대표자나 임원을 뽑는 일"
+  },
+  {
+    "id": "S-stdict-350088",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "투표",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%88%AC%ED%91%9C",
+    "checkedAt": "2026-12-22",
+    "note": "선거를 하거나 가부를 결정할 때에 투표용지에 의사를 표시하여 일정한 곳에 내는 일"
+  },
+  {
+    "id": "S-stdict-410815",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "다수결",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%A4%EC%88%98%EA%B2%B0",
+    "checkedAt": "2026-12-22",
+    "note": "회의에서 많은 사람의 의견에 따라 안건의 가부를 결정하는 일"
+  },
+  {
+    "id": "S-stdict-72932",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "다수결의 원칙",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%A4%EC%88%98%EA%B2%B0%EC%9D%98%20%EC%9B%90%EC%B9%99",
+    "checkedAt": "2026-12-22",
+    "note": "다수의 의견을 따르는 방법. 의사를 통일하는 민주주의의 기본 원칙 가운데 하나"
+  },
+  {
+    "id": "S-stdict-497251",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "타협",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%80%ED%98%91",
+    "checkedAt": "2026-12-22",
+    "note": "어떤 일을 서로 양보하여 협의함"
+  },
+  {
+    "id": "S-stdict-412226",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "대화",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8C%80%ED%99%94",
+    "checkedAt": "2026-12-22",
+    "note": "마주 대하여 이야기를 주고받음"
+  },
+  {
+    "id": "S-stdict-482850",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "주민 자치",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A3%BC%EB%AF%BC%20%EC%9E%90%EC%B9%98",
+    "checkedAt": "2026-12-22",
+    "note": "지방 행정을 지방 주민 스스로의 의사와 책임으로 처리하는 일"
+  },
+  {
+    "id": "S-stdict-451806",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "시의회",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%9C%EC%9D%98%ED%9A%8C",
+    "checkedAt": "2026-12-22",
+    "note": "지방 자치 단체인 시(市)의 의결 기관"
+  },
+  {
+    "id": "S-stdict-482941",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지방 의회",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EB%B0%A9%20%EC%9D%98%ED%9A%8C",
+    "checkedAt": "2026-12-22",
+    "note": "지방 자치 단체의 의결 기관"
+  },
+  {
+    "id": "S-stdict-535602",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "학급 회의",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%99%EA%B8%89%20%ED%9A%8C%EC%9D%98",
+    "checkedAt": "2026-12-22",
+    "note": "학교생활과 관련한 문제를 학생들 스스로 의논하고 결정하기 위하여 학급 단위로 여는 모임"
+  },
+  {
+    "id": "S-jjan-majority",
+    "institution": "jjan",
+    "institutionName": "전북일보",
+    "site": "전북일보 NIE",
+    "title": "[NIE] 다수결의 원칙, 민주주의에서 꼭 필요한 것일까? (2025.4.9)",
+    "url": "https://www.jjan.kr/article/20250408580167",
+    "checkedAt": "2026-12-22",
+    "note": "다수결의 원칙은 … 민주주의의 핵심적인 의사결정 방식 중 하나 / 어떤 결정을 다수결로 하더라도 소수의 의견을 존중해야 한다 / 토론과 설득은 장려되어야"
+  },
+  {
+    "id": "S-kgnews-sincheon",
+    "institution": "kgnews",
+    "institutionName": "경기신문",
+    "site": "경기신문",
+    "title": "시흥시 신천동, 주민 손으로 2027년 마을사업 결정 (2026.9.1)",
+    "url": "https://www.kgnews.co.kr/mobile/article.html?no=909759",
+    "checkedAt": "2026-12-22",
+    "note": "주민투표를 통해 2027년 주민자치 마을사업의 우선순위를 결정 / 사전투표 865명과 현장투표 189명 등 총 1054명 / 신천공원 정화활동이 556표로 가장 많은 지지"
+  },
+  {
+    "id": "S-kyeonggi-budget",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "“생활 불편 직접 예산에 담았다”…시흥시 주민제안 227건 몰려 (2026.5.21)",
+    "url": "https://www.kyeonggi.com/article/20260521580032",
+    "checkedAt": "2026-12-22",
+    "note": "주민들의 생활 속 의견을 예산에 반영하기 위한 2027년 주민참여예산위원회 / 주민 제안사업은 총 227건"
+  },
+  {
+    "id": "S-datagokr-siheungbudget",
+    "institution": "siheung",
+    "institutionName": "경기도 시흥시",
+    "site": "공공데이터포털",
+    "title": "경기도 시흥시_주민참여예산 교육 안내 (2026.10.6)",
+    "url": "https://www.data.go.kr/data/15169278/fileData.do",
+    "checkedAt": "2026-12-22",
+    "note": "경기도 시흥시에서 운영하는 주민참여예산 관련 교육자료 / 주민참여예산 제도의 개념과 참여 방법, 예산 편성 과정"
+  },
+  {
+    "id": "S-kgnews-council",
+    "institution": "kgnews",
+    "institutionName": "경기신문",
+    "site": "경기신문",
+    "title": "시흥시의회, 제338회 제1차 정례회 개회...시정 전반 점검 (2026.9.3)",
+    "url": "https://kgnews.co.kr/mobile/article.html?no=910157",
+    "checkedAt": "2026-12-22",
+    "note": "제338회 시흥시의회 제1차 정례회 / 시정질문을 통해 시정 주요 현안과 정책 추진 방향을 점검 / 결산 및 예비비 지출 승인안 심사"
+  },
+  {
+    "id": "S-stdict-참여",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "참여",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B0%B8%EC%97%AC",
+    "checkedAt": "2026-12-22",
+    "note": "어떤 일에 끼어들어 관계함 (재검사 확인)"
+  },
+  {
+    "id": "S-stdict-의결",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "의결",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%98%EA%B2%B0",
+    "checkedAt": "2026-12-22",
+    "note": "의논하여 결정함 (재검사 확인)"
   }
 ]

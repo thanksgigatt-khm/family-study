@@ -143,6 +143,26 @@
     "note": "교육과정: 별의 정의는 행성과 비교하여 스스로 빛을 내는 천체. 표준국어대사전 행성: 스스로 빛을 내지 못하고 … 빛을 받아 반사. 항성: 스스로 빛을 내며. 실제 예: 북극성은 작은곰자리에서 가장 밝은 별(표준국어대사전), 위치가 거의 변하지 않는 별(한국민족문화대백과). 별도 재검사(12/22): 통과."
   },
   {
+    "id": "N08",
+    "unit": "g4-2-1",
+    "text": "태양은 스스로 빛을 내는 별(항성)이다.",
+    "keys": [
+      "태양",
+      "별"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-497906",
+      "S-stdict-502074",
+      "S-encykorea-E0062416",
+      "S-moe-sci2022"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 태양: 태양계의 중심이 되는 항성 / 항성: 스스로 빛을 내며. 한국민족문화대백과 해: 지구에서 가장 가까운 항성. 교육과정: 별 = 스스로 빛을 내는 천체. (혜미 요청으로 다시 넣음) 별도 재검사(12/22 보완): 통과."
+  },
+  {
     "id": "N09",
     "unit": "g4-2-1",
     "text": "별자리는 밝은 별을 중심으로 하늘을 나눈 것이다. 북두칠성은 큰곰자리의 일부로, 7개의 별이 국자 모양을 이룬다.",
@@ -180,5 +200,65 @@
     "status": "verified",
     "recheck": "passed",
     "note": "표준국어대사전 북극성: 위치가 거의 변하지 않아, 방위나 위도의 지침. 한국민족문화대백과: 위치가 거의 변하지 않는 별 / 예로부터 북쪽 방위를 찾는 길잡이. 별도 재검사(12/22): 통과."
+  },
+  {
+    "id": "N11",
+    "unit": "g4-2-1",
+    "text": "달의 바다는 어둡게 보이는 평평한 곳으로, 물은 없다.",
+    "keys": [
+      "바다",
+      "평평한",
+      "물"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-iau-oae-mare",
+      "S-openstax-lunar",
+      "S-mt-danuri",
+      "S-kasi-moon"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "IAU OAE: 달의 어두운 평평한 지역 / 물 한 방울 없는. OpenStax: maria—flat plains of basaltic lava / no atmosphere or water on the Moon. 머니투데이(항우연 다누리): 육안으로 검은색으로 보이는 지형. KASI: 어두운 부분인 바다부분. 별도 재검사(12/22 보완): 통과."
+  },
+  {
+    "id": "N12",
+    "unit": "g4-2-1",
+    "text": "북두칠성 국자 끝의 두 별을 이은 선을 그 길이의 약 다섯 배만큼 늘이면 북극성에 닿는다.",
+    "keys": [
+      "국자 끝",
+      "다섯 배"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-starwalk-uma",
+      "S-earthsky-polaris",
+      "S-almanac-dipper",
+      "S-nasa-northstar"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "Star Walk: 두 별 사이 선을 약 다섯 배 더 연장. EarthSky: about five times the Merak/Dubhe distance. Almanac: about five times. NASA: two stars on the end of the cup point the way. (표준국어대사전에는 지극성·천추·천선 항목이 없음) 별도 재검사(12/22 보완): 통과."
+  },
+  {
+    "id": "N13",
+    "unit": "g4-2-1",
+    "text": "W 모양의 카시오페이아자리는 북극성을 사이에 두고 북두칠성 맞은편에 있다.",
+    "keys": [
+      "카시오페이아자리",
+      "맞은편"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-335292",
+      "S-earthsky-dipper",
+      "S-earthsky-cassiopeia"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전: 북극성을 중심으로 북두칠성의 맞은편에 있는 'W' 자 모양의 별자리. EarthSky: The Big Dipper and the W-shaped constellation Cassiopeia circle around Polaris. (한국천문연구원 자료는 찾지 못함) 별도 재검사(12/22 보완): 통과."
   }
 ]
