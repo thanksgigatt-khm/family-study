@@ -1,0 +1,151 @@
+[
+  {
+    "id": "BQ1-01",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "B01"
+    ],
+    "prompt": "곰팡이와 버섯은 가는 실 모양의 ___로 이루어져 있어요.",
+    "choices": [
+      "뿌리",
+      "균사",
+      "잎",
+      "섬모"
+    ],
+    "answer": 2,
+    "explain": "곰팡이와 버섯은 실 모양의 균사로 이루어져 있어요."
+  },
+  {
+    "id": "BQ1-02",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "B02"
+    ],
+    "prompt": "곰팡이는 습기가 많은 곳에서 잘 자란다.",
+    "answer": true,
+    "explain": "곰팡이는 습기를 좋아해요."
+  },
+  {
+    "id": "BQ1-03",
+    "lesson": 1,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "B01",
+      "B03"
+    ],
+    "prompt": "버섯은 무엇으로 번식할까요?",
+    "choices": [
+      "씨",
+      "포자",
+      "알",
+      "뿌리"
+    ],
+    "answer": 2,
+    "explain": "버섯과 곰팡이는 포자로 번식해요."
+  },
+  {
+    "id": "BQ2-01",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "B05"
+    ],
+    "prompt": "짚신처럼 생겼고 섬모를 움직여 헤엄치는 생물은?",
+    "choices": [
+      "해캄",
+      "짚신벌레",
+      "곰팡이",
+      "버섯"
+    ],
+    "answer": 2,
+    "explain": "짚신벌레는 섬모로 헤엄쳐요."
+  },
+  {
+    "id": "BQ2-02",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "match",
+    "facts": [
+      "B05",
+      "B06"
+    ],
+    "prompt": "생물과 알맞은 설명을 짝지어요.",
+    "pairs": [
+      {
+        "left": "짚신벌레",
+        "right": "섬모로 헤엄친다"
+      },
+      {
+        "left": "해캄",
+        "right": "초록색 실처럼 생겼다"
+      }
+    ],
+    "explain": "짚신벌레는 섬모로 헤엄치고, 해캄은 초록색 실처럼 생겼어요."
+  },
+  {
+    "id": "BQ2-03",
+    "lesson": 2,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "B07"
+    ],
+    "prompt": "세균은 맨눈으로도 쉽게 볼 수 있을 만큼 크다.",
+    "answer": false,
+    "explain": "세균은 현미경으로만 볼 수 있을 만큼 작아요."
+  },
+  {
+    "id": "BQ3-01",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "mcq4",
+    "facts": [
+      "B09"
+    ],
+    "prompt": "미생물이 발효시켜 만든 음식은?",
+    "choices": [
+      "김치",
+      "사탕",
+      "소금",
+      "물"
+    ],
+    "answer": 1,
+    "explain": "김치는 미생물이 발효시켜 만든 음식이에요."
+  },
+  {
+    "id": "BQ3-02",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "ox",
+    "facts": [
+      "B10"
+    ],
+    "prompt": "세균이나 곰팡이는 음식을 상하게 하기도 한다.",
+    "answer": true,
+    "explain": "세균이나 곰팡이 때문에 음식이 상하기도 해요."
+  },
+  {
+    "id": "BQ3-03",
+    "lesson": 3,
+    "mode": "basic",
+    "type": "blank",
+    "facts": [
+      "B11"
+    ],
+    "prompt": "푸른곰팡이에서 얻은 약은 ___이에요.",
+    "choices": [
+      "페니실린",
+      "비타민",
+      "소금",
+      "설탕"
+    ],
+    "answer": 1,
+    "explain": "페니실린은 푸른곰팡이를 길러서 얻은 약이에요."
+  }
+]
