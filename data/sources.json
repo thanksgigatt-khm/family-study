@@ -594,7 +594,7 @@
     "institution": "moe",
     "institutionName": "교육부",
     "site": "교육부 고시 제2022-33호 [별책 7]",
-    "title": "사회과 교육과정 (2022 개정) — 초등 3~4학년 (5)~(10)",
+    "title": "사회과 교육과정 (2022 개정) — 초등 3~4학년 (5)~(10), 4-2 (9) 지역문제를 해결하고 지역을 알리는 노력",
     "url": "https://textbook.gimmyoung.com/post/ntc/file/42/4324",
     "checkedAt": "2026-12-22",
     "note": "고시 원문 PDF(교과서 출판사 게시본, 316쪽). 국가교육과정정보센터(ncic.re.kr) 원문 주소를 찾으면 바꾼다"
@@ -2461,5 +2461,195 @@
     "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%90%EB%98%A5%EA%B0%80%EB%A6%AC",
     "checkedAt": "2026-12-22",
     "note": "개구리, 곤충, 들쥐, 뱀, 새 따위를 잡아먹는다"
+  },
+  {
+    "id": "S-stdict-481260",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지역",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EC%97%AD",
+    "checkedAt": "2026-12-22",
+    "note": "일정하게 구획된 어느 범위의 토지"
+  },
+  {
+    "id": "S-stdict-502430",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "해결",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%B4%EA%B2%B0",
+    "checkedAt": "2026-12-22",
+    "note": "제기된 문제를 해명하거나 얽힌 일을 잘 처리함"
+  },
+  {
+    "id": "S-stdict-347852",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "토론",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%86%A0%EB%A1%A0",
+    "checkedAt": "2026-12-22",
+    "note": "어떤 문제에 대하여 여러 사람이 각각 의견을 말하며 논의함"
+  },
+  {
+    "id": "S-stdict-336928",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "축제",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B6%95%EC%A0%9C",
+    "checkedAt": "2026-12-22",
+    "note": "축하하여 벌이는 큰 규모의 행사"
+  },
+  {
+    "id": "S-stdict-376080",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "홍보",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%8D%EB%B3%B4",
+    "checkedAt": "2026-12-22",
+    "note": "어떤 사실이나 정책, 상품 따위를 널리 알림"
+  },
+  {
+    "id": "S-kyeongin-odor",
+    "institution": "kyeongin",
+    "institutionName": "경인일보",
+    "site": "경인일보",
+    "title": "악취 몸살 앓던 시화산단에 숨을 불어넣다 (2026-02-11)",
+    "url": "https://www.kyeongin.com/article/1758996",
+    "checkedAt": "2026-12-22",
+    "note": "각종 제조업 공장에서 발생되는 오염물질로 2000년대 초반만 해도 2천여 건이 넘는 악취 관련 민원 / 기업에 사전 진단부터 시설 개선, 사후 관리까지 지원"
+  },
+  {
+    "id": "S-kyeonggi-odor2026",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "시흥시, 하절기 악취 대책 가동…24시간 드론 감시 확대 (2026-07-01)",
+    "url": "https://www.kyeonggi.com/article/20260701580032",
+    "checkedAt": "2026-12-22",
+    "note": "민간환경감시원 3개 조가 상시 순찰 / 악취센서가 장착된 드론 운영도 확대 / 기준을 초과한 사업장에는 시설 개선 등 행정조치"
+  },
+  {
+    "id": "S-kyeonggi-odor2019",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "시흥시 미세먼지 저감 및 악취개선 본격 추진 (2019-12-29)",
+    "url": "https://www.kyeonggi.com/article/201912291107077",
+    "checkedAt": "2026-12-22",
+    "note": "스마트허브 내 악취로 민원 발생이 많았던 염색단지"
+  },
+  {
+    "id": "S-visitkorea-gaetgolfest",
+    "institution": "visitkorea",
+    "institutionName": "한국관광공사",
+    "site": "대한민국 구석구석",
+    "title": "시흥갯골축제",
+    "url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=142197",
+    "checkedAt": "2026-12-22",
+    "note": "시흥갯골생태공원에서 펼쳐지는 생태축제 / 옛 염전 터와 습지가 어우러진 자연환경 / 차 없는 축제"
+  },
+  {
+    "id": "S-kgnews-gaetgolfest",
+    "institution": "kgnews",
+    "institutionName": "경기신문",
+    "site": "경기신문",
+    "title": "생태공원을 화려하게 수놓는 시흥갯골축제 (2026-09-10)",
+    "url": "https://www.kgnews.co.kr/mobile/article.html?no=910898",
+    "checkedAt": "2026-12-22",
+    "note": "18일부터 20일까지 사흘간 시흥갯골생태공원 일원에서 제21회 시흥갯골축제 / 갯골의 생태와 염전의 역사"
+  },
+  {
+    "id": "S-inews24-herotoro",
+    "institution": "inews24",
+    "institutionName": "아이뉴스24",
+    "site": "아이뉴스24",
+    "title": "시흥 은계호수에 뜬 초대형 해로토로 (2023-07-06)",
+    "url": "https://www.inews24.com/view/1610125",
+    "checkedAt": "2026-12-22",
+    "note": "바다거북이 해로와 육지거북이 토로는 시흥의 바다·땅에서 태어난 거북이를 모티브로"
+  },
+  {
+    "id": "S-seoul-herotoro",
+    "institution": "seoul",
+    "institutionName": "서울신문",
+    "site": "서울신문",
+    "title": "시흥시 캐릭터 공모 (2019-07-16)",
+    "url": "https://m.go.seoul.co.kr/news/2019/07/16/20190716500140",
+    "checkedAt": "2026-12-22",
+    "note": "시흥시 공식 캐릭터인 토로·해로"
+  },
+  {
+    "id": "S-kyeonggi-herotoro",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "시흥시, 브랜드숍 시흥꿈상회 온라인 스토어 개설 (2026-07-01)",
+    "url": "https://www.kyeonggi.com/article/20260701580030",
+    "checkedAt": "2026-12-22",
+    "note": "시흥시 대표 캐릭터인 해로토로 관련 기획 상품(굿즈)"
+  },
+  {
+    "id": "S-newsis-gwangokji",
+    "institution": "newsis",
+    "institutionName": "뉴시스",
+    "site": "뉴시스",
+    "title": "여름 연꽃 명소 ①시흥 관곡지 (2026-07)",
+    "url": "https://www.newsis.com/view/NISX20260721_0003716065",
+    "checkedAt": "2026-12-22",
+    "note": "관곡지는 흔히 우리나라 연꽃 시배지로 불린다 / 주변 19.3㏊ 규모 논에는 연꽃테마파크 / 연근 생산단지"
+  },
+  {
+    "id": "S-kyeonggi-lotus",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "시흥 연꽃테마파크 연꽃 만개 (2026-07-03)",
+    "url": "https://www.kyeonggi.com/article/20260703580018",
+    "checkedAt": "2026-12-22",
+    "note": "시흥을 상징하는 하절기 명소"
+  },
+  {
+    "id": "S-inews24-produce",
+    "institution": "inews24",
+    "institutionName": "아이뉴스24",
+    "site": "아이뉴스24",
+    "title": "서울서 빛난 시흥시 농·특산물 (2024-11-04)",
+    "url": "https://www.inews24.com/view/1779226",
+    "checkedAt": "2026-12-22",
+    "note": "시흥 대표 농산물인 햇토미(쌀), 연근, 표고버섯 등 각종 농산 가공품을 선보였다"
+  },
+  {
+    "id": "S-ajunews-odor2019",
+    "institution": "ajunews",
+    "institutionName": "아주경제",
+    "site": "아주경제",
+    "title": "시흥스마트허브 악취 관리 (2019-05-01)",
+    "url": "https://www.ajunews.com/view/20190501090918749",
+    "checkedAt": "2026-12-22",
+    "note": "환경정책과 전직원이 담당 사업장을 지정해 악취순찰과 현장 점검 / 민간환경감시단 운영"
+  },
+  {
+    "id": "S-metro-odor2019",
+    "institution": "metroseoul",
+    "institutionName": "메트로신문",
+    "site": "메트로신문",
+    "title": "경기도·인천·시흥시 합동 점검 (2019-06-12)",
+    "url": "https://www.metroseoul.co.kr/article/2019061200081",
+    "checkedAt": "2026-12-22",
+    "note": "지역민간환경감시단과 합동 점검, 드론 활용"
+  },
+  {
+    "id": "S-metro-herotoro",
+    "institution": "metroseoul",
+    "institutionName": "메트로신문",
+    "site": "메트로신문",
+    "title": "시흥 해로토로 (2023-07-06)",
+    "url": "https://www.metroseoul.co.kr/article/20230706500040",
+    "checkedAt": "2026-12-22",
+    "note": "바다거북이 해로와 육지거북이 토로는 아름다운 시흥의 바다와 풍요로운 시흥의 땅에서 태어난 거북이를 토대로 제작"
   }
 ]
