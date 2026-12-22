@@ -15,7 +15,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "표준국어대사전 기체 + NatGeo Air(mixture of gases)"
+    "note": "표준국어대사전 기체 + NatGeo Air(mixture of gases) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A02",
@@ -34,7 +34,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "표준국어대사전 공기(산소:질소 약 1:4) + NatGeo Atmosphere + NOAA JetStream"
+    "note": "표준국어대사전 공기(산소:질소 약 1:4) + NatGeo Atmosphere + NOAA JetStream 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A03",
@@ -52,7 +52,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "NOAA Heavy Air(부푼 풍선이 더 무거움) + 교육과정 4과15-01 해설(공기를 넣거나 뺀 상태의 무게 비교로 기체가 무게가 있음을 설명)"
+    "note": "NOAA Heavy Air(부푼 풍선이 더 무거움) + 교육과정 4과15-01 해설(공기를 넣거나 뺀 상태의 무게 비교로 기체가 무게가 있음을 설명) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A04",
@@ -71,24 +71,26 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "NASA Glenn(뜨거운 물 병 풍선) + UCAR(찬물 수축, 따뜻한 물 풍선) + OpenStax(온도↑ 부피↑)"
+    "note": "NASA Glenn(뜨거운 물 병 풍선) + UCAR(찬물 수축, 따뜻한 물 풍선) + OpenStax(온도↑ 부피↑) 별도 재검사(12/22 A): 통과."
   },
   {
-    "id": "A05",
+    "id": "A12",
     "unit": "g4-2-3",
-    "text": "여름철에는 뜨거운 공기 때문에 자동차 타이어가 팽창할 수 있다.",
+    "text": "구멍이 없는 찌그러진 탁구공을 뜨거운 물에 넣으면 공 속 공기의 부피가 커져 탁구공이 다시 펴진다.",
     "keys": [
-      "타이어"
+      "탁구공",
+      "뜨거운 물"
     ],
     "level": "기본",
     "sources": [
-      "S-korea-cartire",
+      "S-snuserc-pingpong",
+      "S-moe-sci2022",
       "S-nasa-inflating"
     ],
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "정책브리핑(새만금개발청): 여름철 뜨거운 공기에 타이어가 팽창 + NASA(따뜻한 공기가 더 많은 공간 차지). 타이어 공기압 조절 조언은 업계 이견이 있어 넣지 않음"
+    "note": "12/22 혜미 결정: 타이어 예(A05)를 빼고 탁구공 예로. 서울대 과학교육연구소(뜨거운 물속 찌그러진 탁구공이 다시 팽팽하게 부풀어 오른다) + 교육과정 4과15-02(온도에 따른 기체 부피 변화, 우리 주변에서 예 찾기) + NASA(따뜻한 공기가 더 많은 공간 차지). 뜨거운 물은 어른과 함께. 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A06",
@@ -107,7 +109,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "표준국어대사전 기체(압력의 증감으로 부피가 쉽게 변함) + OpenStax(주사기 압축) + NASA Boyle's Law"
+    "note": "표준국어대사전 기체(압력의 증감으로 부피가 쉽게 변함) + OpenStax(주사기 압축) + NASA Boyle's Law 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A07",
@@ -126,7 +128,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "Gakken×아사히(산 위 봉지 부풂 = 기압 낮음) + 한국경제(비행기 안 과자 봉지, 보일의 법칙) + NASA(압력↓ 부피↑)"
+    "note": "Gakken×아사히(산 위 봉지 부풂 = 기압 낮음) + 한국경제(비행기 안 과자 봉지, 보일의 법칙) + NASA(압력↓ 부피↑) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A08",
@@ -146,7 +148,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "표준국어대사전 산소(호흡, 질식자 치료) + 식약처 공전(불꽃 끈 나무조각에 격렬한 불꽃) + RSC(촛불이 더 밝게) + 약학정보원(조연성, 산소결핍증 치료)"
+    "note": "표준국어대사전 산소(호흡, 질식자 치료) + 식약처 공전(불꽃 끈 나무조각에 격렬한 불꽃) + RSC(촛불이 더 밝게) + 약학정보원(조연성, 산소결핍증 치료) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A09",
@@ -168,7 +170,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "식약처 공전(무색·무취, 불을 꺼지게) + UCAR(소화기, soda fizz) + 한국소방안전원(이산화탄소 소화) + 식품공전(탄산가스 함유 탄산음료) + 표준국어대사전(청량음료·소화제)"
+    "note": "식약처 공전(무색·무취, 불을 꺼지게) + UCAR(소화기, soda fizz) + 한국소방안전원(이산화탄소 소화) + 식품공전(탄산가스 함유 탄산음료) + 표준국어대사전(청량음료·소화제) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A10",
@@ -187,7 +189,7 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "아시아경제(부서지기 쉬운 과자 보호, 산소와 만나면 변질) + 홍콩 식물안전중심(not reacting with food, crushed 방지) + RSC(unreactive, preserve foods)"
+    "note": "아시아경제(부서지기 쉬운 과자 보호, 산소와 만나면 변질) + 홍콩 식물안전중심(not reacting with food, crushed 방지) + RSC(unreactive, preserve foods) 별도 재검사(12/22 A): 통과."
   },
   {
     "id": "A11",
@@ -206,6 +208,6 @@
     "checkedAt": "2026-12-22",
     "status": "verified",
     "recheck": "passed",
-    "note": "표준국어대사전 헬륨(수소 다음으로 가벼움, 기구용 기체) + RSC(balloons, airships) + Smithsonian(공기보다 가벼우면 뜸)"
+    "note": "표준국어대사전 헬륨(수소 다음으로 가벼움, 기구용 기체) + RSC(balloons, airships) + Smithsonian(공기보다 가벼우면 뜸) 별도 재검사(12/22 A): 통과."
   }
 ]

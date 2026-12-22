@@ -3501,5 +3501,160 @@
     "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword=%EC%A6%9D%EB%A5%98",
     "checkedAt": "2026-12-22",
     "note": "액체를 가열하여 생긴 기체를 냉각하여 다시 액체로 만드는 일"
+  },
+  {
+    "id": "S-stdict-61199",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "날씨",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%82%A0%EC%94%A8",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-322312",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "천체",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%9C%EC%B2%B4",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-461769",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "예산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%98%88%EC%82%B0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-170169",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "삭(朔)",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%82%AD",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-183705",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "섬모",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%AC%EB%AA%A8",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-kma-normals",
+    "institution": "kma",
+    "institutionName": "기상청",
+    "site": "기상자료개방포털",
+    "title": "기후평년값이란?",
+    "url": "https://data.kma.go.kr/normals/info1.do",
+    "checkedAt": "2026-12-22",
+    "note": "'0'으로 끝나는 해의 최근 30년간의 기온, 강수량 등 기상요소의 누년 평균값 (현재 1991~2020년)"
+  },
+  {
+    "id": "S-nasa-effects",
+    "institution": "nasa",
+    "institutionName": "NASA",
+    "site": "NASA Science — Climate Change",
+    "title": "Effects",
+    "url": "https://science.nasa.gov/climate-change/effects/",
+    "checkedAt": "2026-12-22",
+    "note": "more intense heat waves / longer periods of drought / droughts, wildfires, and extreme rainfall happening faster"
+  },
+  {
+    "id": "S-snuserc-pingpong",
+    "institution": "snu",
+    "institutionName": "서울대학교",
+    "site": "서울대학교 과학교육연구소 탐구수업 지도자료",
+    "title": "원리탐구활동 11 확장탐구(2) — 찌그러진 탁구공을 팽팽하게!",
+    "url": "https://serc.snu.ac.kr/wp-content/uploads/sites/80/2022/a/29_1_7_4_%EC%9B%90%EB%A6%AC%ED%83%90%EA%B5%AC%ED%99%9C%EB%8F%99_%ED%99%95%EC%9E%A5%ED%83%90%EA%B5%AC(2).pdf",
+    "checkedAt": "2026-12-22",
+    "note": "뜨거운 물속에 찌그러진 탁구공을 넣으면 다시 팽팽하게 부풀어 오른다"
+  },
+  {
+    "id": "S-epa-holdthemold",
+    "institution": "epa",
+    "institutionName": "미국 환경보호청(EPA)",
+    "site": "EPA",
+    "title": "Hold the Mold (수업안)",
+    "url": "https://www.epa.gov/sites/default/files/documents/holdthemold.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "bags stay sealed to prevent allergic reactions and the spread of mold spores / 봉지를 열어 냄새 맡지 않기"
+  },
+  {
+    "id": "S-epa-moldguide",
+    "institution": "epa",
+    "institutionName": "미국 환경보호청(EPA)",
+    "site": "EPA",
+    "title": "A Brief Guide to Mold, Moisture and Your Home",
+    "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+    "checkedAt": "2026-12-22",
+    "note": "Avoid touching mold or moldy items with your bare hands"
+  },
+  {
+    "id": "S-fiu-fungi",
+    "institution": "fiu",
+    "institutionName": "플로리다국제대학교",
+    "site": "FIU 미생물 실험 자료",
+    "title": "Experiment 3: Identification of Fungi",
+    "url": "https://faculty.fiu.edu/~gantarm/Experiment%203;%20Identification%20of%20Fungi.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "These spores become airborne … often the cause of allergies, infections, and laboratory contamination"
+  },
+  {
+    "id": "S-molit-siheungwetland",
+    "institution": "molit",
+    "institutionName": "국토해양부",
+    "site": "국토교통부 고시",
+    "title": "국토해양부 고시 제2012-64호 시흥갯벌 습지보호지역 지정 (2012.2.17)",
+    "url": "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=9064",
+    "checkedAt": "2026-12-22",
+    "note": "시흥갯벌 습지보호지역, 시흥시 장곡동 724-10 일원, 습지보전법 제8조"
+  },
+  {
+    "id": "S-mof-sealevel2021",
+    "institution": "mof",
+    "institutionName": "해양수산부",
+    "site": "해양수산부·국립해양조사원 보도자료 (KDI 경제교육·정보센터 게시본)",
+    "title": "우리나라 해수면 지난 30년 동안 평균 9.1cm 높아져 (2021-12-20)",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=221669",
+    "checkedAt": "2026-12-22",
+    "note": "1991~2020년, 21개 조위관측소, 매년 평균 3.03mm, 30년 동안 평균 9.1cm"
+  },
+  {
+    "id": "S-noaa-climateweather",
+    "institution": "noaa",
+    "institutionName": "NOAA",
+    "site": "NOAA JetStream",
+    "title": "Climate vs Weather",
+    "url": "https://www.noaa.gov/jetstream/global/climate-vs-weather",
+    "checkedAt": "2026-12-22",
+    "note": "Climate is the average of the weather patterns in a location over a longer period of time, usually 30 years or more"
+  },
+  {
+    "id": "S-kma-climatereport2025",
+    "institution": "kma",
+    "institutionName": "기상청",
+    "site": "기상청·환경부 보도자료",
+    "title": "한국 기후위기 평가보고서 2025 (2025-09-18)",
+    "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/09/18/ATC202509180917262_1084c563-5577-4c4d-8be6-2ee6ffe84882.hwp.files/Sections1.html",
+    "checkedAt": "2026-12-22",
+    "note": "폭염, 집중호우 등 기상재해가 … 더 강하고 빈번하게 발생할 것으로 전망 / 가뭄은 발생 빈도 및 지속 기간 증가 전망"
+  },
+  {
+    "id": "S-grandculture-seohae",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "디지털시흥문화대전",
+    "title": "서해선",
+    "url": "http://siheung.grandculture.net/siheung/toc/GC06900113",
+    "checkedAt": "2026-12-22",
+    "note": "시흥대야역, 신천역, 신현역, 시흥시청역, 시흥능곡역의 5개"
   }
 ]
