@@ -594,7 +594,7 @@
     "institution": "moe",
     "institutionName": "교육부",
     "site": "교육부 고시 제2022-33호 [별책 7]",
-    "title": "사회과 교육과정 (2022 개정) — 초등 3~4학년 (5)~(10), 4-2 (9) 지역문제를 해결하고 지역을 알리는 노력",
+    "title": "사회과 교육과정 (2022 개정) — 초등 3~4학년 (5)~(10), 4-2 (9) 지역문제를 해결하고 지역을 알리는 노력, 4-2 (10) 다양한 환경과 삶의 모습",
     "url": "https://textbook.gimmyoung.com/post/ntc/file/42/4324",
     "checkedAt": "2026-12-22",
     "note": "고시 원문 PDF(교과서 출판사 게시본, 316쪽). 국가교육과정정보센터(ncic.re.kr) 원문 주소를 찾으면 바꾼다"
@@ -2931,5 +2931,265 @@
     "url": "https://howthingsfly.si.edu/media/helium-balloons",
     "checkedAt": "2026-12-22",
     "note": "helium plus the balloon is lighter than the air it displaces, the balloon will float"
+  },
+  {
+    "id": "S-stdict-273589",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "자연환경",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EC%97%B0%ED%99%98%EA%B2%BD",
+    "checkedAt": "2026-12-22",
+    "note": "인간 생활을 둘러싸고 있는 자연계의 모든 요소가 이루는 환경"
+  },
+  {
+    "id": "S-stdict-272324",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "인문 환경",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B8%EB%AC%B8%20%ED%99%98%EA%B2%BD",
+    "checkedAt": "2026-12-22",
+    "note": "지표 위에서 인간 활동의 결과로 만들어진 환경"
+  },
+  {
+    "id": "S-stdict-325246",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "촌락",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B4%8C%EB%9D%BD",
+    "checkedAt": "2026-12-22",
+    "note": "주로 시골에서, 여러 집이 모여 사는 곳.=마을"
+  },
+  {
+    "id": "S-stdict-70260",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "농촌",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%86%8D%EC%B4%8C",
+    "checkedAt": "2026-12-22",
+    "note": "주민의 대부분이 농업에 종사하는 마을이나 지역"
+  },
+  {
+    "id": "S-stdict-461152",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "어촌",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%96%B4%EC%B4%8C",
+    "checkedAt": "2026-12-22",
+    "note": "어민들이 모여 사는 바닷가 마을"
+  },
+  {
+    "id": "S-stdict-10324",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "개발",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%B0%9C",
+    "checkedAt": "2026-12-22",
+    "note": "토지나 천연자원 따위를 유용하게 만듦"
+  },
+  {
+    "id": "S-stdict-4684",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "간척",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%84%EC%B2%99",
+    "checkedAt": "2026-12-22",
+    "note": "육지에 면한 바다나 호수의 일부를 둑으로 막고, 그 안의 물을 빼내어 육지로 만드는 일"
+  },
+  {
+    "id": "S-stdict-413172",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "도시",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8F%84%EC%8B%9C",
+    "checkedAt": "2026-12-22",
+    "note": "일정한 지역의 정치·경제·문화의 중심이 되는, 사람이 많이 사는 지역"
+  },
+  {
+    "id": "S-stdict-453803",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "신도시",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%A0%EB%8F%84%EC%8B%9C",
+    "checkedAt": "2026-12-22",
+    "note": "대도시의 근교에 계획적으로 개발한 새 주택지 … 인구 과밀, 교통 체증, 주택난 따위를 해소하기 위하여"
+  },
+  {
+    "id": "S-visitkorea-gaetgolpark",
+    "institution": "visitkorea",
+    "institutionName": "한국관광공사",
+    "site": "한국관광공사",
+    "title": "바닷길 따라 자연이 숨 쉬네 시흥 갯골생태공원",
+    "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=517fb352-5b85-409d-85b4-b058ff2c0867",
+    "checkedAt": "2026-12-22",
+    "note": "1934년에 만들어진 소래염전 … 우리나라 소금 총생산량의 30% / 1996년에 문을 닫았다 / 2012년에는 습지보호지역으로 지정"
+  },
+  {
+    "id": "S-gonggam-gaetgol",
+    "institution": "mcst",
+    "institutionName": "문화체육관광부(K-공감)",
+    "site": "문화체육관광부(K-공감)",
+    "title": "3밀 피해 떠나보자 (2020-07-06)",
+    "url": "http://gonggam.korea.kr/newsView.do?newsId=GAJRsMTkEDGJM000",
+    "checkedAt": "2026-12-22",
+    "note": "염전이 중단되면서 생태환경이 복원되자 국가습지보호구역으로 지정"
+  },
+  {
+    "id": "S-encykorea-sihwaho",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국학중앙연구원",
+    "title": "한국민족문화대백과사전 시화호",
+    "url": "https://encykorea.aks.ac.kr/Article/E0080771",
+    "checkedAt": "2026-12-22",
+    "note": "시화지구 대단위 간척종합개발사업 / 1994년 … 시화 방조제를 완공하면서 건설된 인공호수 / 폐수가 흘러들면서 심각한 수질 오염 / 2001년 해수호로 인정"
+  },
+  {
+    "id": "S-etoday-sihwaho",
+    "institution": "etoday",
+    "institutionName": "이투데이",
+    "site": "이투데이",
+    "title": "죽음의 호수에서 RE100 중심지로…시화호의 변신 (2025-11-30)",
+    "url": "https://www.etoday.co.kr/news/view/2531000",
+    "checkedAt": "2026-12-22",
+    "note": "1994년 방조제 완공 직후 … 수질이 급격히 악화 / 죽음의 호수 / 2011년 상업운전 / 현재 방조제 축조 전 수준인 2ppm대"
+  },
+  {
+    "id": "S-kwater-sihwa",
+    "institution": "kwater",
+    "institutionName": "한국수자원공사",
+    "site": "한국수자원공사",
+    "title": "시화호 조력발전소",
+    "url": "https://www.kwater.or.kr/website/sihwanet/sub02_06.do",
+    "checkedAt": "2026-12-22",
+    "note": "해수유통을 확대하여 시화호 수질개선 도모 / 2011.08 조력발전소 최초 가동개시"
+  },
+  {
+    "id": "S-encykorea-siheung",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국학중앙연구원",
+    "title": "한국민족문화대백과사전 시흥시",
+    "url": "https://encykorea.aks.ac.kr/Article/E0032537",
+    "checkedAt": "2026-12-22",
+    "note": "간석지는 … 염전으로 이용되었다가 … 택지나 공장부지로 / 시화공단 건설 / 인구 39만 8256명(2015년)"
+  },
+  {
+    "id": "S-korea-sihwaind",
+    "institution": "molit",
+    "institutionName": "국토교통부(정책브리핑)",
+    "site": "국토교통부(정책브리핑)",
+    "title": "시화 국가산단 재생사업지구 지정 (2020-07-30)",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148875260",
+    "checkedAt": "2026-12-22",
+    "note": "1987년 조성된 시화 국가산단은 전국 최대 중소 제조업 집적지 / 도시 확산에 따른 환경문제"
+  },
+  {
+    "id": "S-korea-seohae",
+    "institution": "molit",
+    "institutionName": "국토교통부(정책브리핑)",
+    "site": "국토교통부(정책브리핑)",
+    "title": "소사~원시선 16일 개통 (2018-06-14)",
+    "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148851515",
+    "checkedAt": "2026-12-22",
+    "note": "부천 소사역을 출발해 시흥시청역을 지나 안산원시역까지 23.3㎞ … 12개 역 / 자동차로 약 1시간 30분 걸리던 곳을 전철로 33분"
+  },
+  {
+    "id": "S-seoul-seohae",
+    "institution": "seoul",
+    "institutionName": "서울신문",
+    "site": "서울신문",
+    "title": "소사~원시 복선철도 6월 16일 개통 (2018-02-02)",
+    "url": "https://m.go.seoul.co.kr/news/2018/02/02/20180202012013",
+    "checkedAt": "2026-12-22",
+    "note": "대야~신천~신현~시흥시청~연성 등 5개 역"
+  },
+  {
+    "id": "S-siheung-status",
+    "institution": "siheung",
+    "institutionName": "시흥시",
+    "site": "시흥시",
+    "title": "시흥시 일반현황",
+    "url": "https://www.siheung.go.kr//main/contents.do?mId=0502020000",
+    "checkedAt": "2026-12-22",
+    "note": "인구 590,529명 (2026. 11. 30. 기준) / 1989년 시승격 당시(93,284명)보다 497,245명 증가"
+  },
+  {
+    "id": "S-kyeonggi-pop50",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "시흥시 인구 50만 명 돌파 (2020-12-28)",
+    "url": "https://www.kyeonggi.com/article/202012281150699",
+    "checkedAt": "2026-12-22",
+    "note": "주민등록인구가 50만166명"
+  },
+  {
+    "id": "S-siheung-hojo",
+    "institution": "siheung",
+    "institutionName": "시흥시",
+    "site": "시흥시",
+    "title": "시흥시 문화관광 호조벌",
+    "url": "http://www.siheung.go.kr/cultour/contents.do?mId=0401060000",
+    "checkedAt": "2026-12-22",
+    "note": "1721년 호조방죽을 축조하면서 개간 / 시흥의 대표 브랜드 쌀인 햇토미"
+  },
+  {
+    "id": "S-gnews-hojo",
+    "institution": "gyeonggi",
+    "institutionName": "경기도(경기도뉴스포털)",
+    "site": "경기도(경기도뉴스포털)",
+    "title": "300년 역사 깃든 호조벌 (2016-10-31)",
+    "url": "https://gnews.gg.go.kr/news/news_detail.do?number=201610311238102667C076&s_code=C076",
+    "checkedAt": "2026-12-22",
+    "note": "호조벌은 현재 시흥시의 친환경 쌀인 햇토미를 생산"
+  },
+  {
+    "id": "S-encykorea-daebu",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국학중앙연구원",
+    "title": "한국민족문화대백과사전 대부도",
+    "url": "https://encykorea.aks.ac.kr/Article/E0014430",
+    "checkedAt": "2026-12-22",
+    "note": "주민은 농업과 어업을 겸하는 경우가 많다 / 바지락 등이 잡히고 굴양식"
+  },
+  {
+    "id": "S-mof-heulgot",
+    "institution": "mof",
+    "institutionName": "해양수산부(정책브리핑)",
+    "site": "해양수산부(정책브리핑)",
+    "title": "어촌 안심 여행지 경기 안산 흘곶마을 (2024-08-03)",
+    "url": "https://m.korea.kr/multi/visualNewsView.do?newsId=148932164",
+    "checkedAt": "2026-12-22",
+    "note": "갯벌로 나가 바지락을 잡아봐요 / 독살체험 … 전통어업방식"
+  },
+  {
+    "id": "S-encykorea-city",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국학중앙연구원",
+    "title": "한국민족문화대백과사전 도시",
+    "url": "https://encykorea.aks.ac.kr/Article/E0015742",
+    "checkedAt": "2026-12-22",
+    "note": "심각한 주택부족 / 교통난은 노면혼잡 … 주차난 / 자동차 배기가스 … 대기오염 / 도시로 모여드는 경향"
+  },
+  {
+    "id": "S-seoul-baegot",
+    "institution": "seoul",
+    "institutionName": "서울신문",
+    "site": "서울신문",
+    "title": "배곧신도시 서해안로 우회도로 주민설명회 (2019-05-14)",
+    "url": "https://go.seoul.co.kr/news/newsView.php?id=20190514500026",
+    "checkedAt": "2026-12-22",
+    "note": "도시개발사업 때문에 입는 입주민들의 교통불편 해소 / 서해안로 상습정체 구간"
   }
 ]

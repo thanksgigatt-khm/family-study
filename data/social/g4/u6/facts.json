@@ -1,0 +1,252 @@
+[
+  {
+    "id": "D01",
+    "unit": "g4-2-3",
+    "text": "자연환경은 사람의 생활을 둘러싼 자연의 모든 것으로, 시흥에는 바닷물이 드나드는 갯골과 갯벌이 있다.",
+    "keys": [
+      "자연",
+      "갯골"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-273589",
+      "S-visitkorea-gaetgolpark",
+      "S-gonggam-gaetgol"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 자연환경 + 한국관광공사·K-공감 시흥 갯골(바닷길, 습지보호지역)"
+  },
+  {
+    "id": "D02",
+    "unit": "g4-2-3",
+    "text": "인문환경은 사람이 활동한 결과로 만들어진 환경으로, 시흥에는 시화국가산업단지와 서해선 전철역 같은 인문환경이 있다.",
+    "keys": [
+      "사람",
+      "산업단지",
+      "전철역"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-272324",
+      "S-korea-sihwaind",
+      "S-korea-seohae",
+      "S-encykorea-siheung"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 인문 환경 + 정책브리핑(시화 국가산단, 소사~원시선 시흥시청역) + 한국민족문화대백과 시흥시(시화공단)"
+  },
+  {
+    "id": "D03",
+    "unit": "g4-2-3",
+    "text": "촌락은 시골에서 여러 집이 모여 사는 마을로, 농촌은 주민 대부분이 농사를 짓는 곳이며 시흥 호조벌에서는 쌀 햇토미를 기른다.",
+    "keys": [
+      "마을",
+      "농사",
+      "호조벌"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-325246",
+      "S-stdict-70260",
+      "S-siheung-hojo",
+      "S-gnews-hojo"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 촌락·농촌 + 시흥시 호조벌(햇토미) + 경기도뉴스포털(호조벌 햇토미)"
+  },
+  {
+    "id": "D04",
+    "unit": "g4-2-3",
+    "text": "어촌은 어민들이 모여 사는 바닷가 마을로, 안산 대부도 사람들은 갯벌에서 바지락을 잡는다.",
+    "keys": [
+      "바닷가",
+      "바지락"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-461152",
+      "S-encykorea-daebu",
+      "S-mof-heulgot"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 어촌 + 한국민족문화대백과 대부도(바지락, 굴양식) + 해양수산부 흘곶마을(바지락 갯벌)"
+  },
+  {
+    "id": "D05",
+    "unit": "g4-2-3",
+    "text": "간척은 바다의 일부를 둑으로 막고 물을 빼내 땅으로 만드는 일로, 시화호는 간척 개발 사업으로 1994년 시화 방조제를 완공하며 생긴 호수다.",
+    "keys": [
+      "둑",
+      "방조제",
+      "간척"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-4684",
+      "S-encykorea-sihwaho",
+      "S-etoday-sihwaho"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 간척 + 한국민족문화대백과 시화호(간척종합개발사업, 1994 방조제) + 이투데이(1994년 방조제 완공)"
+  },
+  {
+    "id": "D06",
+    "unit": "g4-2-3",
+    "text": "개발은 땅이나 자원을 쓸모 있게 만드는 일로, 시흥에서는 염전 터였던 간석지가 공장 부지나 집터로 바뀌었다.",
+    "keys": [
+      "쓸모",
+      "공장",
+      "염전"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-10324",
+      "S-encykorea-siheung",
+      "S-korea-sihwaind"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 개발 + 한국민족문화대백과 시흥시(염전 → 택지나 공장부지, 시화공단) + 정책브리핑(1987년 시화 국가산단)"
+  },
+  {
+    "id": "D07",
+    "unit": "g4-2-3",
+    "text": "시화호는 간척으로 만든 농경지와 산업단지에 물을 대려고 만들었지만, 폐수가 흘러들어 물이 심하게 더러워졌다. 그 뒤 바닷물을 다시 드나들게 하고 조력발전소를 세우자 물이 많이 깨끗해졌다.",
+    "keys": [
+      "폐수",
+      "바닷물",
+      "조력발전소"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-encykorea-sihwaho",
+      "S-etoday-sihwaho",
+      "S-kwater-sihwa"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "한국민족문화대백과: 농경지와 산업단지에 용수를 공급하기 위한 담수호, 폐수 → 심각한 수질 오염, 2001 해수호. 이투데이: 죽음의 호수, 2011 조력발전, 현재 2ppm대. 한국수자원공사: 해수유통 확대로 수질개선, 2011.08 가동"
+  },
+  {
+    "id": "D08",
+    "unit": "g4-2-3",
+    "text": "시흥의 소래염전은 1996년에 문을 닫은 뒤 자연이 되살아나 습지보호지역으로 지정되었고, 지금은 갯골생태공원이 되었다.",
+    "keys": [
+      "소래염전",
+      "습지보호지역"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-visitkorea-gaetgolpark",
+      "S-gonggam-gaetgol"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "한국관광공사: 소래염전 1996년 문 닫음, 2012 습지보호지역. K-공감: 염전이 중단되면서 생태환경이 복원되자 국가습지보호구역"
+  },
+  {
+    "id": "D09",
+    "unit": "g4-2-3",
+    "text": "도시는 사람이 많이 살고 정치·경제·문화의 중심이 되는 곳으로, 많은 사람이 도시로 모여든다.",
+    "keys": [
+      "사람",
+      "중심"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-413172",
+      "S-encykorea-city"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "표준국어대사전 도시 + 한국민족문화대백과 도시(도시로 모여드는 경향)"
+  },
+  {
+    "id": "D10",
+    "unit": "g4-2-3",
+    "text": "시흥시 인구는 1989년 9만 3284명에서 2026년 59만 명이 넘을 만큼 늘었다.",
+    "keys": [
+      "인구"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-siheung-status",
+      "S-kyeonggi-pop50",
+      "S-encykorea-siheung"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "시흥시 일반현황(590,529명, 2026.11.30 / 1989년 93,284명) + 경기일보(2020년 50만 돌파) + 한국민족문화대백과(2015년 39만)"
+  },
+  {
+    "id": "D11",
+    "unit": "g4-2-3",
+    "text": "2018년 서해선(소사~원시선)이 열려 시흥에 대야·신천·신현·시흥시청·연성 5개 역이 새로 생겼고, 부천 소사에서 안산 원시까지 자동차로 약 1시간 30분 걸리던 길을 전철로 33분에 오갈 수 있게 되었다.",
+    "keys": [
+      "서해선",
+      "33분"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-korea-seohae",
+      "S-seoul-seohae"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "정책브리핑: 시흥시청역, 1시간 30분 → 33분. 서울신문: 대야~신천~신현~시흥시청~연성 5개 역"
+  },
+  {
+    "id": "D13",
+    "unit": "g4-2-3",
+    "text": "시흥에는 시화국가산업단지가 있어 많은 공장에서 물건을 만든다.",
+    "keys": [
+      "공장",
+      "산업단지"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-korea-sihwaind",
+      "S-encykorea-siheung"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "정책브리핑: 전국 최대 중소 제조업 집적지 + 한국민족문화대백과 시흥시: 시화공단 건설, 제조업 발달"
+  },
+  {
+    "id": "D12",
+    "unit": "g4-2-3",
+    "text": "도시에는 사람이 많아 교통 혼잡, 주차난, 주택 부족, 공기 오염 같은 문제가 생기기도 한다.",
+    "keys": [
+      "교통",
+      "주택",
+      "오염"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-encykorea-city",
+      "S-stdict-453803",
+      "S-seoul-baegot"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "한국민족문화대백과 도시(주택부족, 노면혼잡·주차난, 대기오염) + 표준국어대사전 신도시(교통 체증, 주택난) + 서울신문(배곧 교통불편, 상습정체)"
+  }
+]
