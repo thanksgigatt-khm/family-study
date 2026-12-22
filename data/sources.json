@@ -409,7 +409,7 @@
     "institution": "moe",
     "institutionName": "교육부",
     "site": "교육부 고시 제2022-33호 [별책 9]",
-    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화",
+    "title": "과학과 교육과정 (2022 개정) — 초등 3~4학년 (9) 자석의 이용, (10) 물의 상태 변화, (11) 땅의 변화",
     "url": "https://dn22.vivasam.com/VS/ES/scn/106407/promo_library/ref_common/%EA%B3%BC%ED%95%99%EA%B3%BC%20%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95.pdf",
     "checkedAt": "2026-12-04",
     "note": "고시 원문 PDF(비상교육 비바샘 게시본). 국가교육과정정보센터 원문 주소를 찾으면 바꾼다"
@@ -728,5 +728,249 @@
     "url": "https://doi.org/10.25202/JAKG.14.1.1",
     "checkedAt": "2026-12-22",
     "note": "PDF: cdn.apub.kr/journalsite/sites/jakg/2025-014-01/N0490140101/N0490140101.pdf. 5~6쪽 공공데이터 활용(지역별 기온·강수량, 인구 자료를 다른 지역과 비교)"
+  },
+  {
+    "id": "S-stdict-336531",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "침식",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%A8%EC%8B%9D",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-254801",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "운반",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9A%B4%EB%B0%98",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-496340",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "퇴적",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%87%B4%EC%A0%81",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-505501",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "화산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%94%EC%82%B0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-422866",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "마그마",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%88%EA%B7%B8%EB%A7%88",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-377794",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "화산재",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%94%EC%82%B0%EC%9E%AC",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-502709",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "화성암",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%94%EC%84%B1%EC%95%94",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-310885",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지진",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EC%A7%84",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-318541",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "지열 발전",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EC%97%B4%20%EB%B0%9C%EC%A0%84",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-visang-o2sci31-4",
+    "institution": "visang",
+    "institutionName": "비상교육",
+    "site": "오투 초등 과학 3-1 요점 정리 PDF",
+    "title": "4단원 — 흐르는 물에 의한 지표의 변화, 강 주변의 특징",
+    "url": "https://www.visang.com/upload/contents/171ecoho/html/data/%EA%B3%BC%ED%95%99/3%ED%95%99%EB%85%84%2F%EC%9A%94%EC%A0%90PDF%2F3-4%EB%8B%A8%EC%9B%90.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "이전 교육과정 교재. 한글 글자는 pdfjs로 뽑아 확인함(pdftotext는 글꼴 문제로 못 읽음)"
+  },
+  {
+    "id": "S-visang-o2sci41-3",
+    "institution": "visang",
+    "institutionName": "비상교육",
+    "site": "오투 초등 과학 4-1 요점 정리 PDF",
+    "title": "3단원 — 화산, 화산 분출물, 현무암과 화강암, 화산과 우리 생활, 지진과 대피",
+    "url": "https://www.visang.com/upload/contents/171ecoho/html/data/%EA%B3%BC%ED%95%99/4%ED%95%99%EB%85%84%2F%EC%9A%94%EC%A0%90PDF%2F4-3%EB%8B%A8%EC%9B%90.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "이전 교육과정 교재. 지진 대피 중 '화장실은 비교적 안전' 같은 옛 안내는 쓰지 않고 기상청 안내와 같은 부분만 씀"
+  },
+  {
+    "id": "S-snuserc-20133",
+    "institution": "snu",
+    "institutionName": "서울대학교",
+    "site": "서울대학교 과학교육연구소 탐구수업 지도자료",
+    "title": "중1 지구의 단단한 껍질 여행 — 암석의 세계 교과서탐구(1)",
+    "url": "https://serc.snu.ac.kr/wp-content/uploads/sites/80/2022/a/20_1_3_3_%EC%95%94%EC%84%9D%EC%9D%98%EC%84%B8%EA%B3%84_%EA%B5%90%EA%B3%BC%EC%84%9C%ED%83%90%EA%B5%AC(1).pdf",
+    "checkedAt": "2026-12-22",
+    "note": "화강암: 비교적 밝은 색, 광물의 크기가 크다 / 현무암: 비교적 어두운 색, 광물의 크기가 작다"
+  },
+  {
+    "id": "S-kma-eqevac",
+    "institution": "kma",
+    "institutionName": "기상청",
+    "site": "기상청 날씨누리",
+    "title": "지진·화산 대피요령",
+    "url": "https://www.weather.go.kr/w/earthquake-volcano/evacuation.do",
+    "checkedAt": "2026-12-22",
+    "note": "행정안전부 국민행동요령을 옮긴 그림 안내(글은 그림 설명에 있음)"
+  },
+  {
+    "id": "S-kma-voldisaster",
+    "institution": "kma",
+    "institutionName": "기상청",
+    "site": "기상청 날씨누리",
+    "title": "화산재해 유형",
+    "url": "https://www.weather.go.kr/w/volcano/disaster-type.do",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-gbfish-upstream",
+    "institution": "gyeongbuk",
+    "institutionName": "경상북도",
+    "site": "경상북도 민물고기연구센터",
+    "title": "하천 — 상류",
+    "url": "https://www.gb.go.kr/fish/page/link.do?mn=14796&pageNo=13666",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-gbfish-downstream",
+    "institution": "gyeongbuk",
+    "institutionName": "경상북도",
+    "site": "경상북도 민물고기연구센터",
+    "title": "하천 — 하류",
+    "url": "https://www.gb.go.kr/fish/page/14798/13668.do",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-usgs-aboutvolcanoes",
+    "institution": "usgs",
+    "institutionName": "미국 지질조사국(USGS)",
+    "site": "USGS Volcano Hazards Program",
+    "title": "About Volcanoes",
+    "url": "https://www.usgs.gov/programs/VHP/about-volcanoes",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-usgs-volbenefits",
+    "institution": "usgs",
+    "institutionName": "미국 지질조사국(USGS)",
+    "site": "USGS FAQ",
+    "title": "What are some benefits of volcanic eruptions?",
+    "url": "https://www.usgs.gov/faqs/what-are-some-benefits-volcanic-eruptions",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-252021",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "용암",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9A%A9%EC%95%94",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-encykorea-E0060720",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "하천",
+    "url": "https://encykorea.aks.ac.kr/Article/E0060720",
+    "checkedAt": "2026-12-22",
+    "note": "집필 이광률(2011, 최종수정 2022.11.30). 집필자 견해로 기관 공식 입장과 다를 수 있다고 밝힘"
+  },
+  {
+    "id": "S-snuserc-basaltmis",
+    "institution": "snu",
+    "institutionName": "서울대학교",
+    "site": "서울대학교 과학교육연구소 지도자료",
+    "title": "암석에 관한 학생들의 오개념 — 현무암에 관한 오개념",
+    "url": "https://serc.snu.ac.kr/wp-content/uploads/sites/80/2022/a/%EC%95%94%EC%84%9D%EC%97%90%EA%B4%80%ED%95%9C%ED%95%99%EC%83%9D%EB%93%A4%EC%9D%98%EC%98%A4%EA%B0%9C%EB%85%90(%EC%A0%84%EC%B2%B4).pdf",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-shizuoka-f2055",
+    "institution": "shizuoka",
+    "institutionName": "일본 시즈오카현",
+    "site": "시즈오카현 다언어 방재 자료",
+    "title": "분화에 따른 현상 (한국어 포함 다언어판)",
+    "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/050/739/f2055.pdf",
+    "checkedAt": "2026-12-22",
+    "note": "한국어: 마그마가 액체 상태 그대로 분출된 것을 용암 / 고체 상태의 분출물은 화산 쇄설물 … 화산재 / 기체 상태의 화산 가스"
+  },
+  {
+    "id": "S-encykorea-E0061563",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "한라산",
+    "url": "https://encykorea.aks.ac.kr/Article/E0061563",
+    "checkedAt": "2026-12-22",
+    "note": "현무암질 용암이 겹겹이 쌓여 형성된 순상화산이다 / 정상에는 화구호인 백록담이 자리한다"
+  },
+  {
+    "id": "S-encykorea-E0028561",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "석탑",
+    "url": "https://encykorea.aks.ac.kr/Article/E0028561",
+    "checkedAt": "2026-12-22",
+    "note": "재료로는 화강암을 사용하는 것이 일반적이지만 안산암이나 점판암 등을 사용하기도 한다"
+  },
+  {
+    "id": "S-kccf-stonecraft",
+    "institution": "kccf",
+    "institutionName": "한국문화원연합회",
+    "site": "지역N문화",
+    "title": "돌에 새긴 염원, 한국의 석조문화",
+    "url": "https://ncms.nculture.org/stonecraft/introduction",
+    "checkedAt": "2026-12-22",
+    "note": "단단한 화강암을 다루는 뛰어난 기술로 석공들이 섬세하게 조각하여 만든 석탑, 석상, 석물 등의 석조물"
+  },
+  {
+    "id": "S-seoul-dolharubang",
+    "institution": "seoulshinmun",
+    "institutionName": "서울신문",
+    "site": "서울신문",
+    "title": "사라진 돌하르방 하나… 대체 무사 영 되수광? (2025.6.20)",
+    "url": "https://m.seoul.co.kr/news/2025/06/20/20250620020001",
+    "checkedAt": "2026-12-22",
+    "note": "돌하르방은 '조선시대 관청인 제주목, 대정현, 정의현의 성문 앞(혹은 성문 밖)에 세웠던 현무암 석인상'이다"
   }
 ]
