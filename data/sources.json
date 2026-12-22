@@ -704,7 +704,7 @@
     "institution": "visang",
     "institutionName": "비상교육",
     "site": "한끝 초등 사회 4-1 교사용 특별부록(2018)",
-    "title": "1-❶ 지도로 본 우리 지역 — 지도의 기본 요소",
+    "title": "한끝 초등 사회 4-1 교사부록(2018) — 1-❶ 지도의 기본 요소, 2-❶ 우리 지역의 문화유산",
     "url": "https://cdn.visang.com/contents/181ecoho/html/data/%EC%82%AC%ED%9A%8C/(181)%20%EC%82%AC%ED%9A%8C%204%ED%95%99%EB%85%84/%EA%B5%90%EC%82%AC%EC%9A%A9%EB%B6%80%EB%A1%9D%20PDF/%ED%95%9C%EB%81%9D%EC%B4%88%EB%93%B1%EC%82%AC%ED%9A%8C4-1(18)_%EA%B5%90%EC%82%AC%EB%B6%80%EB%A1%9D.pdf",
     "checkedAt": "2026-12-22",
     "note": "2015 개정 교재. pdftotext로 글자를 뽑아 확인"
@@ -934,6 +934,135 @@
     "note": "한국어: 마그마가 액체 상태 그대로 분출된 것을 용암 / 고체 상태의 분출물은 화산 쇄설물 … 화산재 / 기체 상태의 화산 가스"
   },
   {
+    "id": "S-stdict-421143",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "문화유산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%AC%B8%ED%99%94%EC%9C%A0%EC%82%B0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-534976",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "유형 문화유산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%ED%98%95%20%EB%AC%B8%ED%99%94%EC%9C%A0%EC%82%B0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-263428",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "유형 문화재",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%ED%98%95%20%EB%AC%B8%ED%99%94%EC%9E%AC",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-534974",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "무형유산",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%AC%B4%ED%98%95%EC%9C%A0%EC%82%B0",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-427803",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "무형 문화재",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%AC%B4%ED%98%95%20%EB%AC%B8%ED%99%94%EC%9E%AC",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-426789",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "박물관",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%95%EB%AC%BC%EA%B4%80",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-405307",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "기념관",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B8%B0%EB%85%90%EA%B4%80",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-471405",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "유적지",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%A0%81%EC%A7%80",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-264024",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "유적",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%A0%81",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-stdict-78476",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "답사",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%B5%EC%82%AC",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-encykorea-E0020705",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "박물관",
+    "url": "https://encykorea.aks.ac.kr/Article/E0020705",
+    "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "S-encykorea-E0019790",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "문화유산",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019790",
+    "checkedAt": "2026-12-22",
+    "note": "'국가유산기본법'에 문화유산, 무형유산, 자연유산 3개의 국가유산 분류체계"
+  },
+  {
+    "id": "S-law-museumrules",
+    "institution": "mcst",
+    "institutionName": "문화체육관광부",
+    "site": "국가법령정보센터",
+    "title": "국립박물관 전시품 관람규칙(문화체육관광부령 제508호, 2023.3.29 시행) 제9조",
+    "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80%EC%A0%84%EC%8B%9C%ED%92%88%EA%B4%80%EB%9E%8C%EA%B7%9C%EC%B9%99",
+    "checkedAt": "2026-12-22",
+    "note": "조문 본문은 법제처 화면에서 접혀 있어 같은 현행본을 옮긴 NEPLA(nepla.ai)에서 읽음: 큰 소리를 지르거나 … 다른 관람객의 관람환경을 현저히 저해하는 행위, 전시품을 만지거나 훼손하는 행위, 음식물 반입·섭취 등을 제한할 수 있다"
+  },
+  {
+    "id": "S-encykorea-E0019785",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "문화유산헌장",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019785",
+    "checkedAt": "2026-12-22",
+    "note": "전문: 선조들이 우리에게 물려준 그대로 우리도 후손에게 온전하게 물려줄 것을 다짐 / 해설: 문화유산은 조상들이 독특한 역사와 자연환경 안에서 이룩해 놓은 결과물"
+  },
+  {
     "id": "S-encykorea-E0061563",
     "institution": "aks",
     "institutionName": "한국학중앙연구원",
@@ -972,5 +1101,105 @@
     "url": "https://m.seoul.co.kr/news/2025/06/20/20250620020001",
     "checkedAt": "2026-12-22",
     "note": "돌하르방은 '조선시대 관청인 제주목, 대정현, 정의현의 성문 앞(혹은 성문 밖)에 세웠던 현무암 석인상'이다"
+  },
+  {
+    "id": "S-encykorea-E0015975",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "독립기념관",
+    "url": "https://encykorea.aks.ac.kr/Article/E0015975",
+    "checkedAt": "2026-12-22",
+    "note": "독립운동에 관한 유물과 자료를 수집·보존·관리 및 전시하며, 독립운동사를 연구하는 종합적 학술전시관 / 충청남도 천안시 동남구 목천읍"
+  },
+  {
+    "id": "S-encykorea-E0038475",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "시흥 오이도 유적",
+    "url": "https://encykorea.aks.ac.kr/Article/E0038475",
+    "checkedAt": "2026-12-22",
+    "note": "신석기시대부터 … 경기도 시흥시 오이도 내 각지에 조성된 패총과 생활유적 / 굴에 대한 집중적 채집 / 사적(2002) / 조개더미: 조개를 채집한 다음 먹고 버린 조개껍질 … 생활유적"
+  },
+  {
+    "id": "S-encykorea-E0030019",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "시흥 소래산 마애보살 입상",
+    "url": "https://encykorea.aks.ac.kr/Article/E0030019",
+    "checkedAt": "2026-12-22",
+    "note": "경기도 시흥시에 있는 고려시대 소래산 장군바위에 새겨진 마애불 / 병풍바위에 선으로 새겨져 / 보물(2001)"
+  },
+  {
+    "id": "S-encykorea-E0032537",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "시흥시",
+    "url": "https://encykorea.aks.ac.kr/Article/E0032537",
+    "checkedAt": "2026-12-22",
+    "note": "시흥 소래산 마애보살입상(보물, 2001년 지정) / 정왕동의 시흥 오이도 유적(사적, 2002년 지정)"
+  },
+  {
+    "id": "S-kyeonggi-oidomuseum",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "[2026 경기도 박물관·미술관 다시보기] 시흥오이도박물관 (2026.7.2)",
+    "url": "https://kyeonggi.com/article/20260702580485",
+    "checkedAt": "2026-12-22",
+    "note": "시흥오이도박물관은 … 시립박물관 / 패총에서 출토된 굴과 소라, 빗살무늬토기와 돌, 작살 같은 생활도구를 통해 신석기시대 생활문화를 경험"
+  },
+  {
+    "id": "S-stdict-498825",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "판소리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%8C%90%EC%86%8C%EB%A6%AC",
+    "checkedAt": "2026-12-22",
+    "note": "2003년에 유네스코 세계 무형유산으로 지정되었다. 우리나라 국가 무형유산이다."
+  },
+  {
+    "id": "S-stdict-400037",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "김장",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B9%80%EC%9E%A5",
+    "checkedAt": "2026-12-22",
+    "note": "겨우내 먹기 위하여 김치를 한꺼번에 많이 담그는 일"
+  },
+  {
+    "id": "S-stdict-joge",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "조개더미",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A1%B0%EA%B0%9C%EB%8D%94%EB%AF%B8",
+    "checkedAt": "2026-12-22",
+    "note": "원시인이 먹고 버린 조개껍데기가 쌓여 이루어진 무더기. ≒패총"
+  },
+  {
+    "id": "S-mofa-kimjang2013",
+    "institution": "mofa",
+    "institutionName": "외교부",
+    "site": "외교부 보도자료",
+    "title": "김장문화 유네스코 인류무형문화유산 대표 목록 등재 확정 (2013.12.5)",
+    "url": "https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=348595",
+    "checkedAt": "2026-12-22",
+    "note": "'김장문화'를 인류무형문화유산 대표목록 … 아리랑(2012), 강강술래(2009), 판소리(2008) … 총 16건"
+  },
+  {
+    "id": "S-archives-kimjang",
+    "institution": "archives",
+    "institutionName": "국가기록원",
+    "site": "기록으로 만나는 대한민국",
+    "title": "김장",
+    "url": "https://theme.archives.go.kr/next/koreaOfRecord/gimjang.do",
+    "checkedAt": "2026-12-22",
+    "note": "이 위원회에서는 김장을 유네스코 인류무형유산으로 최종 확정했다"
   }
 ]
