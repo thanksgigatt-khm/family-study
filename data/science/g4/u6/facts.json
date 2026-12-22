@@ -230,5 +230,28 @@
     "status": "verified",
     "recheck": "passed",
     "note": "표준국어대사전 보전 + 교육과정 4과14-03(생태계 보전을 위해 우리가 할 수 있는 일을 토의하여 실천) 별도 재검사(12/22): 통과."
+  },
+  {
+    "id": "V13",
+    "unit": "g4-2-2",
+    "text": "메뚜기는 풀을 먹고, 개구리는 메뚜기 같은 곤충을 먹는다. 여우는 토끼·개구리·메뚜기를 먹고, 참매나 말똥가리 같은 사나운 새는 토끼나 개구리를 잡아먹는다.",
+    "keys": [
+      "메뚜기",
+      "개구리",
+      "여우"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-natgeo-food-chain",
+      "S-natgeokids-redfox",
+      "S-natgeokids-bullfrog",
+      "S-stdict-319597",
+      "S-stdict-423123",
+      "S-natgeo-food-web"
+    ],
+    "checkedAt": "2026-12-22",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "먹이 그물 그림 화살표 근거. 풀→메뚜기: NatGeo Food Chain. 풀→토끼: NatGeo Food Web. 메뚜기→개구리: NatGeo Kids bullfrog(insects). 토끼·개구리·메뚜기→여우: NatGeo Kids red fox. 토끼→사나운 새: 표준국어대사전 참매. 개구리→사나운 새: 표준국어대사전 말똥가리. 뱀은 공공기관 근거가 약해 그림에서 뺌. 별도 재검사(12/22): 지적 반영 후 통과."
   }
 ]

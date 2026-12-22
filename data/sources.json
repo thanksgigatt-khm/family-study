@@ -2411,5 +2411,55 @@
     "url": "https://education.nationalgeographic.org/resource/dead-zone/",
     "checkedAt": "2026-12-22",
     "note": "dump wastewater with harmful levels of nutrients into … rivers, lakes or the ocean / stop fish from breathing / most aquatic species cannot survive"
+  },
+  {
+    "id": "S-natgeo-food-chain",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Education",
+    "title": "Food Chain",
+    "url": "https://education.nationalgeographic.org/resource/food-chain/",
+    "checkedAt": "2026-12-22",
+    "note": "grassland: a grasshopper might eat grass (producer) → rat → snake → hawk"
+  },
+  {
+    "id": "S-natgeokids-redfox",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Kids",
+    "title": "Red Fox",
+    "url": "https://kids.nationalgeographic.com/animals/mammals/facts/red-fox",
+    "checkedAt": "2026-12-22",
+    "note": "rabbits, mice, and other rodents are their favorite meals / red foxes will eat birds, frogs, snakes, grasshoppers"
+  },
+  {
+    "id": "S-natgeokids-bullfrog",
+    "institution": "natgeo",
+    "institutionName": "National Geographic Society",
+    "site": "National Geographic Kids",
+    "title": "American Bullfrog",
+    "url": "https://kids.nationalgeographic.com/animals/amphibians/facts/american-bullfrog",
+    "checkedAt": "2026-12-22",
+    "note": "Bullfrogs eat all kinds of insects, mice, snakes, fish"
+  },
+  {
+    "id": "S-stdict-319597",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "참매",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B0%B8%EB%A7%A4",
+    "checkedAt": "2026-12-22",
+    "note": "꿩이나 토끼 따위의 작은 동물을 잡아먹는다"
+  },
+  {
+    "id": "S-stdict-423123",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "말똥가리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%90%EB%98%A5%EA%B0%80%EB%A6%AC",
+    "checkedAt": "2026-12-22",
+    "note": "개구리, 곤충, 들쥐, 뱀, 새 따위를 잡아먹는다"
   }
 ]
