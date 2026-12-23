@@ -2444,7 +2444,7 @@ function startRun(stage, lv) {
     } else {
       g.combo = 0; g.slow = 0.9; g.shake = 0.25; SFX.play('think');
       if (rec) { st.runWrong[q.id] = Date.now(); (st.runTurn ??= {})[q.id] = q.turned ? 0 : 1; } g.wrongs.push(q);
-      rq.className = 'rq fb'; rq.innerHTML = `<b>정답은 '${esc(q.choices[q.answer - 1])}'</b><span>${esc(q.explain)}</span>`; rq.hidden = false; g.fbT = 3;
+      rq.className = 'rq fb'; rq.innerHTML = `<b>정답은 '${esc(q.choices[q.answer - 1])}'</b><span>${esc(q.explain)}</span>`; rq.hidden = false; g.fbT = Math.max(3, q.explain.length / 10);
     }
     if (rec) save();
   }

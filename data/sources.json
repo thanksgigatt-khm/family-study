@@ -4217,5 +4217,32 @@
     "title": "신석기 시대 마을을 찾아서, 서울 암사동 유적",
     "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0020_0010&code=eh_age_10",
     "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0061008",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "한국",
+    "url": "https://encykorea.aks.ac.kr/Article/E0061008",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0033021",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "신분",
+    "url": "https://encykorea.aks.ac.kr/Article/E0033021",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-ta_h71_0030_0010_0020_0050",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "신석기 시대의 사회",
+    "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0030_0010_0020_0050",
+    "checkedAt": "2026-12-23"
   }
 ]

@@ -378,7 +378,7 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       const len = (s) => [...String(s).replace(/\s/g, '')].length;
       const sceneCheck = (w, refs) => { for (const id of refs ?? []) if (facts.has(id) && !inScene.has(id)) err(w, `${id}가 어느 장면에도 없음 — 문제가 영영 안 나옴`); };
       checkUnique(`${dir}/runner gates`, (runner.gates ?? []).map((g) => g.id), 'id');
-      const gateList = (runner.gates ?? []).flatMap((g) => g.turn ? [g, { ...g, clues: undefined, pic: undefined, ...g.turn, id: `${g.id}(다시 물을 때)`, turn: undefined, isTurn: true }] : [g]);
+      const gateList = (runner.gates ?? []).flatMap((g) => g.turn ? [g, { ...g, clues: undefined, pic: undefined, later: undefined, ...g.turn, id: `${g.id}(다시 물을 때)`, turn: undefined, isTurn: true }] : [g]);
       for (const g of gateList) {
         const w = `${dir}/runner ${g.id}`;
         if (!nonEmpty(g.q)) err(w, '문제(q) 없음');
@@ -396,6 +396,15 @@ for (const subj of subjectsDoc?.subjects ?? []) {
         else if (G.core.length && !g.lv && !G.core.includes(g.facts?.[0])) err(w, `facts 맨 앞(${g.facts?.[0]})은 ${G.short}의 핵심 사실이어야 함(마스터 계산)`);
         if (g.clues && (g.clues.length < 2 || g.clues.length > 3 || g.clues.some((c) => !nonEmpty(c) || len(c) > 9))) err(w, '단서(clues)는 2~3개, 각 9글자 이하');
         if (g.pic && !g.pic.icon && !(nonEmpty(g.pic.src) && fs.existsSync(g.pic.src) && nonEmpty(g.pic.credit))) err(w, '그림(pic)은 icon 또는 있는 파일 src + 출처 credit');
+        // 틀린 보기: 장난스러운 것은 1레벨에 1개까지. 다음 시대 것(later)은 근거가 verified이고 해설에 그 시대를 한 줄
+        const joke = /떡볶이|아이스크림|아파트|텔레비전|가스레인지|냉장고|독도|한라산|공룡|펭귄|학교|버스|배달|택배|자동차|자전거|전화|전등|시장|가게|로봇|총으로|기와집|기와지붕|크레파스|나침반|망원경|유리컵|오늘날/;
+        if (g.lv) { const n = (g.choices ?? []).filter((c) => joke.test(c)).length; if (n > (g.lv === 1 ? 1 : 0)) err(w, `장난스러운 보기 ${n}개(1레벨 1개까지, 2·3레벨 0개)`); }
+        if (g.later) {
+          checkFactRefs(w, g.later, facts);
+          const next = { paleolithic: '신석기', neolithic: '청동기' }[g.stage];
+          if (g.later.length !== 1 || !(facts.get(g.later[0])?.era ?? '').startsWith(next)) err(w, `later는 ${next} 시대 사실 1개`);
+          if (!g.explain.includes(next)) err(w, `해설에 '${next}' 한 줄 필요`);
+        }
         if (g.lv && !g.isTurn && !g.turn) err(w, '틀린 다음 날 바꿔 물을 말(turn) 필요');
         if (!g.isTurn) counts.runner = (counts.runner ?? 0) + 1;
       }
