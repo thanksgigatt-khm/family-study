@@ -378,22 +378,26 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       const len = (s) => [...String(s).replace(/\s/g, '')].length;
       const sceneCheck = (w, refs) => { for (const id of refs ?? []) if (facts.has(id) && !inScene.has(id)) err(w, `${id}가 어느 장면에도 없음 — 문제가 영영 안 나옴`); };
       checkUnique(`${dir}/runner gates`, (runner.gates ?? []).map((g) => g.id), 'id');
-      for (const g of runner.gates ?? []) {
+      const gateList = (runner.gates ?? []).flatMap((g) => g.turn ? [g, { ...g, clues: undefined, pic: undefined, ...g.turn, id: `${g.id}(다시 물을 때)`, turn: undefined, isTurn: true }] : [g]);
+      for (const g of gateList) {
         const w = `${dir}/runner ${g.id}`;
         if (!nonEmpty(g.q)) err(w, '문제(q) 없음');
         else if ([...g.q].length > 22) err(w, `문제가 너무 김(${[...g.q].length}자, 22자 이하 한 줄)`);
         if (!Array.isArray(g.choices) || g.choices.length !== 3) err(w, '보기는 3개(3줄)');
         else {
           checkUnique(w, g.choices, '보기');
-          for (const c of g.choices) if (!nonEmpty(c) || len(c) > 6) err(w, `보기 '${c}'는 1~6글자(띄어쓰기 빼고)`);
+          for (const c of g.choices) if (!nonEmpty(c) || len(c) < (g.lv ? 2 : 1) || len(c) > 6) err(w, `보기 '${c}'는 ${g.lv ? 2 : 1}~6글자(띄어쓰기 빼고)`);
           if (!Number.isInteger(g.answer) || g.answer < 1 || g.answer > 3) err(w, '정답(answer)은 1~3');
         }
         if (!nonEmpty(g.explain)) err(w, '해설(explain) 없음');
         checkFactRefs(w, g.facts, facts); sceneCheck(w, g.facts);
         const G = (runner.stages ?? []).find((s) => s.id === g.stage);
         if (!G) err(w, `없는 시대(stage) ${g.stage}`);
-        else if (G.core.length && !G.core.includes(g.facts?.[0])) err(w, `facts 맨 앞(${g.facts?.[0]})은 ${G.short}의 핵심 사실이어야 함(마스터 계산)`);
-        counts.runner = (counts.runner ?? 0) + 1;
+        else if (G.core.length && !g.lv && !G.core.includes(g.facts?.[0])) err(w, `facts 맨 앞(${g.facts?.[0]})은 ${G.short}의 핵심 사실이어야 함(마스터 계산)`);
+        if (g.clues && (g.clues.length < 2 || g.clues.length > 3 || g.clues.some((c) => !nonEmpty(c) || len(c) > 9))) err(w, '단서(clues)는 2~3개, 각 9글자 이하');
+        if (g.pic && !g.pic.icon && !(nonEmpty(g.pic.src) && fs.existsSync(g.pic.src) && nonEmpty(g.pic.credit))) err(w, '그림(pic)은 icon 또는 있는 파일 src + 출처 credit');
+        if (g.lv && !g.isTurn && !g.turn) err(w, '틀린 다음 날 바꿔 물을 말(turn) 필요');
+        if (!g.isTurn) counts.runner = (counts.runner ?? 0) + 1;
       }
       checkUnique(`${dir}/runner odd`, (runner.odd ?? []).map((o) => o.id), 'id');
       for (const o of runner.odd ?? []) {
@@ -421,6 +425,12 @@ for (const subj of subjectsDoc?.subjects ?? []) {
           const seen = [...stages.slice(0, i).flatMap((x) => x.scenes), S.scenes[0]], known = new Set(seen.flatMap((id) => day1[id]?.facts ?? []));
           const first = all.filter((g) => g.facts.every((id) => known.has(id)));
           if (first.length < R.gates * 2) err(w, `열리는 날 낼 수 있는 문제 ${first.length}개(${R.gates * 2}개 이상)`);
+          // 레벨마다 그 레벨에만 나오는 문제 8개 이상, 물음+단서+정답이 겹치지 않게, 3레벨에 핵심 사실이 모두(마스터를 끝낼 수 있게)
+          const lvN = [1, 2, 3].map((n) => first.filter((g) => g.lv === n));
+          lvN.forEach((a, n) => { if (a.length < 8) err(w, `${n + 1}레벨 문제 ${a.length}개(8개 이상)`); });
+          if (first.some((g) => ![1, 2, 3].includes(g.lv))) err(w, '레벨(lv 1~3)이 없는 문제');
+          checkUnique(w, first.map((g) => `${g.q}|${(g.clues ?? []).join()}|${g.pic?.src ?? g.pic?.icon ?? ''}`), '문제');
+          for (const id of S.core) if (!lvN[2].some((g) => g.facts[0] === id)) err(w, `${id}: 3레벨 문제가 없음`);
           for (const id of S.core) {
             if (S.scenes.length === 1 && first.filter((g) => g.facts[0] === id).length < 2) err(w, `${id}: 열리는 날 문제가 2개보다 적음`);
             if (!S.scenes.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없음`);
@@ -428,7 +438,7 @@ for (const subj of subjectsDoc?.subjects ?? []) {
           for (const id of new Set(first.flatMap((g) => g.facts))) if (!seen.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없는데 문제에 나옴`);
           if (!(runner.odd ?? []).some((o) => o.eras.includes(S.id) && (o.facts ?? []).every((id) => known.has(id)))) err(w, '열리는 날 나올 시간 혼란 물건이 없음');
           if (!S.obstacles?.length || !S.note?.length) err(w, '장애물(obstacles)·노트(note) 필요');
-          table.push(`${S.short} ${all.length}(열리는 날 ${first.length})`);
+          table.push(`${S.short} ${lvN.map((a) => a.length).join('+')}(열리는 날 ${first.length})`);
         } else table.push(`${S.short} ${all.length}(준비 중)`);
       });
       if (table.length) counts.stageTable = table.join(' · ');

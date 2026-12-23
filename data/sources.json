@@ -4127,5 +4127,95 @@
     "title": "국어사전",
     "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%AD%EC%96%B4%EC%82%AC%EC%A0%84",
     "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nmk-paleo",
+    "institution": "nmk",
+    "institutionName": "국립중앙박물관",
+    "site": "국립중앙박물관",
+    "title": "선사·고대관 구석기 전시",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0201030100.do?showHallId=760&showroomCode=DM0002",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nmk-galdol",
+    "institution": "nmk",
+    "institutionName": "국립중앙박물관",
+    "site": "국립중앙박물관",
+    "title": "신석기시대 사람들은 무엇을 갈았을까(갈돌과 갈판)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?schM=view&relicRecommendId=450611",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nmk-scraper",
+    "institution": "nmk",
+    "institutionName": "국립중앙박물관",
+    "site": "국립중앙박물관",
+    "title": "긁개(수어 동영상)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0506000000.do?catCustomType=post&catId=11804&schM=view&arcId=12352",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-sjn-life",
+    "institution": "gongju",
+    "institutionName": "공주시",
+    "site": "석장리박물관",
+    "title": "구석기시대 사람들의 생활상",
+    "url": "https://www.gongju.go.kr/sjnmuseum/sub03_03_02.do",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-sjn-gongju",
+    "institution": "gongju",
+    "institutionName": "공주시",
+    "site": "석장리박물관",
+    "title": "석기시대 생활개관",
+    "url": "https://www.gongju.go.kr/sjnmuseum/sub03_03_01.do",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0004479",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "공주 석장리 유적",
+    "url": "https://encykorea.aks.ac.kr/Article/E0004479",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0068723",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "찌르개",
+    "url": "https://encykorea.aks.ac.kr/Article/E0068723",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0016571",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "부산 동삼동 패총",
+    "url": "https://encykorea.aks.ac.kr/Article/E0016571",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-kc_r000400",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "서울 암사동 유적",
+    "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_r000400&code=kc_age_10",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-eh_r0020_0010",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "신석기 시대 마을을 찾아서, 서울 암사동 유적",
+    "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0020_0010&code=eh_age_10",
+    "checkedAt": "2026-12-23"
   }
 ]

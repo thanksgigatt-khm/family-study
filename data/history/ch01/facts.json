@@ -699,5 +699,329 @@
     "status": "single",
     "recheck": "pending",
     "note": "F24에서 나눔. 민백은 비파형 동검만 고조선과 관련지음"
+  },
+  {
+    "id": "F38",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 사람들의 잠자리는 동굴이나 바위 그늘이었다. 강가에 막집을 지어 지내기도 했다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-woori-ta_h61_0030_0010_0020",
+      "S-sjn-life"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "F31에서 나눔. 석장리박물관 글은 \"막집이나 움집\"이라고 함 → 움집을 구석기 문제의 틀린 보기로 쓰지 않음",
+    "keys": [
+      "막집",
+      "동굴"
+    ]
+  },
+  {
+    "id": "F39",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 사람들은 무리를 지어 큰 짐승을 사냥했다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-sjn-life"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "F31에서 나눔. 평등한 생활은 여전히 우역에만 있음",
+    "keys": [
+      "무리"
+    ]
+  },
+  {
+    "id": "F40",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "주먹도끼와 찍개는 사냥에 쓴 뗀석기다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-sjn-gongju",
+      "S-sjn-life",
+      "S-ency-E0017209"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "F30에서 나눔. 국립중앙박물관은 고기를 자르고 뼈를 부수거나 열매를 다듬는 데도 썼다고 함 → 사냥에\"만\" 썼다고 하지 않음",
+    "keys": [
+      "찍개",
+      "사냥"
+    ]
+  },
+  {
+    "id": "F41",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 후기의 사냥 도구로 슴베찌르개가 있다. 창끝에 끼워 썼다",
+    "level": "기본",
+    "sources": [
+      "S-nmk-paleo",
+      "S-ency-E0068723",
+      "S-woori-ta_h71_0030_0010_0020_0030"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "슴베찌르개"
+    ]
+  },
+  {
+    "id": "F42",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "공주 석장리는 구석기 유적이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-ency-E0004479",
+      "S-sjn-gongju"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "위쪽에 다른 시대 층도 있음 → \"구석기 유적은?\"으로만 묻기",
+    "keys": [
+      "석장리"
+    ]
+  },
+  {
+    "id": "F43",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "구석기 시대 집터에는 불을 피운 자리가 남아 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-ency-E0004479",
+      "S-sjn-gongju"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "두 기관 모두 구석기 후기 집터 이야기",
+    "keys": [
+      "불"
+    ]
+  },
+  {
+    "id": "F44",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "긁개도 돌을 깨서 만든 뗀석기의 하나다",
+    "level": "기본",
+    "sources": [
+      "S-ency-E0017209",
+      "S-nmk-scraper",
+      "S-woori-ta_h71_0030_0010_0020_0030"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "쓰임은 기관마다 다름(우역·석장리박물관: 음식 손질, 국립중앙박물관: 나무·가죽 다듬기) → 쓰임은 묻지 않음",
+    "keys": [
+      "긁개"
+    ]
+  },
+  {
+    "id": "F45",
+    "subject": "history",
+    "chapter": 1,
+    "era": "구석기 시대",
+    "text": "공주 석장리에서 고래 모습을 새긴 것이 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0010_0020_0030",
+      "S-ency-E0004479",
+      "S-sjn-gongju"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "고래"
+    ]
+  },
+  {
+    "id": "F46",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "움집 가운데에는 화덕이 있어 불을 피워 음식을 익히고 집을 따뜻하게 했다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r000400",
+      "S-woori-eh_r0020_0010",
+      "S-ency-E0033063",
+      "S-ency-E0035155"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "화덕"
+    ]
+  },
+  {
+    "id": "F47",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 먹을 것을 얻기 좋은 강가나 바닷가에 많이 살며 그물과 낚시로 물고기를 잡았다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-woori-eh_r0020_0010",
+      "S-ency-E0033063"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "그물",
+      "강가"
+    ]
+  },
+  {
+    "id": "F48",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 갈돌과 갈판으로 곡식이나 도토리를 갈았다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-ency-E0033063",
+      "S-ency-E0035155",
+      "S-nmk-galdol"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "갈돌·갈판은 청동기 시대에도 씀 → \"신석기에만\"이라고 하지 않음",
+    "keys": [
+      "갈돌",
+      "갈판"
+    ]
+  },
+  {
+    "id": "F49",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 뼈바늘로 옷을 지어 입었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-woori-ta_h61_0030_0010_0020",
+      "S-ency-E0033063"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "뼈바늘"
+    ]
+  },
+  {
+    "id": "F50",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "신석기 사람들은 흙을 구워 만든 토기에 음식을 담고 익혔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0010_0020",
+      "S-ency-E0033063",
+      "S-ency-E0035155"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "토기"
+    ]
+  },
+  {
+    "id": "F51",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "움집은 바닥을 파내고 지붕을 덮은 집이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-woori-kc_r000400",
+      "S-ency-E0033063"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "움집"
+    ]
+  },
+  {
+    "id": "F52",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "제주 고산리는 신석기 유적이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0020_0010",
+      "S-ency-E0033063"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "고산리"
+    ]
+  },
+  {
+    "id": "F53",
+    "subject": "history",
+    "chapter": 1,
+    "era": "신석기 시대",
+    "text": "부산 동삼동은 신석기 유적이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m61_0030_0010",
+      "S-ency-E0016571"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "동삼동"
+    ]
   }
 ]
