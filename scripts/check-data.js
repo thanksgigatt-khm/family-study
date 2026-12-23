@@ -482,6 +482,16 @@ for (const SUBDIR of ['science', 'social', 'korean']) {
       // 국어: 읽기 글과 짐작 카드
       if (l.passage && (!nonEmpty(l.passage.title) || !Array.isArray(l.passage.text) || l.passage.text.length < 5 || l.passage.text.some((s) => !nonEmpty(s)))) err(lw, '읽기 글(passage)은 제목과 5문장 이상');
       for (const t of l.terms ?? []) if (t.guess && !['ask', 'word', 'answer'].every((k) => nonEmpty(t.guess[k]))) err(`${lw} '${t.term}'`, '짐작 카드(guess)는 ask·word·answer 필요');
+      // 노트 틀(note): 국어는 꼭 있어야 함 — 방법 이름의 뜻 쓰기 대신 배운 낱말로 직접 해 보는 칸(기획 5-1)
+      if (SUBDIR === 'korean' && !l.note) err(lw, '국어는 노트 틀(note)이 필요');
+      if (l.note) {
+        const n = l.note, cols = Array.isArray(n.cols) ? n.cols : [], rows = Array.isArray(n.rows) ? n.rows : [];
+        if (!nonEmpty(n.hint)) err(lw, '노트 틀 안내 문장(hint) 없음');
+        if (cols.length < 2 || cols.length > 3 || cols.some((c) => !nonEmpty(c))) err(lw, '노트 틀 칸(cols)은 2~3개');
+        if (!rows.length || rows.some((r) => !Array.isArray(r) || r.length !== cols.length || !nonEmpty(r[0]))) err(lw, '노트 틀 줄(rows)은 칸 수가 같고 첫 칸이 차 있어야 함');
+        else for (const r of rows) if ((l.terms ?? []).some((t) => t.term === r[0])) err(lw, `노트 첫 칸 '${r[0]}'이 용어 이름 그대로임(배운 낱말로 해 보는 칸으로)`);
+        if (!Array.isArray(n.wide) || n.wide.some((x) => !nonEmpty(x))) err(lw, '노트 틀 넓은 칸(wide) 오류');
+      }
       if (!l.think || !KINDS.has(l.think.kind) || !nonEmpty(l.think.text)) err(lw, `생각 질문(think) 종류는 ${[...KINDS].join('·')}`);
       else if (l.think.facts) checkFactRefs(`${lw} 생각 질문`, l.think.facts, facts);
     });

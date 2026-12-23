@@ -122,6 +122,13 @@ section{padding-block:22px}
 .sd-head b{display:block;font-size:16px}.sd-head span{font-size:13px;color:var(--sub)}
 .steps.sd-steps{margin-bottom:10px;flex-wrap:nowrap;gap:5px}
 .steps.sd-steps span{white-space:nowrap;padding:2px 10px}
+.steps.sd-steps button{white-space:nowrap;min-height:36px;padding:2px 10px;font:600 13px var(--f);border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--sub)}
+.steps.sd-steps button.on{background:var(--accent);color:#1d1606;border-color:transparent}
+.steps.sd-steps button.past{color:var(--green);border-color:rgba(63,184,113,.5);cursor:pointer}
+.steps.sd-steps button.look{background:var(--green);color:#0d1330}
+.sd-lookbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:14px;color:var(--sub)}
+#sdLook .sd-card{margin-bottom:10px}
+.sd-fold .sd-card{margin-top:10px}.sd-fold .sd-card .sd-term{font-size:20px}.sd-fold .sd-card .sd-explain{font-size:16px}
 .sd-card{padding:14px 16px}
 .sd-top{margin-bottom:4px}
 .sd-tag{font-size:12px;font-weight:700;color:var(--accent)}
@@ -161,6 +168,7 @@ section{padding-block:22px}
 .nb-h{font-weight:700;margin-bottom:8px}.nb-h span{color:#6b6550;font-weight:600}
 .nb-row{display:grid;grid-template-columns:38% 62%;border:1.5px solid #6b6550;border-bottom:0;min-height:34px}
 .nb-row span{padding:7px 8px}.nb-row span+span{border-left:1.5px solid #6b6550}
+.nb-row.even{grid-template-columns:54% 46%}.nb-row.c3{grid-template-columns:25% 41% 34%}
 .nb-th{font-weight:700;background:#ece6d3;min-height:0}
 .nb-wide{border:1.5px solid #6b6550;border-bottom:0;padding:7px 8px;min-height:44px}
 .nb-wide:last-child{border-bottom:1.5px solid #6b6550;min-height:64px}
@@ -674,8 +682,33 @@ const SUBJ = {
 let CS = 'sci';
 const SJ = () => SUBJ[CS], SR = () => st[CS];
 const view = $('#view');
+/* 자료 파일 하나 받기: 서버가 잠깐 오류로 답하거나 끊기면 저절로 두 번 더(0.6초, 1.8초 뒤) 받아 본다.
+   받은 파일은 LOADED에 두어, '다시 시도'를 누르면 못 받은 것부터 이어서 받는다. */
+const LOADED = {};
+async function getData(p) {
+  if (LOADED[p]) return LOADED[p];
+  for (let n = 0; ; n++) {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
+    try {
+      const r = await fetch(p, { signal: ac.signal, cache: n ? 'reload' : 'default' }); // 다시 받을 때는 저장된 오류 답을 쓰지 않음
+      if (!r.ok) throw new Error('서버 답 ' + r.status);
+      return LOADED[p] = await r.json();
+    } catch (e) {
+      if (n >= 2) throw new Error(`${p} (${e.name === 'AbortError' ? '시간 초과' : e.message})`);
+    } finally { clearTimeout(tm); }
+    await new Promise(ok => setTimeout(ok, n ? 1800 : 600));
+  }
+}
+function boot() {
+  view.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중…</p>';
+  load().then(render).catch(err => {
+    view.innerHTML = `<section><div class="card lockcard"><h3>자료를 불러오지 못했어요</h3><p>인터넷 연결을 확인하고 다시 눌러 보세요. 공부 기록은 그대로 있어요.</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="reload">다시 시도</button></div><p class="muted small-note">${esc(err.message)}</p></div></section>`;
+    $('#reload').onclick = boot;
+  });
+}
 async function load() {
-  const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+  const get = getData;
   [chapters, facts, questions, story] = await Promise.all([get(D + 'chapters.json'), get(D + 'ch01/facts.json'), get(D + 'ch01/questions.json'), get(D + 'ch01/story.json')]);
   for (const id of SCRIPTED) SCRIPTS[id] = await get(`${D}ch01/scripts/${id}.json`);
   MG = await get(D + 'ch01/minigame.json');
@@ -1052,23 +1085,39 @@ function sciDayView(u, no) {
   return `
   <section class="sciday">
     <div class="sd-head"><a class="back" href="#${CS}" aria-label="${SJ().name} 지도">${SVGI.left}</a><div><b>${esc(unitLabel(u))}</b><span>${no}/${SJ().sched.sessionsPerUnit} ${esc(sciTitle(u, no))}</span></div></div>
-    <div class="steps sd-steps">${SCI_STEPS[sciIsWrap(no) ? 'wrap' : 'day'].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
+    <div class="steps sd-steps">${SCI_STEPS[sciIsWrap(no) ? 'wrap' : 'day'].map((t, i) => `<button type="button" data-st="${i}" disabled>${i + 1}. ${t}</button>`).join('')}</div>
+    <div id="sdLook" hidden></div>
     <div id="sdb"></div>
   </section>`;
 }
 // 용어 한 장(개념 차례와 단원 다시 보기에서 같이 씀)
-const termCard = (t, D, tag) => `<div class="card sd-card">
+// open: 이미 배운 카드를 다시 볼 때는 짐작 카드의 뜻도 펼쳐 둠
+const termCard = (t, D, tag, open) => `<div class="card sd-card">
       <div class="row sd-top"><span class="sd-tag">${tag}</span></div>
       <h3 class="sd-term">${esc(t.term)}</h3>
       ${t.guess ? '' : sciFig(t.fig)}
       <p class="sd-explain">${markKeys(t.explain, t.facts, D.F, t.keys)}</p>
-      <p class="sd-ex"><b>${esc(t.exLabel || '생활 속 예')}</b>${esc(t.example)}</p>${t.guess ? guessBox(t) : ''}
+      <p class="sd-ex"><b>${esc(t.exLabel || '생활 속 예')}</b>${esc(t.example)}</p>${t.guess ? guessBox(t, open) : ''}
     </div>`;
+const termCards = (l, D) => l.terms.map((t, i) => termCard(t, D, `오늘 용어 ${i + 1}/${l.terms.length}`, true)).join('');
+const termsFold = (l, D) => `<details class="sd-fold"><summary>개념 다시 보기</summary>${termCards(l, D)}</details>`;
+/* 노트 틀. 차례에 note가 없으면(과학·사회) '용어 | 내 말로 뜻 한 줄'.
+   국어는 lessons.json의 note로 정한다: hint 안내 문장, cols 칸 이름, rows 줄(빈 글자 = 빈칸), wide 표 아래 넓은 칸 */
+const noteFrame = (u, l, D, date) => {
+  const n = l.note || {}, cols = n.cols || ['용어', '내 말로 뜻 한 줄'], rows = n.rows || l.terms.map(t => [t.term, '']);
+  const row = (cells, c) => `<div class="nb-row ${n.cols ? (cols.length === 3 ? 'c3' : 'even') : ''} ${c}">${cells.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  return `<div class="nb">
+      <div class="nb-h"><span>[${date}]</span> ${esc(unitLabel(u))} · ${l.no}/${SJ().sched.sessionsPerUnit} ${esc(l.title)}</div>
+      ${row(cols, 'nb-th')}${rows.map(r => row(r, '')).join('')}
+      ${(n.wide || ['그림 또는 생활 속 예 하나']).map(x => `<div class="nb-wide">${esc(x)}</div>`).join('')}
+      <div class="nb-wide">생각 질문: <span class="muted">문제를 풀고 나서 적어요</span><br>내 생각:</div>
+    </div>`;
+};
 // 국어: 뜻을 먼저 짐작하고 '뜻 확인하기'를 눌러야 뜻과 그림이 나옴
-const guessBox = t => `
+const guessBox = (t, open) => `
       <div class="sd-guess"><p class="sd-ask">${esc(t.guess.ask)}</p>
-        <button class="btn blue" data-guess>짐작했어요 · 뜻 확인하기</button>
-        <div class="sd-ans" hidden>${sciFig(t.fig)}<p><b class="kw">${esc(t.guess.word)}</b> ${esc(t.guess.answer)}</p></div></div>`;
+        ${open ? '' : '<button class="btn blue" data-guess>짐작했어요 · 뜻 확인하기</button>'}
+        <div class="sd-ans"${open ? '' : ' hidden'}>${sciFig(t.fig)}<p><b class="kw">${esc(t.guess.word)}</b> ${esc(t.guess.answer)}</p></div></div>`;
 // 국어: 읽기 글(차례 맨 앞 한 장, 문제에서는 접었다 펴기)
 const passageText = g => `<h3 class="sd-term">${esc(g.title)}</h3><p class="sd-read">${g.text.map(esc).join(' ')}</p>`;
 const passageFold = g => `<details class="sd-fold"><summary>글 다시 보기</summary>${passageText(g)}</details>`;
@@ -1125,7 +1174,33 @@ function startSciDay(u, no) {
   stopPlay();
   const D = SJ().D[u.id], wrap = sciIsWrap(no), l = wrap ? null : D.L.lessons[no - 1], box = $('#sdb');
   const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => clearTimeout(p.tm) };
-  const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
+  /* 단계 표시: 끝낸 단계만 눌러 다시 본다. 하던 화면(#sdb)은 지우지 않고 가려 두어, 돌아오면 풀던 문제까지 그대로다. 기록은 바꾸지 않는다. */
+  const look = $('#sdLook'), chips = [...document.querySelectorAll('.sd-steps button')];
+  let cur = 0, lookAt = -1, lookY = 0;
+  const drawSteps = () => chips.forEach((s, k) => {
+    s.className = (k < cur ? 'past' : k === cur ? 'on' : '') + (k === lookAt ? ' look' : '');
+    s.disabled = !(k < cur || (k === cur && lookAt >= 0));
+    if (k < cur) s.setAttribute('aria-label', `${s.textContent} 다시 보기`); else s.removeAttribute('aria-label');
+  });
+  const setStep = i => { cur = i; drawSteps(); };
+  const endLook = () => { lookAt = -1; look.hidden = true; look.innerHTML = ''; box.hidden = false; drawSteps(); window.scrollTo(0, lookY); };
+  chips.forEach((s, k) => { s.onclick = () => {
+    if (k === cur || k === lookAt) { endLook(); return; }
+    if (lookAt < 0) lookY = window.scrollY;
+    lookAt = k;
+    look.innerHTML = `<div class="sd-lookbar"><span>끝낸 단계 다시 보기</span><button class="btn small" data-back>하던 자리로</button></div>${lookHtml(k)}<div class="sd-foot"><button class="btn" data-back>하던 자리로 돌아가기</button></div>`;
+    look.querySelectorAll('[data-back]').forEach(b => { b.onclick = endLook; });
+    look.hidden = false; box.hidden = true; drawSteps(); window.scrollTo(0, 0);
+  }; });
+  const lookCard = (tag, body) => `<div class="card sd-card"><div class="row sd-top"><span class="sd-tag">${tag}</span></div>${body}</div>`;
+  const lookQ = (q, i) => lookCard(`${wrap ? '단원 문제' : '확인 문제'} ${i + 1}/${qs.length}`, `<p class="sd-q">${esc(q.prompt).replace('___', '<span class="blank">?</span>')}</p>
+    <p class="sd-res ok">정답 ${q.type === 'match' ? q.pairs.map(x => `${esc(x.left)} → ${esc(x.right)}`).join('<br>') : q.type === 'ox' ? (q.answer ? 'O' : 'X') : `${NUM[q.answer - 1]} ${esc(q.choices[q.answer - 1])}`}</p><p class="sd-exp">${esc(q.explain)}</p>`);
+  const lookHtml = k => {
+    const date = fmtMD(parseYmd(p.date));
+    if (k === 2) return qs.map(lookQ).join('');
+    if (wrap) return k === 0 ? reflectCard() : k === 1 ? mapFrame(date) : closingCard();
+    return k === 0 ? `${l.passage ? lookCard('읽기 글', passageText(l.passage)) : ''}${termCards(l, D)}` : k === 1 ? noteFrame(u, l, D, date) : thinkCard();
+  };
   // 확인 문제 고르기(기획 7장): ① 오답 노트(오래된 것부터) ② 오늘 차례.
   //   개념 차례: 오답 노트 최대 2문제 + 그 차례 문제. 단원 마무리: 이 단원 오답 먼저 채우고 나머지는 단원 문제로, 모두 5문제.
   //   오답 노트 문제는 이미 끝낸 차례에서 나온 것이라 안 배운 내용은 나오지 않는다.
@@ -1175,14 +1250,9 @@ function startSciDay(u, no) {
   // 2. 노트 틀: 매일 같은 모양, 빈칸 그대로
   function note() {
     setStep(1);
-    box.innerHTML = `<div class="sd-lead">화면을 보고 노트에 옮겨 써요. ${esc(D.L.noteHint)}.</div>
-    <div class="nb">
-      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · ${no}/${SJ().sched.sessionsPerUnit} ${esc(l.title)}</div>
-      <div class="nb-row nb-th"><span>용어</span><span>내 말로 뜻 한 줄</span></div>
-      ${l.terms.map(t => `<div class="nb-row"><span>${esc(t.term)}</span><span></span></div>`).join('')}
-      <div class="nb-wide">그림 또는 생활 속 예 하나</div>
-      <div class="nb-wide">생각 질문: <span class="muted">문제를 풀고 나서 적어요</span><br>내 생각:</div>
-    </div>
+    box.innerHTML = `<div class="sd-lead">${l.note ? esc(l.note.hint) : `화면을 보고 노트에 옮겨 써요. ${esc(D.L.noteHint)}.`}</div>
+    ${termsFold(l, D)}${l.passage ? passageFold(l.passage) : ''}
+    ${noteFrame(u, l, D, dateField())}
     ${no === 1 ? '<p class="muted sd-note">새 단원이니 노트 새 쪽에서 시작해요.</p>' : ''}${foot()}`;
     bindDate();
     const nb = $('#sdNext'); nb.textContent = '노트에 옮겨 썼어요'; nb.onclick = () => quiz(0);
@@ -1202,52 +1272,54 @@ function startSciDay(u, no) {
   /* 단원 마무리(4번째 날): 새 개념 대신 단원 전체 돌아보기 */
   const unitTerms = () => [...new Set(D.L.lessons.flatMap(x => x.terms.map(t => t.term)))];
   // 1. 돌아보기: 생각이 바뀐 것
-  function reflect() {
-    setStep(0);
-    const txt = D.W.changed;
-    box.innerHTML = `<div class="card sd-card">
+  const reflectCard = () => `<div class="card sd-card">
       <div class="row sd-top"><span class="sd-tag">단원 돌아보기</span></div>
       <p class="sd-small">이번 단원에서 배운 용어</p>
       <div class="chips sd-chips">${unitTerms().map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       <p class="sd-small" style="margin-top:14px">노트 새 쪽 맨 위에 적어요</p>
-      <p class="sd-q">${esc(txt).replace(/___/g, '<span class="blank wide"></span>')}</p>
+      <p class="sd-q">${esc(D.W.changed).replace(/___/g, '<span class="blank wide"></span>')}</p>
       <p class="sd-ex">이 단원을 배우기 전에 ${esc(D.W.topic || u.name)}에 대해 생각했던 것과, 지금 생각을 비교해 보아요.</p>
-    </div>${foot()}`;
-    nextBtn('다 적었어요', txt, mapping);
+    </div>`;
+  function reflect() {
+    setStep(0);
+    box.innerHTML = reflectCard() + foot();
+    nextBtn('다 적었어요', D.W.changed, mapping);
   }
   // 2. 개념 연결 그림: 용어를 노트 한 쪽에 놓고 선으로 잇기
+  const mapFrame = date => `<div class="sd-lead">${esc(D.W.map.hint)}</div>
+    <div class="nb nb-map">
+      <div class="nb-h"><span>[${date}]</span> ${esc(unitLabel(u))} · 단원 마무리</div>
+      <div class="map-words">${D.W.map.terms.map((t, i) => `<span style="--r:${(i % 3) - 1}">${esc(t)}</span>`).join('')}</div>
+      ${D.W.map.example ? `<div class="map-ex"><b>예</b> ${esc(D.W.map.example[0])} <i>— ${esc(D.W.map.example[1])} →</i> ${esc(D.W.map.example[2])}</div>` : ''}
+    </div>`;
   function mapping() {
     setStep(1);
-    const terms = D.W.map.terms;
-    box.innerHTML = `<div class="sd-lead">${esc(D.W.map.hint)}</div>
-    <div class="nb nb-map">
-      <div class="nb-h"><span>[${dateField()}]</span> ${esc(unitLabel(u))} · 단원 마무리</div>
-      <div class="map-words">${terms.map((t, i) => `<span style="--r:${(i % 3) - 1}">${esc(t)}</span>`).join('')}</div>
-      ${D.W.map.example ? `<div class="map-ex"><b>예</b> ${esc(D.W.map.example[0])} <i>— ${esc(D.W.map.example[1])} →</i> ${esc(D.W.map.example[2])}</div>` : ''}
-    </div>${foot()}`;
+    box.innerHTML = mapFrame(dateField()) + foot();
     bindDate();
-    nextBtn('연결 그림 다 그렸어요', D.W.map.hint + terms.join(''), () => quiz(0));
+    nextBtn('연결 그림 다 그렸어요', D.W.map.hint + D.W.map.terms.join(''), () => quiz(0));
   }
   // 4. 마무리: 공부한 날짜 → 노트 다 썼어요
-  function closing() {
-    setStep(3);
-    box.innerHTML = `<div class="card sd-card">
+  const closingCard = () => `<div class="card sd-card">
       <div class="row sd-top"><span class="sd-tag">단원 마무리</span></div>
       <p class="sd-q">노트에 '생각이 바뀐 것'과 '개념 연결 그림'을 다 썼나요?</p>
       <p class="sd-ex">다 썼으면 공부한 날짜를 확인하고 눌러요.</p>
-    </div>
+    </div>`;
+  function closing() {
+    setStep(3);
+    box.innerHTML = `${closingCard()}
     <label class="card sd-dayrow"><span>공부한 날짜</span>${dateField()}</label>${foot()}`;
     bindDate();
     const nb = $('#sdNext'); nb.textContent = '노트 다 썼어요'; nb.onclick = finish;
   }
   // 4. 생각 질문: 노트 맨 아래에 내 생각, 채점 없음
-  function think() {
-    setStep(3);
-    box.innerHTML = `<div class="card sd-card">
+  const thinkCard = () => `<div class="card sd-card">
       <div class="row sd-top"><span class="sd-tag">생각 질문 · ${esc(l.think.kind)}</span></div>
       <p class="sd-q">${esc(l.think.text)}</p>
       <p class="sd-ex">노트 맨 아래 '내 생각:'에 내 말로 적어요. 정답은 없어요.</p>
-    </div>
+    </div>`;
+  function think() {
+    setStep(3);
+    box.innerHTML = `${thinkCard()}
     <label class="card sd-dayrow"><span>공부한 날짜</span>${dateField()}</label>${foot()}`;
     bindDate();
     nextBtn('노트 다 썼어요', l.think.text, finish);
@@ -2778,6 +2850,6 @@ document.addEventListener('click', e => {
   SFX.play('tap');
 }, true);
 if (QS.get('from') === 'doovely' && !location.hash) history.replaceState(null, '', '#kids');
-load().then(render).catch(err => { view.innerHTML = `<p style="padding:40px 0">데이터를 불러오지 못했어요: ${esc(err.message)}</p>`; });
+boot();
 }
 </script>
