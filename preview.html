@@ -474,6 +474,14 @@ a.rm-lv{color:var(--ink)}
 .rq-clue i{font-style:normal;font-weight:700;font-size:clamp(14px,4vw,18px);color:#1b1f3b;background:#ffe9a8;border-radius:999px;padding:3px 12px}
 @media(max-height:480px){.rq{top:8px;padding:6px 14px}.rq b{font-size:20px}.rq:not(.fb) span{display:none}.rq-bar{margin-top:6px}.rq-clue{display:inline-flex;margin:0 10px 0 0;vertical-align:middle}.rq-clue+b{display:inline}.rq-pic img,.rq-pic svg{height:44px}}
 .rwrong .rq-pic{float:none;display:inline-block;margin:0 4px 0 0;vertical-align:middle}.rwrong .rq-pic img,.rwrong .rq-pic svg{height:28px;border-radius:4px}.rwrong i{font-style:normal;color:var(--sub)}
+.fam-card{padding:18px 16px;text-align:center;max-width:620px;margin:0 auto}.fam-head{max-width:620px;margin:0 auto 8px}.fam-head b{color:var(--accent)}
+.fam-who{justify-content:center;margin:8px 0 14px}.fam-who .chip{font:600 17px var(--f);min-height:44px;padding:8px 18px;cursor:pointer}
+.fam-how,.fam-hints{text-align:left;padding-left:24px;margin:0 0 16px;line-height:1.6}.fam-hints{font-size:18px;font-weight:600}
+.fam-pass img{width:130px}.fam-turn{margin:0;color:var(--accent);font-weight:700;font-size:18px}
+.fam-in{width:100%;box-sizing:border-box;font:600 22px var(--f);text-align:center;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.fam-ans{margin:10px 0;font-size:18px}.fam-ans b{color:var(--accent);font-size:24px;margin-left:6px}
+.fam-list{display:grid;gap:8px;margin:0 0 10px}.fam-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font:16px var(--f);color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+.fam-row b{font-size:18px;overflow-wrap:anywhere}.fam-row.ok{border-color:var(--green)}.fam-row i{font-style:normal;color:var(--green);white-space:nowrap}.fam-row svg{width:16px;height:16px;vertical-align:-2px}
 .rq-bar{clear:both;height:6px;margin-top:10px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
 .rq-bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(1)}
 .rq-bar i.low{background:#ff7a6b}
@@ -783,6 +791,7 @@ async function load() {
   for (const id of SCRIPTED) SCRIPTS[id] = await get(`${D}ch01/scripts/${id}.json`);
   MG = await get(D + 'ch01/minigame.json');
   BOSS = await get(D + 'ch01/boss.json');
+  FAM = await get(D + 'ch01/family.json');
   RUNNER = await get(D + 'ch01/runner.json');
   SCHED = await get(D + 'ch01/schedule.json');
   await loadSci(get);
@@ -1575,6 +1584,8 @@ function map() {
         <div class="t"><span class="num">${bossAccess().locked ? SVGI.lock : SVGI.star}</span><div><h3>${esc(BOSS.title)}</h3><span class="muted">장 끝 보스전 · ${st.bossBest ? `최고 ${st.bossBest}/${BOSS.waves}` : '1장 이야기 전체에서 출제'}</span></div></div></a>
       ${SCHED.reviews.map((R, i) => { const no = i + 1, lock = reviewAccess(no).locked, fin = !TEST_ALL && st.parts[`review:${no}`], art = SCENE_ART[R.scenes[0]] || {}; return `<a class="card stop ${fin ? 'done' : ''} ${lock ? 'locked' : ''} ${!TEST_ALL && !lock && !fin ? 'today' : ''}" href="#review-${no}"><div class="pic" style="background-image:url(${bg(art.bg)})"><img src="${img('char_guide_haechi_thinking')}" alt=""></div><span class="new">${fin ? '완료' : lock ? `${SCHED.weeks.length}주차` : TEST_ALL ? '복습' : '오늘'}</span>
         <div class="t"><span class="num">${fin ? SVGI.check : lock ? SVGI.lock : SVGI.book}</span><div><h3>${esc(R.title)}</h3><span class="muted">총복습 ${no}/${SCHED.reviews.length} · ${esc(R.scenes.map(id => SCRIPTS[id].title).join(', '))}</span></div></div></a>`; }).join('')}
+      <a class="card stop ${famPool().length ? '' : 'locked'}" href="#family"><div class="pic" style="background-image:url(${bg('bg_ch01_cover')})"><img src="${img('char_guide_haechi_proud')}" alt=""></div><span class="new">가족</span>
+        <div class="t"><span class="num">${SVGI.people}</span><div><h3>가족 퀴즈</h3><span class="muted">기기 한 대로 돌아가며 답 쓰고 한꺼번에 공개</span></div></div></a>
       ${GAME_ON ? `<a class="card stop" href="#game"><div class="pic" style="background-image:url(${bg('bg_ch01_cover')})"><img src="${img('char_guide_haechi')}" alt=""></div><span class="new">놀이</span>
         <div class="t"><span class="num">${SVGI.run}</span><div><h3>${esc(MG.title)}</h3><span class="muted">이야기 조각을 일어난 순서대로 받기 · 남은 판 ${Math.max(0, st.done.length - (st.plays || 0))}</span></div></div></a>` : ''}</div>
     ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 하루 몫 바로 열기</b>${story.scenes.map(s => `<span>${esc(SCRIPTS[s.id] ? SCRIPTS[s.id].title : s.title)} <a href="#scene-${s.id.toLowerCase()}~1">첫째 날</a> <a href="#scene-${s.id.toLowerCase()}~2">둘째 날</a></span>`).join('')}</div>` : ''}
@@ -2980,6 +2991,106 @@ function startReview(no) {
   show();
 }
 
+/* ───────── 가족 퀴즈(기기 한 대) ─────────
+   기기를 돌려 가며 한 사람씩 답을 쓴다 → 쓴 답은 가려짐 → 모두 쓰면 한꺼번에 공개. 맞고 틀림은 앱이 먼저 정하고, 눌러서 바꿀 수 있다(어른 판정).
+   배운 장면의 문제만(기본 5 + 연상 1 + 달인 1, 안 나온 것부터). 점수는 가족이 함께 모은 합계만 보여 주고 순위는 없다.
+   이름·답은 저장하지 않는다. 기록은 st.family = { plays:[{d,score,right,n}], used:{문제 id: 날} }뿐 */
+const FAM_WHO = ['첫째', '둘째', '셋째', '엄마', '아빠'], FAM_SEC = 60;
+let FAM; // 문제 14개(family.json)
+const famPool = () => { const known = runKnown(); return FAM.filter(q => TEST_ALL || q.facts.every(f => known.has(f))); };
+const famNorm = s => String(s).replace(/[\s.,·'"“”‘’!?()~-]/g, '').toLowerCase();
+const famOk = (q, a) => !!a && q.accept && q.accept.some(x => famNorm(x) === famNorm(a));
+function famPick() {
+  const used = (st.family && st.family.used) || {}, pool = famPool();
+  const some = (stage, n) => pool.filter(q => q.stage === stage).map(q => [used[q.id] ? 1 : 0, Math.random(), q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, n).map(x => x[2]);
+  const chain = some('chain', 1), same = q => chain.some(c => c.answer === q.answer); // 연상 문제와 답이 같은 기본 문제는 뺌
+  return [...some('basic', 6).filter(q => !same(q)).slice(0, 5), ...chain, ...some('master', 1)];
+}
+function familyView() {
+  return `<section class="fam"><h2 class="pg-title title-font">가족 퀴즈</h2><div id="fam"></div></section>`;
+}
+function startFamily() {
+  stopPlay();
+  const box = $('#fam'), qs = famPick(), g = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0 };
+  g.stop = () => clearInterval(g.tm);
+  let who = [], qi = 0, score = 0, right = 0, ans = [], lvl = 0; // ans[i] = { text, lvl(몇 번째 힌트에서 썼나) }
+  const html = s => { clearInterval(g.tm); box.innerHTML = s; window.scrollTo(0, 0); };
+  const head = q => `<div class="row fam-head"><span class="muted">${q.stage === 'basic' ? '기본 문제' : q.stage === 'chain' ? '연상 문제' : '한국사 달인 도전'} · ${qi + 1}/${qs.length}</span><span class="spacer"></span><b>가족 점수 ${score}</b></div>`;
+  const ask = q => q.stage === 'chain' ? `<ol class="fam-hints">${q.hints.slice(0, lvl + 1).map(h => `<li>${esc(h)}</li>`).join('')}</ol><h2 class="prompt">나는 누구, 무엇일까요?</h2>` : `<h2 class="prompt">${esc(q.prompt)}</h2>`;
+  function setup() {
+    html(`<div class="card fam-card"><p style="margin:0 0 4px">함께할 사람을 골라요</p><div class="chips fam-who">${FAM_WHO.map((n, i) => `<button class="chip" data-p="${i}" aria-pressed="false">${n}</button>`).join('')}</div>
+      <ol class="fam-how"><li>문제를 다 같이 읽어요.</li><li>기기를 돌려 가며 한 사람씩 답을 써요. 다른 사람은 보지 않기!</li><li>모두 쓰면 답을 한꺼번에 공개해요.</li></ol>
+      <button class="btn" id="fgo" disabled>시작</button><p class="muted small-note" style="margin-bottom:0">문제 ${qs.length}개 · 배운 이야기에서만 나와요</p></div>`);
+    box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); $('#fgo').disabled = !box.querySelector('[aria-pressed=true]'); });
+    $('#fgo').onclick = () => { who = [...box.querySelectorAll('[aria-pressed=true]')].map(b => FAM_WHO[+b.dataset.p]); question(); };
+  }
+  function question() { ans = who.map(() => null); lvl = 0; if (qs[qi].stage === 'master') together(); else intro(); }
+  function intro() {
+    const q = qs[qi], left = who.map((_, i) => i).filter(i => !ans[i]);
+    html(`${head(q)}<div class="card fam-card">${ask(q)}${q.stage === 'chain' ? `<p class="muted">지금 맞히면 ${q.points[lvl]}점. 모르면 다음 힌트를 기다려요.</p>` : ''}<button class="btn" id="fnext">답 쓰러 가기</button></div>`);
+    $('#fnext').onclick = () => pass(left);
+  }
+  function pass(left) {
+    if (!left.length) { after(); return; }
+    const i = left[0];
+    html(`${head(qs[qi])}<div class="card fam-card fam-pass"><img src="${img('char_guide_haechi')}" alt=""><h2 class="prompt">${who[i]} 차례</h2><p class="muted">${who[i]}에게 기기를 건네요. 다른 사람은 보지 않기!</p><button class="btn" id="fnext">${who[i]}, 받았어요</button></div>`);
+    $('#fnext').onclick = () => write(i, left.slice(1));
+  }
+  function write(i, rest) {
+    const q = qs[qi]; let t = FAM_SEC;
+    html(`${head(q)}<div class="card fam-card"><p class="fam-turn">${who[i]}</p>${ask(q)}<form id="ff" autocomplete="off"><input id="fa" class="fam-in" type="text" name="a${qi}-${i}-${lvl}" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="답 쓰기" aria-label="답 쓰기">
+      <div class="rq-bar" style="margin:10px 0"><i id="fbar"></i></div><p class="muted" id="fsec" style="margin:0 0 10px">${t}초</p>
+      <div class="row" style="justify-content:center"><button class="btn" type="submit">다 썼어요</button><button class="btn white" type="button" id="fskip">${q.stage === 'chain' && lvl < 2 ? '다음 힌트 기다리기' : '잘 모르겠어요'}</button></div></form></div>`);
+    let gone = false;
+    const done = skip => { if (gone) return; gone = true; const v = $('#fa').value.trim(); $('#fa').blur(); if (v && !skip) ans[i] = { text: v, lvl }; pass(rest); };
+    $('#ff').onsubmit = e => { e.preventDefault(); if ($('#fa').value.trim()) done(); else $('#fa').focus(); };
+    $('#fskip').onclick = () => done(true);
+    $('#fa').focus({ preventScroll: true });
+    const end = Date.now() + t * 1000;
+    g.tm = setInterval(() => { t = Math.max(0, (end - Date.now()) / 1000); $('#fbar').style.transform = `scaleX(${t / FAM_SEC})`; $('#fsec').textContent = Math.ceil(t) + '초'; if (!t) done(); }, 200); // 시간이 끝나면 쓴 데까지
+  }
+  function after() { // 모두 한 번씩 돌았을 때
+    const q = qs[qi];
+    if (q.stage === 'chain' && lvl < 2 && ans.some(a => !a)) { lvl++; intro(); return; }
+    html(`${head(q)}<div class="card fam-card fam-pass"><img src="${img('char_guide_haechi_surprised')}" alt=""><h2 class="prompt">모두 답을 썼어요!</h2><p class="muted">기기를 가운데에 놓고 다 같이 봐요.</p><button class="btn" id="fnext">하나, 둘, 셋! 공개</button></div>`);
+    $('#fnext').onclick = reveal;
+  }
+  const pts = (q, a) => q.stage === 'chain' ? q.points[a.lvl] : q.points;
+  function reveal() {
+    const q = qs[qi], ok = ans.map(a => !!a && famOk(q, a.text));
+    SFX.play('clear');
+    const draw = () => {
+      const sum = ans.reduce((s, a, i) => s + (ok[i] ? pts(q, a) : 0), 0);
+      html(`${head(q)}<div class="card fam-card"><p class="muted" style="margin:0">${q.stage === 'chain' ? esc(q.hints[2]) : esc(q.prompt)}</p><p class="fam-ans">정답 <b>${esc(q.answer)}</b></p>
+        <div class="fam-list">${ans.map((a, i) => `<button class="fam-row ${ok[i] ? 'ok' : ''}" data-j="${i}" ${a ? '' : 'disabled'} aria-pressed="${ok[i]}"><span>${who[i]}</span><b>${a ? esc(a.text) : '쉬어 가기'}</b><i>${ok[i] ? `${SVGI.check} ${pts(q, a)}점` : ''}</i></button>`).join('')}</div>
+        <p class="muted small-note">비슷한 답은 어른이 정해요. 답을 누르면 '맞음'이 바뀌어요.${q.judgeNote ? `<br>도움말: ${esc(q.judgeNote)}` : ''}</p>
+        <button class="btn" id="fnext">${sum ? `${sum}점 모으고 ` : ''}${qi + 1 < qs.length ? '다음 문제' : '마치기'}</button></div>`);
+      box.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { ok[+b.dataset.j] = !ok[+b.dataset.j]; draw(); });
+      $('#fnext').onclick = () => { score += sum; if (sum) right++; next(); };
+    };
+    draw();
+  }
+  function together() { // 달인 도전: 가족이 의논해서 함께
+    const q = qs[qi];
+    html(`${head(q)}<div class="card fam-card">${ask(q)}<p class="muted">가족이 함께 의논해서 종이에 쓰거나 말해 봐요. 맞히면 ${q.points}점!</p><button class="btn" id="fnext">답 공개</button></div>`);
+    $('#fnext').onclick = () => {
+      SFX.play('clear');
+      html(`${head(q)}<div class="card fam-card"><p class="muted" style="margin:0">${esc(q.prompt)}</p><p class="fam-ans">정답</p><p style="margin:0 0 10px">${esc(q.answer)}</p>${q.judgeNote ? `<p class="muted small-note">도움말: ${esc(q.judgeNote)}</p>` : ''}<div class="row" style="justify-content:center"><button class="btn" id="fyes">맞혔어요</button><button class="btn white" id="fno">아쉬워요</button></div></div>`);
+      $('#fyes').onclick = () => { score += q.points; right++; next(); }; $('#fno').onclick = next;
+    };
+  }
+  function next() {
+    if (!NO_SAVE) { ((st.family ??= {}).used ??= {})[qs[qi].id] = today(); save(); }
+    qi++; if (qi < qs.length) { question(); return; }
+    if (!NO_SAVE) { (st.family.plays ??= []).push({ d: today(), score, right, n: qs.length }); if (st.family.plays.length > 30) st.family.plays.shift(); save(); }
+    SFX.play('clear');
+    html(`<div class="card fam-card fam-pass"><img src="${img('char_guide_haechi_proud')}" alt=""><h2 class="prompt">가족이 함께 ${score}점!</h2><p class="muted">${qs.length}문제 중 ${right}문제에서 점수를 모았어요. 수고했어요!</p><div class="row" style="justify-content:center"><button class="btn white" id="fagain">한 번 더</button><a class="btn" href="#home">홈으로</a></div></div>`);
+    $('#fagain').onclick = () => render();
+  }
+  if (!qs.length) html('<div class="card lockcard"><h3>아직 낼 문제가 없어요</h3><p>이야기를 하나 끝내면 그 이야기에서 문제가 나와요.</p><a class="btn" href="#map">1장 지도</a></div>');
+  else setup();
+}
+
 /* ───────── 시험형 문제 ───────── */
 function quiz(id) {
   const q = questions.find(x => x.id.toLowerCase() === id);
@@ -3045,6 +3156,7 @@ function render() {
     html = a.locked ? lockedView(a.locked) : quiz(h.slice(5));
   }
   else if (/^review-\d+$/.test(h) && SCHED.reviews[+h.slice(7) - 1]) { const no = +h.slice(7), a = reviewAccess(no); tab = 'map'; if (a.locked) html = lockedView(a.locked); else { html = reviewView(no); after = () => startReview(no); } }
+  else if (h === 'family') { html = familyView(); tab = 'map'; after = startFamily; }
   else if (h === 'map') { html = map(); tab = 'map'; }
   else if (h === 'dex') { html = dex(); tab = 'dex'; }
   else if (h === 'kids') { html = kids(); tab = 'kids'; }
