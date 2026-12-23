@@ -82,6 +82,9 @@
           "fig": "fig-snackbag",
           "facts": [
             "A07"
+          ],
+          "keys": [
+            "부피가 커져요"
           ]
         }
       ],

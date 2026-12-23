@@ -474,6 +474,7 @@ for (const SUBDIR of ['science', 'social']) {
         if (!nonEmpty(t.fig)) err(tw, '그림 id(fig) 없음');
         checkFactRefs(tw, t.facts, facts);
         for (const id of t.facts ?? []) if (!firstLesson.has(id)) firstLesson.set(id, l.no);
+        if (t.keys !== undefined && (!Array.isArray(t.keys) || !t.keys.length || t.keys.some((k) => !nonEmpty(k) || !t.explain.includes(k)))) err(tw, '직접 정한 핵심어(keys)가 설명에 없음');
         // 핵심어 노란 표시: 설명에 근거 사실의 핵심어가 하나 이상 들어 있어야 함
         if (nonEmpty(t.explain) && !(t.facts ?? []).some((id) => (facts.get(id)?.keys ?? []).some((k) => t.explain.includes(k)))) err(tw, '설명에 노란 표시될 핵심어가 없음(근거 사실 keys 중 하나를 설명에 넣기)');
       }

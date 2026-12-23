@@ -3826,5 +3826,35 @@
     "url": "https://www.visang.com/upload/contents/171ecoho/html/data/%EA%B3%BC%ED%95%99/3%ED%95%99%EB%85%84/%EC%9A%94%EC%A0%90PDF/3-2%EB%8B%A8%EC%9B%90.pdf",
     "checkedAt": "2026-12-22",
     "note": "자석과 물체는 떨어져 있어도 서로 끌어당기는 힘이 작용 / 자석과 클립 사이에 종이, 유리판, 플라스틱판을 넣어도 … 서로 끌어당깁니다 / 냉장고 문에 있는 자석"
+  },
+  {
+    "id": "S-seoul-siheung30",
+    "institution": "seoul",
+    "institutionName": "서울신문",
+    "site": "서울신문",
+    "title": "[시흥시승격 30주년-상] 인구 9만명에서 47만명으로 성장 (2019-01-01)",
+    "url": "https://m.go.seoul.co.kr/news/2019/01/01/20190101500033",
+    "checkedAt": "2026-12-23",
+    "note": "1990년대 초 시화간척지 위에 건설된 시화공단과 배후도시로 들어선 정왕동 계획도시는 일거에 13만명 인구를 시흥시내로 유입시켰다"
+  },
+  {
+    "id": "S-kyeonggi-daesong",
+    "institution": "kyeonggi",
+    "institutionName": "경기일보",
+    "site": "경기일보",
+    "title": "[현장 그곳&] 안산시 대송단지 여전히 불법 만연 (2021-11-24)",
+    "url": "https://kyeonggi.com/article/202111241180074",
+    "checkedAt": "2026-12-23",
+    "note": "대송단지 간척농지개발 사업 / 안산시 대부동 일대 300만㎡에서 39개 영농법인이 임시 사용 허가를 받아 농사를 하고 있다"
+  },
+  {
+    "id": "S-kwater-sihwa1",
+    "institution": "kwater",
+    "institutionName": "한국수자원공사",
+    "site": "한국수자원공사",
+    "title": "시화지구소개: 시화1단계",
+    "url": "https://www.kwater.or.kr/website/sihwanet/sub02_03.do",
+    "checkedAt": "2026-12-23",
+    "note": "1986. 12. 시화공단 조성공사 착수 / 주거와 생산이 함께하는 자족신도시 / 시화신도시 현재입주인구 14만명"
   }
 ]
