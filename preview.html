@@ -2083,7 +2083,7 @@ const RUN = {
   depth: [0.84, 0.92, 1],      // 위 줄일수록 조금 작게(멀리)
   heroX: 0.22,
   gateFirst: 4, gateEvery: 7,  // 시대의 문: 4초에 처음, 7초마다(게임 시간)
-  slowMo: 0.16,                // 문제가 떠 있는 동안 빠르기
+  slowMo: 0.16,                // 문제가 떠 있는 동안 빠르기(레벨에 slowMo가 있으면 그 값: 1레벨은 읽을 시간 30% 더)
   askAt: 0.78,                 // 문이 해치 앞 화면 폭 78%까지 오면 문제를 띄움
   boost: 1.2, rushEvery: 3, rushTime: 4,
 };
@@ -2211,7 +2211,7 @@ function startRun(stage, lv) {
   const heroImg = new Image(); heroImg.src = img('char_guide_haechi');
   const hitImg = new Image(); hitImg.src = img('char_guide_haechi_surprised');
   const proudImg = new Image(); proudImg.src = img('char_guide_haechi_proud');
-  const LVL = RUNNER.run.levels[lv - 1], NG = RUNNER.run.gates;
+  const LVL = RUNNER.run.levels[lv - 1], NG = RUNNER.run.gates, slowMo = LVL.slowMo ?? RUN.slowMo;
   let ERAS = [RUN.eras.findIndex(e => e[2] === stage.id)]; // 이 판에서 달릴 시대(시간 여행은 여러 개)
   const eras = RUN.eras.map(([n, name], i) => { const im = new Image(); if (ERAS.includes(i)) im.src = bg(n); return { im, name }; });
   const g = play = {
@@ -2523,7 +2523,7 @@ function startRun(stage, lv) {
 
   function update(dt) {
     // 슬로 모션: 문제가 떠 있는 동안 게임 시간 전체(시계 포함)가 느려진다
-    g.ts += ((asking() ? RUN.slowMo : 1) - g.ts) * Math.min(1, dt * 8);
+    g.ts += ((asking() ? slowMo : 1) - g.ts) * Math.min(1, dt * 8);
     const gdt = dt * g.ts;
     g.t += gdt;
     // 마지막 문을 지나고 해설까지 보인 뒤 조금 더 달리고 도착
@@ -2616,7 +2616,7 @@ function startRun(stage, lv) {
     const segT = RUN.time / ERAS.length, into = g.t - g.seg * segT;
     if (g.state === 'run' && g.seg > 0 && into < 0.8) { drawBg(ERAS[g.seg - 1], 1); drawBg(g.era, into / 0.8); } else drawBg(g.era, 1);
     // 배경은 늘 조금 어둡게(문·글자가 묻히지 않게), 슬로 모션 동안 더 어둡게 + 화면 가장자리 어둡게
-    const dim = Math.max(0, Math.min(1, (1 - g.ts) / (1 - RUN.slowMo)));
+    const dim = Math.max(0, Math.min(1, (1 - g.ts) / (1 - slowMo)));
     ctx.fillStyle = `rgba(13,19,48,${0.28 + 0.42 * dim})`; ctx.fillRect(0, 0, W, H);
     if (dim > 0.01) { ctx.globalAlpha = dim; ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     // 길: 세 줄마다 흙길 색 반투명 띠(해치가 있는 줄은 조금 더 밝게), 줄 경계에 흐르는 점선
