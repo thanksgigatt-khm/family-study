@@ -390,6 +390,9 @@ for (const subj of subjectsDoc?.subjects ?? []) {
         }
         if (!nonEmpty(g.explain)) err(w, '해설(explain) 없음');
         checkFactRefs(w, g.facts, facts); sceneCheck(w, g.facts);
+        const G = (runner.stages ?? []).find((s) => s.id === g.stage);
+        if (!G) err(w, `없는 시대(stage) ${g.stage}`);
+        else if (G.core.length && !G.core.includes(g.facts?.[0])) err(w, `facts 맨 앞(${g.facts?.[0]})은 ${G.short}의 핵심 사실이어야 함(마스터 계산)`);
         counts.runner = (counts.runner ?? 0) + 1;
       }
       checkUnique(`${dir}/runner odd`, (runner.odd ?? []).map((o) => o.id), 'id');
@@ -397,8 +400,38 @@ for (const subj of subjectsDoc?.subjects ?? []) {
         const w = `${dir}/runner ${o.id}`;
         if (!nonEmpty(o.name) || !nonEmpty(o.line) || !nonEmpty(o.icon)) err(w, '이름(name)·해치 한 줄(line)·모양(icon) 필요');
         if (!Array.isArray(o.eras) || o.eras.length === 0 || o.eras.some((e) => !ERAS.has(e))) err(w, `나오는 구간(eras)은 ${[...ERAS].join('·')} 중에서`);
-        checkFactRefs(w, o.facts, facts); sceneCheck(w, o.facts);
+        if (o.modern === true) { if (o.facts?.length) err(w, '오늘날 물건(modern)은 facts를 비움'); } // 역사 내용을 말하지 않는 오늘날 물건
+        else { checkFactRefs(w, o.facts, facts); sceneCheck(w, o.facts); }
       }
+      // 시대별 스테이지(16장): 첫 장면의 첫째 날 몫만 끝내도 5문제·모든 핵심 사실이 나와야 하고,
+      // 문제에 쓰는 사실은 그 장면의 첫째 날에 꼭 지나가는 대사(탐험 첫말·대화·퀘스트)에 있어야 함
+      const R = runner.run ?? {}, stages = runner.stages ?? [];
+      if (!(R.pass > 0 && R.pass <= R.gates) || R.levels?.length !== 3) err(`${dir}/runner run`, 'gates ≥ pass > 0, levels 3개');
+      const day1 = {};
+      for (const s of story?.scenes ?? []) {
+        const sc = readJson(path.join(dir, 'scripts', `${s.id}.json`), {}), got = new Set();
+        const walk = (o) => { if (o && typeof o === 'object') { if (Array.isArray(o.facts) && o.text) o.facts.forEach((x) => got.add(x)); if (!('reply' in o)) Object.values(o).forEach(walk); } };
+        walk([sc.explore?.intro, sc.dialogue, sc.quest]);
+        day1[s.id] = { facts: s.facts, got };
+      }
+      const table = [];
+      stages.forEach((S, i) => {
+        const w = `${dir}/runner stages.${S.id}`, all = (runner.gates ?? []).filter((g) => g.stage === S.id);
+        if (S.ready) {
+          const seen = [...stages.slice(0, i).flatMap((x) => x.scenes), S.scenes[0]], known = new Set(seen.flatMap((id) => day1[id]?.facts ?? []));
+          const first = all.filter((g) => g.facts.every((id) => known.has(id)));
+          if (first.length < R.gates * 2) err(w, `열리는 날 낼 수 있는 문제 ${first.length}개(${R.gates * 2}개 이상)`);
+          for (const id of S.core) {
+            if (S.scenes.length === 1 && first.filter((g) => g.facts[0] === id).length < 2) err(w, `${id}: 열리는 날 문제가 2개보다 적음`);
+            if (!S.scenes.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없음`);
+          }
+          for (const id of new Set(first.flatMap((g) => g.facts))) if (!seen.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없는데 문제에 나옴`);
+          if (!(runner.odd ?? []).some((o) => o.eras.includes(S.id) && (o.facts ?? []).every((id) => known.has(id)))) err(w, '열리는 날 나올 시간 혼란 물건이 없음');
+          if (!S.obstacles?.length || !S.note?.length) err(w, '장애물(obstacles)·노트(note) 필요');
+          table.push(`${S.short} ${all.length}(열리는 날 ${first.length})`);
+        } else table.push(`${S.short} ${all.length}(준비 중)`);
+      });
+      if (table.length) counts.stageTable = table.join(' · ');
     }
 
     // 영상
@@ -579,6 +612,7 @@ for (const SUBDIR of ['science', 'social', 'korean']) {
 
 // ── 결과 ──────────────────────────────────────────────
 console.log(`사실 ${counts.facts} · 시험형 ${counts.questions} · 가족 퀴즈 ${counts.family} · 영상 ${counts.videos} · 대본 ${counts.scripts ?? 0} · 러너 문 ${counts.runner ?? 0} · 출처 ${sources.size}`);
+if (counts.stageTable) console.log(`러너 시대별 문제: ${counts.stageTable}`);
 if (warnings.length) {
   console.log(`\n경고 ${warnings.length}개${STRICT ? '' : ' (배포 전에는 --strict로 오류 처리)'}`);
   for (const m of warnings) console.log('  ! ' + m);
