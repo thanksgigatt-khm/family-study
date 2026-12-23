@@ -732,6 +732,7 @@ function sci() {
   const pl = sciPlan(), N = SJ().sched.sessionsPerUnit;
   const last = Object.values(SR().done).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
   const l = pl.state === 'open' && { title: sciTitle(pl.unit, pl.no) };
+  const tr = SJ().R.find(termReady);
   return `
   <section>
     <p class="kids-lead"><a class="back" href="#kids">${SVGI.left}</a>셋째 · ${SJ().name} <span class="muted">${esc(SJ().lead)}</span></p>
@@ -741,9 +742,9 @@ function sci() {
       <p class="muted" style="margin:4px 0 0">한 단원은 ${N}번(개념 ${N - 1}번 + 단원 마무리). 한 차례를 끝내면 다음 차례가 열려요.</p>
       <p class="muted" style="margin:2px 0 0">한 번에 15~20분: 앱에서 개념 → 노트에 정리 → 확인 문제 → 생각 질문</p>
     </div>
-    ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#${CS}-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
+    ${tr ? `<a class="big-btn primary sd-go" href="#${CS}-term~${tr.id}">${SVGI.flag}<div><b>다음 차례</b><span>${esc(termLabel(tr))} · ${termDay(tr)}일째</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>` : ''}
+    ${pl.state === 'open' ? `<a class="big-btn ${tr ? '' : 'primary'} sd-go" href="#${CS}-day">${SVGI.flag}<div><b>${tr ? '단원 이어서 하기' : '다음 차례'}</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last && !tr ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
       : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
-    ${SJ().R.filter(R => termOpen(R) && termDay(R)).map(R => `<a class="big-btn sd-go" href="#${CS}-term~${R.id}">${SVGI.star}<div><b>${esc(termLabel(R))}</b><span>${termDay(R)}일째 · 10문제</span></div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`).join('')}
     ${TEST_ALL ? `<div class="card testlinks">${SJ().R.map(R => `<b>테스트: ${esc(termLabel(R))}</b><span><a href="#${CS}-term~${R.id}~1">1일째</a> <a href="#${CS}-term~${R.id}~2">2일째</a></span>`).join('')}<b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SJ().units.filter(u => SJ().D[u.id]).map(u => [...SJ().D[u.id].L.lessons.map(x => `<a href="#${CS}-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SJ().D[u.id].W ? `<a href="#${CS}-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SJ().units.filter(u => SJ().D[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
     <ol class="sci-weeks">${sciUnits().map((u, i) => {
       const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
@@ -1215,7 +1216,7 @@ function startSciDay(u, no) {
       <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
       <p class="muted">${wrap ? '단원 문제' : '확인 문제'} ${qs.length - wrongN}/${qs.length}${fixedN ? ` · 오답 노트에서 ${fixedN}문제를 뺐어요` : ''}${wrongN ? ' · 헷갈린 문제는 다음 차례에 다시 나와요' : ''}</p>
       ${wrap ? `<p>${esc(unitLabel(u))} 단원을 다 마쳤어요</p>` : ''}
-      ${wrap ? SJ().R.filter(R => R.units.includes(u.id) && termOpen(R) && termDay(R)).map(R => `<p><a class="chip on" href="#${CS}-term~${R.id}">${esc(termLabel(R))}가 열렸어요${SVGI.right}</a></p>`).join('') : ''}
+      ${wrap ? SJ().R.filter(R => R.units.includes(u.id) && termReady(R)).map(R => `<p><a class="chip on" href="#${CS}-term~${R.id}">${esc(termLabel(R))}가 열렸어요${SVGI.right}</a></p>`).join('') : ''}
       <p class="motto">Slow and steady wins the race.</p>
       ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
     </div>
@@ -1231,6 +1232,8 @@ function startSciDay(u, no) {
 const TERM_PER = 10, TERM_ALL = 20;
 const termLabel = R => `${R.grade}-${R.term} ${SJ().name} ${R.name}`;
 const termOpen = R => TEST_ALL || R.units.every(id => sciDoneN({ id }) >= SJ().sched.sessionsPerUnit);
+// 아이 기록으로 그 학기 단원을 다 끝냈고 총정리가 남았을 때: 노란 '다음 차례'가 총정리를 가리킨다
+const termReady = R => termDay(R) && R.units.every(id => sciDoneN({ id }) >= SJ().sched.sessionsPerUnit);
 const termDay = R => [1, 2].find(d => !SR().done[`${R.id}:${d}`]) || 0; // 다음에 할 날, 다 했으면 0
 function termRow(R) {
   const open = termOpen(R), d = termDay(R), tag = open ? 'a' : 'div';
@@ -1255,6 +1258,15 @@ function termPlan(R) {
   for (let i = 0; fresh.length < n(); i++) for (const id of R.units) if (pick[id][i]) fresh.push(pick[id][i].id);
   return all[R.id] = { ids: [...old, ...fresh], pos: {}, miss: {} };
 }
+// 2일째 문제: 1일째에 틀린 문제를 맨 앞에 최대 3개. 모두 10문제가 되게 뒤쪽 문제를 그만큼 뺀다(꼭 낼 문제는 남김)
+function termIds(R, T, day) {
+  if (day === 1) return T.ids.slice(0, TERM_PER);
+  if (T.day2 && T.pos[2]) return T.day2; // 풀기 시작했으면 그대로
+  const again = T.ids.slice(0, TERM_PER).filter(id => T.miss[id]).slice(0, 3), rest = T.ids.slice(TERM_PER);
+  const must = new Set(R.questions.filter(q => q.must).map(q => q.id));
+  for (let n = again.length, i = rest.length - 1; n && i >= 0; i--) if (!must.has(rest[i])) { rest.splice(i, 1); n--; }
+  return T.day2 = [...again, ...rest];
+}
 const TERM_STEPS = { 1: ['문제', '돌아보기'], 2: ['문제', '돌아보기', '노트'] };
 function termView(R, day) {
   return `
@@ -1268,7 +1280,7 @@ function startTerm(R, day) {
   stopPlay();
   const T = termPlan(R), AQ = sciAllQ(), box = $('#sdb'), fin = () => !!SR().done[`${R.id}:${day}`];
   const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => {} };
-  const ids = T.ids.slice((day - 1) * TERM_PER, day * TERM_PER);
+  const ids = termIds(R, T, day);
   const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
   const { dateField, bindDate } = dayPicker(box, p);
   const btn = (label, fn) => { const nb = $('#sdNext'); nb.textContent = label; nb.onclick = fn; };
