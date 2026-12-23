@@ -751,7 +751,7 @@ async function getData(p) {
   for (let n = 0; ; n++) {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
     try {
-      const r = await fetch(p, { signal: ac.signal, cache: n ? 'reload' : 'default' }); // 다시 받을 때는 저장된 오류 답을 쓰지 않음
+      const r = await fetch(p, { signal: ac.signal, cache: n ? 'reload' : 'no-cache' }); // 배포 뒤 옛 자료가 섞이지 않게 바뀌었는지 늘 확인(안 바뀌었으면 저장된 것). 다시 받을 때는 새로
       if (!r.ok) throw new Error('서버 답 ' + r.status);
       return LOADED[p] = await r.json();
     } catch (e) {
