@@ -288,11 +288,11 @@ html.on-boss .tabs{display:none}
 .bboard .army{bottom:31%;width:56%;z-index:2}
 .bboard .arrows{bottom:42%}
 .bboard .banner2{top:47%;transform:translate(-50%,-50%);font-size:clamp(20px,5.5vw,30px);box-shadow:0 4px 0 var(--out)}
-.btitle{position:absolute;left:4%;right:4%;top:46%;transform:translateY(-50%);text-align:center;z-index:5;font:clamp(34px,10vw,58px)/1.15 var(--f-title);color:#fff;text-shadow:0 3px 0 var(--out),0 0 22px rgba(0,0,0,.65);pointer-events:none;animation:titleIn .5s ease-out}
-.btitle.joy{color:var(--accent)}
+.btitle{position:absolute;left:4%;right:4%;bottom:55%;text-align:center;z-index:5;font:clamp(34px,10vw,58px)/1.15 var(--f-title);color:#fff;text-shadow:0 3px 0 var(--out),0 0 22px rgba(0,0,0,.65);pointer-events:none;animation:titleIn .5s ease-out}
+.btitle.held{color:var(--accent)}
 .btitle.dim{color:#cfd6ff;font-size:clamp(28px,8vw,44px)}
 .btitle.fall{color:#ffd9a0;letter-spacing:.04em}
-@keyframes titleIn{from{opacity:0;transform:translateY(-35%) scale(.92)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(15%) scale(.92)}to{opacity:1;transform:none}}
 .bq{position:absolute;left:8px;right:8px;top:8px;z-index:6;background:rgba(13,19,48,.84);border:1px solid var(--line);border-radius:14px;padding:9px 12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .bmeta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);margin-bottom:2px}
 .bmeta b{color:var(--accent);font-weight:700}
@@ -2905,7 +2905,7 @@ function startBoss() {
   function endWaves() {
     army.style.transition = 'none'; setArmy(115, 'retreat');
     face('proud'); SFX.play('clear');
-    title(b.held === BOSS.waves ? `${BOSS.waves}번 모두 막아 냈다!` : `${BOSS.waves}번 중 ${b.held}번 막아 냈다!`, 'joy');
+    title(b.held === BOSS.waves ? `${BOSS.waves}번 모두 막아 냈다!` : `${BOSS.waves}번 중 ${b.held}번 막아 냈다!`, 'held');
     say(BOSS.hold, scene2);
   }
   function scene2() {
