@@ -638,9 +638,9 @@ const fmtMD = d => `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목�
 const today = () => ymd(now());
 function weekNo(d = now()) { const k = Math.round((dayStart(d) - parseYmd(SCHED.start)) / 864e5); return k < 0 ? -1 : Math.floor(k / 7); }
 const isStudyDay = (d = now()) => SCHED.studyDays.some(k => DAYN[k] === d.getDay());
-// 하루 몫 목록(순서대로): 장면마다 첫째 날·둘째 날, 마지막에 보스전
+// 하루 몫 목록(순서대로): 장면마다 첫째 날·둘째 날, 마지막 주에 보스전과 총복습
 function portions() {
-  return SCHED.weeks.flatMap((w, wi) => w.flatMap(x => x === 'boss' ? [{ id: 'boss', kind: 'boss', week: wi }]
+  return SCHED.weeks.flatMap((w, wi) => w.flatMap(x => x === 'boss' ? [{ id: 'boss', kind: 'boss', week: wi }] : x.startsWith('review:') ? [{ id: x, kind: 'review', no: +x.slice(7), week: wi }]
     : [1, 2].map(part => ({ id: `${x}:${part}`, kind: 'scene', scene: x, part, week: wi }))));
 }
 const missionDoneToday = () => Object.values(st.parts).includes(today());
@@ -660,6 +660,7 @@ function plan() {
 }
 function portionLabel(p) {
   if (p.kind === 'boss') return { title: BOSS.title, sub: '장 끝 보스전' };
+  if (p.kind === 'review') return { title: SCHED.reviews[p.no - 1].title, sub: `총복습 ${p.no}/${SCHED.reviews.length}` };
   const first = story.scenes[0].id === p.scene;
   return { title: SCRIPTS[p.scene] ? SCRIPTS[p.scene].title : p.scene, sub: p.part === 1 ? (first ? '첫째 날 · 탐험·대화·퀘스트' : '첫째 날 · 되짚기 → 탐험·대화·퀘스트') : '둘째 날 · 되짚기 → 다시 맞추기·시험 문제' };
 }
@@ -688,6 +689,14 @@ function bossAccess() {
   if (pl.next && pl.next.kind === 'boss') return { locked: pl.msg };
   return { locked: `장면 ${story.scenes.length}개를 다 끝낸 뒤 ${SCHED.weeks.length}주차에 열려요` };
 }
+// 총복습 n일째: 오늘 몫이면 열리고, 끝낸 것은 언제든 다시
+function reviewAccess(no) {
+  if (TEST_ALL || st.parts[`review:${no}`]) return {};
+  const pl = plan(), id = `review:${no}`;
+  if (pl.state === 'open' && pl.next.id === id) return {};
+  if (pl.next && pl.next.id === id) return { locked: pl.msg || '아직 열리지 않았어요' };
+  return { locked: '총복습은 보스전을 끝낸 뒤 하루에 하나씩 열려요' };
+}
 // 달리기 판 수: 그날 하루 몫을 끝내면 runsAfterMission판(하루 최대 maxRunsPerDay)
 function runsLeft() {
   if (TEST_ALL) return Infinity;
@@ -706,7 +715,7 @@ function runsText() {
 setInterval(() => {
   if (document.hidden || NO_SAVE || !SCHED) return;
   const h = location.hash.slice(1);
-  const k = /^(scene-|quiz-|boss)/.test(h) ? 'study' : /^run-/.test(h) && document.documentElement.classList.contains('running') ? 'run' : null;
+  const k = /^(scene-|quiz-|boss|review-)/.test(h) ? 'study' : /^run-/.test(h) && document.documentElement.classList.contains('running') ? 'run' : null;
   if (!k) return;
   st.time ??= {}; const t = st.time[today()] ??= { study: 0, run: 0 }; t[k] += 5; save();
 }, 5000);
@@ -797,7 +806,7 @@ function todayMission() {
     if (next) return { href: `#scene-${next.id.toLowerCase()}`, title: SCRIPTS[next.id] ? SCRIPTS[next.id].title : next.title, sub: '테스트: 모두 열림' };
     return { href: '#boss', title: BOSS.title, sub: '테스트: 모두 열림' };
   }
-  if (pl.state === 'open') { const L = portionLabel(pl.next); return { href: pl.next.kind === 'boss' ? '#boss' : `#scene-${pl.next.scene.toLowerCase()}`, title: L.title, sub: L.sub }; }
+  if (pl.state === 'open') { const L = portionLabel(pl.next); return { href: pl.next.kind === 'boss' ? '#boss' : pl.next.kind === 'review' ? `#review-${pl.next.no}` : `#scene-${pl.next.scene.toLowerCase()}`, title: L.title, sub: L.sub }; }
   if (pl.state === 'all-done') return { href: '#map', title: '1장을 모두 마쳤어요', sub: '지도에서 다시 볼 수 있어요', done: true };
   if (pl.state === 'done-today') return { href: '#run', title: '오늘 미션 완료', sub: pl.msg, done: true };
   return { href: '#map', title: pl.state === 'rest' ? '오늘은 쉬는 날' : pl.state === 'week-done' ? '이번 주 몫 완료' : '아직 시작 전', sub: pl.msg, done: true, wait: true }; // 날짜를 기다리는 상태: 달력 아이콘
@@ -1564,6 +1573,8 @@ function map() {
     }).join('')}
       <a class="card stop ${bossAccess().locked ? 'locked' : ''}" href="#boss"><div class="pic" style="background-image:url(${bg('bg_ch01_siege')})"><img src="${img('char_ugeo')}" alt=""></div><span class="new">${bossAccess().locked ? `${SCHED.weeks.length}주차` : '보스'}</span>
         <div class="t"><span class="num">${bossAccess().locked ? SVGI.lock : SVGI.star}</span><div><h3>${esc(BOSS.title)}</h3><span class="muted">장 끝 보스전 · ${st.bossBest ? `최고 ${st.bossBest}/${BOSS.waves}` : '1장 이야기 전체에서 출제'}</span></div></div></a>
+      ${SCHED.reviews.map((R, i) => { const no = i + 1, lock = reviewAccess(no).locked, fin = !TEST_ALL && st.parts[`review:${no}`], art = SCENE_ART[R.scenes[0]] || {}; return `<a class="card stop ${fin ? 'done' : ''} ${lock ? 'locked' : ''} ${!TEST_ALL && !lock && !fin ? 'today' : ''}" href="#review-${no}"><div class="pic" style="background-image:url(${bg(art.bg)})"><img src="${img('char_guide_haechi_thinking')}" alt=""></div><span class="new">${fin ? '완료' : lock ? `${SCHED.weeks.length}주차` : TEST_ALL ? '복습' : '오늘'}</span>
+        <div class="t"><span class="num">${fin ? SVGI.check : lock ? SVGI.lock : SVGI.book}</span><div><h3>${esc(R.title)}</h3><span class="muted">총복습 ${no}/${SCHED.reviews.length} · ${esc(R.scenes.map(id => SCRIPTS[id].title).join(', '))}</span></div></div></a>`; }).join('')}
       ${GAME_ON ? `<a class="card stop" href="#game"><div class="pic" style="background-image:url(${bg('bg_ch01_cover')})"><img src="${img('char_guide_haechi')}" alt=""></div><span class="new">놀이</span>
         <div class="t"><span class="num">${SVGI.run}</span><div><h3>${esc(MG.title)}</h3><span class="muted">이야기 조각을 일어난 순서대로 받기 · 남은 판 ${Math.max(0, st.done.length - (st.plays || 0))}</span></div></div></a>` : ''}</div>
     ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 하루 몫 바로 열기</b>${story.scenes.map(s => `<span>${esc(SCRIPTS[s.id] ? SCRIPTS[s.id].title : s.title)} <a href="#scene-${s.id.toLowerCase()}~1">첫째 날</a> <a href="#scene-${s.id.toLowerCase()}~2">둘째 날</a></span>`).join('')}</div>` : ''}
@@ -2772,13 +2783,13 @@ function startRun(stage, lv) {
 
 /* ───────── 장 끝 보스: 왕검성 지키기 ───────── */
 const SOLDIER = '<svg viewBox="0 0 40 64"><path d="M30 2v60" stroke="#5a3b22" stroke-width="3"/><path d="M30 4h-14l4 6-4 6h14z" fill="#3a3f5c" stroke="#1b1f3b" stroke-width="2"/><circle cx="14" cy="24" r="7" fill="#e8c39e" stroke="#1b1f3b" stroke-width="2.5"/><path d="M6 20h16l-2-6H8z" fill="#5d6577" stroke="#1b1f3b" stroke-width="2"/><path d="M5 34h18v18H5z" fill="#6b4a2b" stroke="#1b1f3b" stroke-width="2.5"/><path d="M8 52v10M20 52v10" stroke="#1b1f3b" stroke-width="4" stroke-linecap="round"/><path d="M23 38h7" stroke="#1b1f3b" stroke-width="4" stroke-linecap="round"/></svg>';
-function bossPool() {
-  const pool = [];
-  for (const S of Object.values(SCRIPTS)) for (const r of S.recall) {
+function bossPool(ids) { // ids를 주면 그 장면들의 문제만(총복습)
+  const pool = [], of = ids || Object.keys(SCRIPTS), qids = new Set(story.scenes.filter(s => of.includes(s.id)).flatMap(s => s.questions));
+  for (const S of of.map(id => SCRIPTS[id])) for (const r of S.recall) {
     if (r.kind === 'blank') pool.push({ prompt: r.text.replace('___', '( ? )'), choices: r.choices, answer: r.answer, explain: '', from: S.title });
     else if (r.kind === 'who') pool.push({ prompt: `“${r.quote}” 누가 한 말일까?`, choices: r.choices.map(c => S.cast[c].name), answer: r.answer, explain: r.explain || '', from: S.title });
   }
-  for (const q of questions) pool.push({ prompt: q.prompt, material: q.material && q.material.kind === 'text' ? q.material.text : (q.material ? (q.material.drawn ? q.material.caption : `자료: ${q.material.caption}`) : ''), pic: q.material && q.material.image ? { src: q.material.image, credit: q.material.credit || '' } : null, choices: q.choices, answer: q.answer, explain: q.explain, from: '시험형' });
+  for (const q of questions.filter(q => qids.has(q.id))) pool.push({ prompt: q.prompt, material: q.material && q.material.kind === 'text' ? q.material.text : (q.material ? (q.material.drawn ? q.material.caption : `자료: ${q.material.caption}`) : ''), pic: q.material && q.material.image ? { src: q.material.image, credit: q.material.credit || '' } : null, choices: q.choices, answer: q.answer, explain: q.explain, from: '시험형' });
   return pool;
 }
 /* 왕검성 보스전 (docs/한국사_러너게임_기획.md 15장, 장 끝 보스전 공통 틀)
@@ -2929,6 +2940,46 @@ function startBoss() {
   say(BOSS.intro, wave);
 }
 
+/* ───────── 총복습(4주차 화·목·금) ─────────
+   새 내용 없이 이야기의 '다시 맞추기'와 시험형 문제를 다시 푼다. 하나씩 풀고, 틀린 문제는 끝에 한 번 더. 다 하면 그날 몫 완료 → 달리기가 열림 */
+function reviewView(no) {
+  const R = SCHED.reviews[no - 1];
+  return `<section class="review"><h2 class="pg-title title-font">${esc(R.title)}</h2><p class="muted" style="margin:4px 0 10px">총복습 ${no}/${SCHED.reviews.length} · ${esc(R.scenes.map(id => SCRIPTS[id].title).join(', '))}</p>
+    <div class="prog"><div class="bar"><i id="rvbar" style="width:0%"></i></div><span id="rvn"></span></div><div id="rvbox" style="margin-top:14px"></div></section>`;
+}
+function startReview(no) {
+  stopPlay();
+  const box = $('#rvbox'), all = bossPool(SCHED.reviews[no - 1].scenes), list = [...all.filter(q => q.from !== '시험형'), ...all.filter(q => q.from === '시험형')], N = list.length;
+  let i = 0, right = 0;
+  const show = () => {
+    if (i >= list.length) { finish(); return; }
+    const q = list[i];
+    $('#rvbar').style.width = `${Math.round(i / list.length * 100)}%`; $('#rvn').textContent = `${i + 1}/${list.length}`;
+    const mat = q.pic ? `<figure class="card material photo"><img src="${esc(q.pic.src)}" alt=""><figcaption><span>${esc(q.material)}</span>${q.pic.credit ? `<small>${esc(q.pic.credit)}</small>` : ''}</figcaption></figure>` : q.material ? `<div class="card material">${esc(q.material)}</div>` : '';
+    box.innerHTML = `<p class="muted" style="margin:0 0 6px">${q.again ? '한 번 더 풀어 봐요' : esc(q.from)}</p>${mat}<h2 class="prompt">${esc(q.prompt)}</h2>
+      ${q.choices.map((c, k) => `<button class="choice" data-c="${k + 1}"><span class="n">${NUM[k]}</span><span>${esc(c)}</span></button>`).join('')}<div id="rvres"></div>`;
+    box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const v = +b.dataset.c, ok = v === q.answer;
+      SFX.play(ok ? 'correct' : 'think');
+      if (ok && !q.again) right++;
+      if (!ok && !q.again) list.push({ ...q, again: true });
+      box.querySelectorAll('[data-c]').forEach(x => { x.disabled = true; const n = +x.dataset.c; if (n === q.answer) x.classList.add('right'); else if (n === v) x.classList.add('wrong'); });
+      $('#rvres').innerHTML = `<div class="card result" style="margin-top:6px"><img src="${img(ok ? 'char_guide_haechi_proud' : 'char_guide_haechi_thinking')}" alt=""><div><h3 style="color:${ok ? 'var(--green)' : 'var(--ink)'}">${ok ? '정답이에요!' : `정답은 ${NUM[q.answer - 1]}`}</h3><p style="margin:6px 0 0">${q.explain ? esc(q.explain) : ok ? '' : `${esc(q.choices[q.answer - 1])}${q.again ? '' : ' · 끝에 한 번 더 나와요'}`}</p></div></div>
+        <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="rnext">${i + 1 < list.length ? '다음 문제' : '다 풀었어요'}</button></div>`;
+      const nb = $('#rnext'); nb.onclick = () => { i++; show(); window.scrollTo(0, 0); }; nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest' });
+    });
+  };
+  const finish = () => {
+    const pl = plan(), id = `review:${no}`;
+    if (pl.state === 'open' && pl.next.id === id) markPortion(id);
+    SFX.play('clear'); $('#rvbar').style.width = '100%'; $('#rvn').textContent = '완료';
+    const last = no === SCHED.reviews.length && !TEST_ALL;
+    box.innerHTML = `<div class="card lockcard"><img src="${img('char_guide_haechi_proud')}" alt="" style="width:120px"><h3>${last ? '1장을 모두 마쳤어요!' : '총복습 완료!'}</h3><p>처음에 ${right}/${N}문제를 맞혔어요. ${right < N ? '틀린 문제도 한 번 더 풀었어요.' : '모두 맞혔어요!'}<br>${esc(runsText())}</p>
+      <div class="row" style="justify-content:center">${runsLeft() > 0 ? '<a class="btn" href="#run">달리기</a>' : ''}<a class="btn white" href="#home">홈으로</a></div></div>`;
+  };
+  show();
+}
+
 /* ───────── 시험형 문제 ───────── */
 function quiz(id) {
   const q = questions.find(x => x.id.toLowerCase() === id);
@@ -2993,6 +3044,7 @@ function render() {
     const q = questions.find(x => x.id.toLowerCase() === h.slice(5)), sc = q && story.scenes.find(s => s.questions.includes(q.id)), a = sc ? quizAccess(sc.id) : {};
     html = a.locked ? lockedView(a.locked) : quiz(h.slice(5));
   }
+  else if (/^review-\d+$/.test(h) && SCHED.reviews[+h.slice(7) - 1]) { const no = +h.slice(7), a = reviewAccess(no); tab = 'map'; if (a.locked) html = lockedView(a.locked); else { html = reviewView(no); after = () => startReview(no); } }
   else if (h === 'map') { html = map(); tab = 'map'; }
   else if (h === 'dex') { html = dex(); tab = 'dex'; }
   else if (h === 'kids') { html = kids(); tab = 'kids'; }

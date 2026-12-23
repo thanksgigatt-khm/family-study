@@ -359,8 +359,18 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       if (!Array.isArray(sched.studyDays) || !sched.studyDays.length || sched.studyDays.some((d) => !DAYS.includes(d))) err(w, `studyDays는 ${DAYS.join('·')} 중에서`);
       const listed = (sched.weeks ?? []).flat();
       for (const id of sceneIds) if (listed.filter((x) => x === id).length !== 1) err(w, `장면 ${id}가 weeks에 한 번만 있어야 함`);
-      for (const x of listed) if (x !== 'boss' && !sceneIds.includes(x)) err(w, `weeks에 없는 장면 ${x}`);
-      if (listed.filter((x) => x === 'boss').length !== 1 || listed[listed.length - 1] !== 'boss') err(w, "weeks 맨 끝에 'boss' 한 번");
+      for (const x of listed) if (x !== 'boss' && !/^review:\d+$/.test(x) && !sceneIds.includes(x)) err(w, `weeks에 없는 장면 ${x}`);
+      if (listed.filter((x) => x === 'boss').length !== 1 || sceneIds.some((id) => listed.indexOf(id) > listed.indexOf('boss'))) err(w, "weeks에 'boss' 한 번, 모든 장면 뒤에");
+      // 총복습: weeks의 review:1..N과 reviews가 짝이 맞고, 모든 장면을 한 번씩, 하루 6문제 이상
+      const rv = sched.reviews ?? [], after = listed.slice(listed.indexOf('boss') + 1);
+      if (JSON.stringify(after) !== JSON.stringify(rv.map((_, i) => `review:${i + 1}`))) err(w, 'boss 뒤에는 review:1부터 reviews 개수만큼 차례대로');
+      if (rv.length && JSON.stringify(rv.flatMap((x) => x.scenes)) !== JSON.stringify(sceneIds)) err(w, 'reviews에는 모든 장면이 한 번씩 차례대로');
+      rv.forEach((x, i) => {
+        if (!nonEmpty(x.title)) err(w, `reviews ${i + 1}: 제목(title) 없음`);
+        const n = (x.scenes ?? []).reduce((a, id) => a + readJson(path.join(dir, 'scripts', `${id}.json`), { recall: [] }).recall.filter((r) => r.kind !== 'order').length + ((story?.scenes ?? []).find((s) => s.id === id)?.questions ?? []).length, 0);
+        if (n < 6) err(w, `reviews ${i + 1}: 문제 ${n}개(6개 이상)`);
+      });
+      if ((sched.weeks ?? []).some((a) => a.reduce((n, x) => n + (sceneIds.includes(x) ? 2 : 1), 0) > (sched.studyDays ?? []).length)) err(w, '한 주 몫이 공부 날보다 많음');
       for (const k of ['recap', 'runsAfterMission', 'maxRunsPerDay']) if (!Number.isInteger(sched[k]) || sched[k] < 0) err(w, `${k}는 0 이상 정수`);
       if (sched.runsAfterMission > sched.maxRunsPerDay) err(w, 'runsAfterMission이 maxRunsPerDay보다 큼');
       const r = sched.read ?? {};
