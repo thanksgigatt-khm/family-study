@@ -245,5 +245,20 @@
       "preview": true,
       "standards": []
     }
+  ],
+  "reviews": [
+    {
+      "id": "g4-1-R",
+      "grade": 4,
+      "term": 1,
+      "name": "학기 총정리",
+      "dir": "g4/t1",
+      "units": [
+        "g4-1-1",
+        "g4-1-2",
+        "g4-1-3",
+        "g4-1-4"
+      ]
+    }
   ]
 }

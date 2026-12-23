@@ -168,6 +168,10 @@ section{padding-block:22px}
 .sd-done p{margin:4px 0}
 .sd-done .motto{color:var(--accent);font-weight:700;margin-top:12px}
 .sd-video{text-align:center;font-size:13px;margin-top:14px}.sd-video a{color:var(--sub)}
+.sci-weeks .wk.term svg{width:16px;height:16px;color:var(--accent);display:block}
+.tm-unit{margin-top:10px}
+.tm-h{font-size:17px;margin:18px 0 8px}
+.tm-h~.sd-card{margin-bottom:10px}
 .sci-weeks li.now{border-color:var(--accent)}
 .sci-weeks .wk{color:var(--accent);font-weight:700;font-size:13px}
 .sci-weeks .dt,.sci-weeks .st{color:var(--sub);font-size:12px}
@@ -739,11 +743,12 @@ function sci() {
     </div>
     ${pl.state === 'open' ? `<a class="big-btn primary sd-go" href="#${CS}-day">${SVGI.flag}<div><b>다음 차례</b><span>${esc(unitLabel(pl.unit))} · ${pl.no}/${N} ${l ? esc(l.title) : ''}</span>${last ? `<span>지난번 공부: ${fmtMD(parseYmd(last))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`
       : `<div class="big-btn done wait sd-go">${SVGI.calendar}<div><b>다음 차례</b><span>${esc(pl.msg)}</span></div></div>`}
-    ${TEST_ALL ? `<div class="card testlinks"><b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SJ().units.filter(u => SJ().D[u.id]).map(u => [...SJ().D[u.id].L.lessons.map(x => `<a href="#${CS}-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SJ().D[u.id].W ? `<a href="#${CS}-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SJ().units.filter(u => SJ().D[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
+    ${SJ().R.filter(R => termOpen(R) && termDay(R)).map(R => `<a class="big-btn sd-go" href="#${CS}-term~${R.id}">${SVGI.star}<div><b>${esc(termLabel(R))}</b><span>${termDay(R)}일째 · 10문제</span></div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`).join('')}
+    ${TEST_ALL ? `<div class="card testlinks">${SJ().R.map(R => `<b>테스트: ${esc(termLabel(R))}</b><span><a href="#${CS}-term~${R.id}~1">1일째</a> <a href="#${CS}-term~${R.id}~2">2일째</a></span>`).join('')}<b>테스트: 차례 바로 열기(기록 안 함)</b><span>${SJ().units.filter(u => SJ().D[u.id]).map(u => [...SJ().D[u.id].L.lessons.map(x => `<a href="#${CS}-day~${u.id}~${x.no}">${x.no}/${N} ${esc(x.title)}</a>`), SJ().D[u.id].W ? `<a href="#${CS}-day~${u.id}~${N}">${N}/${N} 단원 마무리</a>` : ''].join(' ')).map((s, i, a) => `<em>${esc(unitLabel(SJ().units.filter(u => SJ().D[u.id])[i]))}</em> ${s}`).join('<br>')}</span></div>` : ''}
     <ol class="sci-weeks">${sciUnits().map((u, i) => {
       const cur = pl.unit && pl.unit.id === u.id, go = cur && pl.state === 'open', d = sciDoneN(u), tag = go ? 'a' : 'div';
       const stt = d >= N ? '완료' : go ? `${d}/${N} 열기${SVGI.right}` : d ? `${d}/${N}` : SJ().D[u.id] ? '' : '준비 중';
-      return `<li class="${cur ? 'now' : ''} ${d >= N ? 'fin' : ''}"><${tag} class="wrow"${go ? ` href="#${CS}-day"` : ''}><span class="wk">${i + 1}</span><b>${u.grade}-${u.term} ${u.no}. ${esc(u.name)}</b><span class="st">${stt}</span></${tag}></li>`; }).join('')}</ol>
+      return `<li class="${cur ? 'now' : ''} ${d >= N ? 'fin' : ''}"><${tag} class="wrow"${go ? ` href="#${CS}-day"` : ''}><span class="wk">${i + 1}</span><b>${u.grade}-${u.term} ${u.no}. ${esc(u.name)}</b><span class="st">${stt}</span></${tag}></li>${SJ().R.filter(R => R.units[R.units.length - 1] === u.id).map(termRow).join('')}`; }).join('')}</ol>
   </section>`;
 }
 /* ───────── 자기주도 과학: 하루 흐름 (docs/과학_자기주도_기획.md 4~7장, 11장 2단계) ─────────
@@ -755,7 +760,9 @@ function sci() {
 // 과목마다 SUBJ[k].D: 단원 id → { unit, F, L, Q, W }
 async function loadSci(get) {
   for (const s of Object.values(SUBJ)) {
-  s.units = (await get(`data/${s.dir}/units.json`)).units;
+  const doc = await get(`data/${s.dir}/units.json`);
+  s.units = doc.units;
+  s.R = await Promise.all((doc.reviews || []).map(async r => ({ ...r, ...await get(`data/${s.dir}/${r.dir}/review.json`) }))); // 학기 총정리
   s.sched = await get(`data/${s.dir}/g4/schedule.json`);
   for (const u of s.units.filter(x => x.status === 'ready')) {
     const b = `data/${s.dir}/${u.dir}/`;
@@ -771,7 +778,7 @@ const sciIsWrap = no => no === SJ().sched.sessionsPerUnit;
 const sciHasTurn = (u, no) => !!SJ().D[u.id] && (sciIsWrap(no) ? !!SJ().D[u.id].W : !!SJ().D[u.id].L.lessons[no - 1]);
 const sciTitle = (u, no) => sciIsWrap(no) ? '단원 마무리' : SJ().D[u.id].L.lessons[no - 1].title;
 // 모든 단원의 문제(id → { q, unit })
-function sciAllQ() { const m = {}; for (const id in SJ().D) { for (const q of SJ().D[id].Q) m[q.id] = { q, unit: id }; for (const q of (SJ().D[id].W && SJ().D[id].W.questions) || []) m[q.id] = { q, unit: id }; } return m; }
+function sciAllQ() { const m = {}; for (const id in SJ().D) { for (const q of SJ().D[id].Q) m[q.id] = { q, unit: id }; for (const q of (SJ().D[id].W && SJ().D[id].W.questions) || []) m[q.id] = { q, unit: id }; } for (const R of SJ().R) for (const q of R.questions) m[q.id] = { q, unit: q.unit }; return m; }
 function sciPlan() {
   const N = SJ().sched.sessionsPerUnit;
   for (const u of sciUnits()) {
@@ -1016,6 +1023,63 @@ function sciDayView(u, no) {
     <div id="sdb"></div>
   </section>`;
 }
+// 용어 한 장(개념 차례와 단원 다시 보기에서 같이 씀)
+const termCard = (t, D, tag) => `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">${tag}</span></div>
+      <h3 class="sd-term">${esc(t.term)}</h3>
+      ${sciFig(t.fig)}
+      <p class="sd-explain">${markKeys(t.explain, t.facts, D.F, t.keys)}</p>
+      <p class="sd-ex"><b>생활 속 예</b>${esc(t.example)}</p>
+    </div>`;
+// 공부한 날짜 칸: 기본값 오늘, 오늘 이후는 못 고름
+function dayPicker(box, p) {
+  const maxDay = isoDay(now());
+  p.date = maxDay;
+  const dateField = () => `<span class="sd-datebox"><span class="sd-date-show">${fmtMD(parseYmd(p.date))}</span><input type="date" class="sd-date" value="${p.date}" max="${maxDay}" aria-label="공부한 날짜 고르기"></span>`;
+  const bindDate = () => box.querySelectorAll('.sd-date').forEach(inp => { inp.onclick = () => { try { inp.showPicker(); } catch {} }; inp.onchange = () => {
+    if (!inp.value || inp.value > maxDay) inp.value = p.date; // 오늘 이후는 못 고름
+    p.date = inp.value;
+    box.querySelectorAll('.sd-date-show').forEach(sh => { sh.textContent = fmtMD(parseYmd(p.date)); });
+  }; });
+  return { dateField, bindDate };
+}
+// 문제 한 장: 채점과 해설. 기록은 onAnswer(맞음?)에서
+function askQ(box, q, { top, again, onAnswer, next }) {
+  const prompt = q.type === 'blank' ? esc(q.prompt).replace('___', '<span class="blank">?</span>') : esc(q.prompt);
+  let body = '';
+  if (q.type === 'ox') body = `<div class="ox">${[[true, 'O'], [false, 'X']].map(([v, s]) => `<button class="opt" data-a="${v}"><b>${s}</b></button>`).join('')}</div>`;
+  else if (q.type === 'match') {
+    const rights = [...q.pairs.map(x => x.right)].reverse();
+    body = `<p class="muted sd-note">왼쪽을 누르고, 짝이 되는 오른쪽을 눌러요.</p><div class="mt">${q.pairs.map((x, k) => `<button class="opt" data-l="${k}">${esc(x.left)}</button><button class="opt" data-r="${esc(rights[k])}">${esc(rights[k])}</button>`).join('')}</div>`;
+  } else body = q.choices.map((c, k) => `<button class="opt" data-a="${k + 1}"><span class="jua">${NUM[k]}</span><span>${esc(c)}</span></button>`).join('');
+  box.innerHTML = `<div class="card sd-card">${top}<p class="sd-q">${prompt}</p>${body}<div id="sdRes"></div></div><div class="sd-foot"><button class="btn" id="sdNext"></button></div>`;
+  const nb = $('#sdNext'); nb.textContent = '다음'; nb.hidden = true;
+  const done = ok => {
+    onAnswer(ok);
+    save(); SFX.play(ok ? 'correct' : 'think');
+    box.querySelectorAll('[data-a],[data-l],[data-r]').forEach(b => b.disabled = true);
+    const right = q.type === 'ox' ? (q.answer ? 'O' : 'X') : q.type === 'match' ? '' : `${NUM[q.answer - 1]} ${q.choices[q.answer - 1]}`;
+    $('#sdRes').innerHTML = `<p class="sd-res ${ok ? 'ok' : 'no'}">${ok ? (again ? '맞았어요 · 오답 노트에서 뺐어요' : '맞았어요') : `다시 생각해 보자${right ? ` · 정답 ${esc(right)}` : ''}`}</p><p class="sd-exp">${esc(q.explain)}</p>`;
+    const bl = box.querySelector('.blank'); if (bl && q.choices) { bl.textContent = q.choices[q.answer - 1]; bl.classList.add('filled'); }
+    nb.hidden = false; nb.onclick = next; nb.focus({ preventScroll: true });
+  };
+  if (q.type === 'match') {
+    let pick = null, miss = false, left = q.pairs.length;
+    box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-l]').forEach(x => x.classList.remove('sel')); pick = b; b.classList.add('sel'); });
+    box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+      if (!pick) return;
+      const pair = q.pairs[+pick.dataset.l];
+      if (pair.right === b.dataset.r) { pick.classList.replace('sel', 'right'); b.classList.add('right'); pick.disabled = b.disabled = true; pick = null; SFX.play('pop'); if (--left === 0) done(!miss); }
+      else { miss = true; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); SFX.play('think'); }
+    });
+  } else box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const v = b.dataset.a, ok = q.type === 'ox' ? String(q.answer) === v : +v === q.answer;
+    b.classList.add(ok ? 'right' : 'tried');
+    if (!ok) { const r = box.querySelector(`[data-a="${q.type === 'ox' ? String(q.answer) : q.answer}"]`); if (r) r.classList.add('right'); }
+    done(ok);
+  });
+}
+
 function startSciDay(u, no) {
   stopPlay();
   const D = SJ().D[u.id], wrap = sciIsWrap(no), l = wrap ? null : D.L.lessons[no - 1], box = $('#sdb');
@@ -1037,14 +1101,7 @@ function startSciDay(u, no) {
   const isReview = q => !!SR().wrong[q.id] && !p.wrongNow.has(q.id);
   p.wrongNow = new Set(); // 이번에 처음 틀린 문제
   let wrongN = 0, fixedN = 0;
-  const maxDay = isoDay(now());
-  p.date = maxDay;
-  const dateField = () => `<span class="sd-datebox"><span class="sd-date-show">${fmtMD(parseYmd(p.date))}</span><input type="date" class="sd-date" value="${p.date}" max="${maxDay}" aria-label="공부한 날짜 고르기"></span>`;
-  const bindDate = () => box.querySelectorAll('.sd-date').forEach(inp => { inp.onclick = () => { try { inp.showPicker(); } catch {} }; inp.onchange = () => {
-    if (!inp.value || inp.value > maxDay) inp.value = p.date; // 오늘 이후는 못 고름
-    p.date = inp.value;
-    box.querySelectorAll('.sd-date-show').forEach(sh => { sh.textContent = fmtMD(parseYmd(p.date)); });
-  }; });
+  const { dateField, bindDate } = dayPicker(box, p);
   // '다음' 버튼: 처음 보는 글이면 읽을 시간이 지나야 눌림(14장 규칙 그대로)
   function nextBtn(label, text, fn) {
     const rk = hashText(text), wait = st.seen[rk] ? 0 : readWait(text);
@@ -1063,13 +1120,7 @@ function startSciDay(u, no) {
   function concept(i) {
     setStep(0);
     const t = l.terms[i];
-    box.innerHTML = `<div class="card sd-card">
-      <div class="row sd-top"><span class="sd-tag">오늘 용어 ${i + 1}/${l.terms.length}</span></div>
-      <h3 class="sd-term">${esc(t.term)}</h3>
-      ${sciFig(t.fig)}
-      <p class="sd-explain">${markKeys(t.explain, t.facts, D.F, t.keys)}</p>
-      <p class="sd-ex"><b>생활 속 예</b>${esc(t.example)}</p>
-    </div>${foot()}`;
+    box.innerHTML = `${termCard(t, D, `오늘 용어 ${i + 1}/${l.terms.length}`)}${foot()}`;
     nextBtn(i < l.terms.length - 1 ? '다음 용어' : '노트 틀 보기', t.explain + t.example, () => i < l.terms.length - 1 ? concept(i + 1) : note());
   }
   // 2. 노트 틀: 매일 같은 모양, 빈칸 그대로
@@ -1094,40 +1145,10 @@ function startSciDay(u, no) {
     if (!q) { wrap ? closing() : think(); return; }
     const again = isReview(q);
     const top = `<div class="row sd-top"><span class="sd-tag">${wrap ? '단원 문제' : '확인 문제'} ${i + 1}/${qs.length}</span>${again ? '<span class="sd-again">오답 노트 · 다시 풀기</span>' : ''}</div>`;
-    const prompt = q.type === 'blank' ? esc(q.prompt).replace('___', '<span class="blank">?</span>') : esc(q.prompt);
-    let body = '';
-    if (q.type === 'ox') body = `<div class="ox">${[[true, 'O'], [false, 'X']].map(([v, s]) => `<button class="opt" data-a="${v}"><b>${s}</b></button>`).join('')}</div>`;
-    else if (q.type === 'match') {
-      const rights = [...q.pairs.map(x => x.right)].reverse();
-      body = `<p class="muted sd-note">왼쪽을 누르고, 짝이 되는 오른쪽을 눌러요.</p><div class="mt">${q.pairs.map((x, k) => `<button class="opt" data-l="${k}">${esc(x.left)}</button><button class="opt" data-r="${esc(rights[k])}">${esc(rights[k])}</button>`).join('')}</div>`;
-    } else body = q.choices.map((c, k) => `<button class="opt" data-a="${k + 1}"><span class="jua">${NUM[k]}</span><span>${esc(c)}</span></button>`).join('');
-    box.innerHTML = `<div class="card sd-card">${top}<p class="sd-q">${prompt}</p>${body}<div id="sdRes"></div></div>${foot()}`;
-    const nb = $('#sdNext'); nb.textContent = '다음'; nb.hidden = true;
-    const done = ok => {
+    askQ(box, q, { top, again, next: () => quiz(i + 1), onAnswer: ok => {
       if (!ok) { wrongN++; if (!SR().wrong[q.id]) p.wrongNow.add(q.id); SR().wrong[q.id] = p.date; }
       else if (again) { delete SR().wrong[q.id]; (SR().fixed ??= {})[q.id] = p.date; fixedN++; } // 다시 맞히면 오답 노트에서 뺌
-      save(); SFX.play(ok ? 'correct' : 'think');
-      box.querySelectorAll('[data-a],[data-l],[data-r]').forEach(b => b.disabled = true);
-      const right = q.type === 'ox' ? (q.answer ? 'O' : 'X') : q.type === 'match' ? '' : `${NUM[q.answer - 1]} ${q.choices[q.answer - 1]}`;
-      $('#sdRes').innerHTML = `<p class="sd-res ${ok ? 'ok' : 'no'}">${ok ? (again ? '맞았어요 · 오답 노트에서 뺐어요' : '맞았어요') : `다시 생각해 보자${right ? ` · 정답 ${esc(right)}` : ''}`}</p><p class="sd-exp">${esc(q.explain)}</p>`;
-      const bl = box.querySelector('.blank'); if (bl && q.choices) { bl.textContent = q.choices[q.answer - 1]; bl.classList.add('filled'); }
-      nb.hidden = false; nb.onclick = () => quiz(i + 1); nb.focus({ preventScroll: true });
-    };
-    if (q.type === 'match') {
-      let pick = null, miss = false, left = q.pairs.length;
-      box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-l]').forEach(x => x.classList.remove('sel')); pick = b; b.classList.add('sel'); });
-      box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
-        if (!pick) return;
-        const pair = q.pairs[+pick.dataset.l];
-        if (pair.right === b.dataset.r) { pick.classList.replace('sel', 'right'); b.classList.add('right'); pick.disabled = b.disabled = true; pick = null; SFX.play('pop'); if (--left === 0) done(!miss); }
-        else { miss = true; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); SFX.play('think'); }
-      });
-    } else box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
-      const v = b.dataset.a, ok = q.type === 'ox' ? String(q.answer) === v : +v === q.answer;
-      b.classList.add(ok ? 'right' : 'tried');
-      if (!ok) { const r = box.querySelector(`[data-a="${q.type === 'ox' ? String(q.answer) : q.answer}"]`); if (r) r.classList.add('right'); }
-      done(ok);
-    });
+    } });
   }
   /* 단원 마무리(4번째 날): 새 개념 대신 단원 전체 돌아보기 */
   const unitTerms = () => [...new Set(D.L.lessons.flatMap(x => x.terms.map(t => t.term)))];
@@ -1194,6 +1215,7 @@ function startSciDay(u, no) {
       <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
       <p class="muted">${wrap ? '단원 문제' : '확인 문제'} ${qs.length - wrongN}/${qs.length}${fixedN ? ` · 오답 노트에서 ${fixedN}문제를 뺐어요` : ''}${wrongN ? ' · 헷갈린 문제는 다음 차례에 다시 나와요' : ''}</p>
       ${wrap ? `<p>${esc(unitLabel(u))} 단원을 다 마쳤어요</p>` : ''}
+      ${wrap ? SJ().R.filter(R => R.units.includes(u.id) && termOpen(R) && termDay(R)).map(R => `<p><a class="chip on" href="#${CS}-term~${R.id}">${esc(termLabel(R))}가 열렸어요${SVGI.right}</a></p>`).join('') : ''}
       <p class="motto">Slow and steady wins the race.</p>
       ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
     </div>
@@ -1201,6 +1223,125 @@ function startSciDay(u, no) {
     ${l && l.video ? `<p class="sd-video"><a href="${esc(l.video.url)}" target="_blank" rel="noopener">영상으로 더 보기</a></p>` : ''}`;
   }
   if (wrap) reflect(); else concept(0);
+}
+/* ───────── 학기 총정리 (2026-12-23) ─────────
+   그 학기 단원을 모두 끝내면 열린다. 20문제를 10문제씩 이틀: 오답 노트 문제 먼저, 나머지는 단원을 골고루 섞은 새 문제.
+   점수는 보여 주지 않고 '다시 보면 좋은 단원'만 알려 준다. 2일째 끝에 기억에 남는 것 3가지를 노트에 쓴다.
+   기록: SR().done['g4-1-R:1'|':2'] = 공부한 날짜, SR().term['g4-1-R'] = { ids: 문제 20개, pos: 날마다 푼 수, miss: 틀린 문제 } */
+const TERM_PER = 10, TERM_ALL = 20;
+const termLabel = R => `${R.grade}-${R.term} ${SJ().name} ${R.name}`;
+const termOpen = R => TEST_ALL || R.units.every(id => sciDoneN({ id }) >= SJ().sched.sessionsPerUnit);
+const termDay = R => [1, 2].find(d => !SR().done[`${R.id}:${d}`]) || 0; // 다음에 할 날, 다 했으면 0
+function termRow(R) {
+  const open = termOpen(R), d = termDay(R), tag = open ? 'a' : 'div';
+  return `<li class="${open && !d ? 'fin' : ''}"><${tag} class="wrow"${open ? ` href="#${CS}-term~${R.id}"` : ''}><span class="wk term">${SVGI.star}</span><b>${R.grade}-${R.term} ${esc(R.name)}</b><span class="st">${!open ? '단원을 모두 끝내면 열려요' : d ? `${d - 1}/2 열기${SVGI.right}` : '완료'}</span></${tag}></li>`;
+}
+// 낼 문제 20개: 1일째 처음 열 때 한 번 정하고 그대로 쓴다
+function termPlan(R) {
+  const all = SR().term ??= {}, AQ = sciAllQ();
+  if (TEST_ALL && !R.fresh) { R.fresh = true; delete all[R.id]; } // 테스트는 화면을 새로 열 때마다 처음부터
+  if (all[R.id] && all[R.id].ids.every(id => AQ[id])) return all[R.id];
+  const W = SR().wrong, must = R.questions.filter(q => q.must);
+  const old = Object.keys(W).filter(id => AQ[id] && R.units.includes(AQ[id].unit)).sort((a, b) => String(W[a]).localeCompare(String(W[b]))).slice(0, TERM_ALL - must.length);
+  // 새 문제: 가장 적게 뽑힌 단원에서 하나씩(꼭 낼 문제는 먼저)
+  const pick = Object.fromEntries(R.units.map(id => [id, must.filter(q => q.unit === id)]));
+  const n = () => R.units.reduce((k, id) => k + pick[id].length, 0);
+  while (n() < TERM_ALL - old.length) {
+    const left = id => R.questions.filter(q => q.unit === id && !pick[id].includes(q));
+    const id = R.units.filter(x => left(x).length).sort((a, b) => pick[a].length - pick[b].length)[0];
+    pick[id].push(left(id)[0]);
+  }
+  const fresh = []; // 단원이 번갈아 나오게 섞기
+  for (let i = 0; fresh.length < n(); i++) for (const id of R.units) if (pick[id][i]) fresh.push(pick[id][i].id);
+  return all[R.id] = { ids: [...old, ...fresh], pos: {}, miss: {} };
+}
+const TERM_STEPS = { 1: ['문제', '돌아보기'], 2: ['문제', '돌아보기', '노트'] };
+function termView(R, day) {
+  return `
+  <section class="sciday">
+    <div class="sd-head"><a class="back" href="#${CS}" aria-label="${SJ().name} 지도">${SVGI.left}</a><div><b>${esc(termLabel(R))}</b><span>${day}일째 · 모두 이틀</span></div></div>
+    <div class="steps sd-steps">${TERM_STEPS[day].map((t, i) => `<span data-st="${i}">${i + 1}. ${t}</span>`).join('')}</div>
+    <div id="sdb"></div>
+  </section>`;
+}
+function startTerm(R, day) {
+  stopPlay();
+  const T = termPlan(R), AQ = sciAllQ(), box = $('#sdb'), fin = () => !!SR().done[`${R.id}:${day}`];
+  const p = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0, stop: () => {} };
+  const ids = T.ids.slice((day - 1) * TERM_PER, day * TERM_PER);
+  const setStep = i => document.querySelectorAll('.sd-steps span').forEach(s => { const k = +s.dataset.st; s.className = k < i ? 'past' : k === i ? 'on' : ''; });
+  const { dateField, bindDate } = dayPicker(box, p);
+  const btn = (label, fn) => { const nb = $('#sdNext'); nb.textContent = label; nb.onclick = fn; };
+  const foot = '<div class="sd-foot"><button class="btn" id="sdNext"></button></div>';
+  // 1. 문제: 그만두었다가 다시 열면 풀던 곳부터
+  function quiz(i) {
+    if (i >= ids.length) { result(); return; }
+    setStep(0);
+    const { q } = AQ[ids[i]], again = !!SR().wrong[q.id];
+    askQ(box, q, {
+      top: `<div class="row sd-top"><span class="sd-tag">총정리 문제 ${i + 1}/${ids.length}</span>${again ? '<span class="sd-again">오답 노트 · 다시 풀기</span>' : ''}</div>`,
+      again, next: () => quiz(i + 1),
+      onAnswer: ok => {
+        T.pos[day] = i + 1;
+        if (!ok) { T.miss[q.id] = 1; SR().wrong[q.id] = p.date; }
+        else if (again) { delete SR().wrong[q.id]; (SR().fixed ??= {})[q.id] = p.date; }
+      },
+    });
+  }
+  // 2. 돌아보기: 점수 없이 다시 보면 좋은 단원만. 누르면 그 단원 다시 보기로
+  function result() {
+    setStep(1);
+    const miss = (day === 1 ? ids : T.ids).filter(id => T.miss[id]);
+    const us = R.units.map(id => ({ D: SJ().D[id], qs: miss.filter(x => AQ[x].unit === id).map(x => AQ[x].q) })).filter(x => x.qs.length).sort((a, b) => b.qs.length - a.qs.length);
+    const terms = x => [...new Set(x.D.L.lessons.flatMap(l => l.terms).filter(t => x.qs.some(q => q.facts.some(f => t.facts.includes(f)))).map(t => t.term))].slice(0, 2).join(', ');
+    box.innerHTML = `<div class="card sd-card">
+      <div class="row sd-top"><span class="sd-tag">${day === 1 ? '오늘 돌아보기' : '학기 돌아보기'}</span></div>
+      ${us.length ? `<p class="sd-q">다시 보면 좋은 단원</p><p class="sd-ex">누르면 그 단원의 그림과 설명을 다시 볼 수 있어요.</p>` : `<p class="sd-q">헷갈린 단원이 없었어요</p><p class="sd-ex">배운 내용을 잘 기억하고 있어요.</p>`}
+    </div>
+    ${us.map(x => `<a class="big-btn tm-unit" href="#${CS}-unit~${x.D.unit.id}~${R.id}~${day}">${SVGI.book}<div><b>${esc(x.D.unit.name)}</b>${terms(x) ? `<span>${esc(terms(x))}</span>` : ''}</div>${SVGI.right.replace('<svg', '<svg class="go"')}</a>`).join('')}
+    ${day === 1 && !fin() ? `<label class="card sd-dayrow"><span>공부한 날짜</span>${dateField()}</label>` : ''}${foot}`;
+    bindDate();
+    if (fin()) btn(`${SJ().name} 지도`, () => { location.hash = '#' + CS; });
+    else if (day === 1) btn('1일째 마치기', finish);
+    else btn('노트 쓰기', memory);
+  }
+  // 3. 노트: 이번 학기에 가장 기억에 남는 것 3가지
+  function memory() {
+    setStep(2);
+    box.innerHTML = `<div class="sd-lead">마지막이에요. 화면을 보고 노트에 내 말로 써요. 정답은 없어요.</div>
+    <div class="nb">
+      <div class="nb-h"><span>[${dateField()}]</span> ${esc(termLabel(R))}</div>
+      <div class="nb-wide"><b>${esc(R.memory)}</b></div>
+      ${[1, 2, 3].map(n => `<div class="nb-wide">${n}.</div>`).join('')}
+    </div>${foot}`;
+    bindDate();
+    btn('노트 다 썼어요', finish);
+  }
+  function finish() {
+    setStep(3);
+    if (!NO_SAVE) SR().done[`${R.id}:${day}`] = p.date;
+    save(); SFX.play('clear');
+    box.innerHTML = `<div class="card sd-card sd-done">
+      ${SVGI.check}
+      <h3>${day === 1 ? '1일째 완료' : '학기 총정리 완료'}</h3>
+      <p>${esc(termLabel(R))}</p>
+      <p>공부한 날짜 <b>${fmtMD(parseYmd(p.date))}</b></p>
+      <p>${day === 1 ? '나머지 10문제는 다음 날에 이어서 해요' : `${R.grade}-${R.term} ${SJ().name}을 모두 돌아봤어요`.replace('사회을', '사회를')}</p>
+      <p class="motto">Slow and steady wins the race.</p>
+      ${NO_SAVE ? '<p class="muted sd-note">테스트라 기록하지 않아요</p>' : ''}
+    </div>
+    <div class="sd-foot row2"><a class="btn white" href="#home">홈</a><a class="btn" href="#${CS}">${SJ().name} 지도</a></div>`;
+  }
+  quiz(fin() ? ids.length : T.pos[day] || 0);
+}
+// 단원 다시 보기: 끝낸 단원의 용어 카드를 한 화면에(기록 안 함)
+function unitLook(D, back) {
+  return `
+  <section class="sciday">
+    <div class="sd-head"><a class="back" href="${back}" aria-label="돌아가기">${SVGI.left}</a><div><b>${esc(unitLabel(D.unit))}</b><span>단원 다시 보기</span></div></div>
+    ${D.L.lessons.map(l => `<h3 class="tm-h">${l.no}. ${esc(l.title)}</h3>${l.terms.map((t, i) => termCard(t, D, `용어 ${i + 1}/${l.terms.length}`)).join('')}`).join('')}
+    <div class="sd-foot"><a class="btn" href="${back}">돌아가기</a></div>
+  </section>`;
 }
 function sciLockView(msg) {
   return `<section><div class="card lockcard">${SVGI.calendar}<h3>${esc(msg)}</h3><p>${SJ().name} 지도에서 단원 순서를 볼 수 있어요.</p>
@@ -2512,6 +2653,20 @@ function render() {
   else if (h === 'dex') { html = dex(); tab = 'dex'; }
   else if (h === 'kids') { html = kids(); tab = 'kids'; }
   else if (h === 'sci' || h === 'soc') { CS = h; html = sci(); tab = 'kids'; }
+  else if (/^(sci|soc)-term~/.test(h)) {
+    CS = h.slice(0, 3); tab = 'kids';
+    const hp = h.split('~'), R = SJ().R.find(x => x.id === hp[1]);
+    if (!R) html = sci();
+    else if (!termOpen(R)) html = sciLockView(`${R.grade}-${R.term} 단원을 모두 끝내면 열려요`);
+    else { const next = termDay(R), want = +hp[2]; const day = want === 1 || (want === 2 && (TEST_ALL || next !== 1)) ? want : next || 2; html = termView(R, day); after = () => startTerm(R, day); }
+  }
+  else if (/^(sci|soc)-unit~/.test(h)) {
+    CS = h.slice(0, 3); tab = 'kids';
+    const hp = h.split('~'), D = SJ().D[hp[1]];
+    if (!D) html = sci();
+    else if (!TEST_ALL && sciDoneN(D.unit) < SJ().sched.sessionsPerUnit) html = sciLockView('이 단원을 끝내면 다시 볼 수 있어요');
+    else html = unitLook(D, hp[2] ? `#${CS}-term~${hp[2]}~${hp[3]}` : `#${CS}`);
+  }
   else if (/^(sci|soc)-day/.test(h)) {
     CS = h.slice(0, 3);
     tab = 'kids';

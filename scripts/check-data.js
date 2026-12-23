@@ -518,6 +518,37 @@ for (const SUBDIR of ['science', 'social']) {
     }
   }
 
+  // 학기 총정리: 새 문제 20개, 단원마다 고르게, 단원 문제와 같은 문제 금지
+  const plain = (s) => String(s ?? '').replace(/[\s.,?!'"·_]/g, '');
+  const unitQs = [];
+  for (const u of units.filter((x) => x.status === 'ready')) for (const q of [...readJson(`${SUBDIR}/${u.dir}/questions.json`, []), ...(readJson(`${SUBDIR}/${u.dir}/wrapup.json`, {}).questions ?? [])]) unitQs.push(q);
+  for (const r of unitsDoc?.reviews ?? []) {
+    const w = `${SUBDIR}/${r.dir}/review`;
+    const R = readJson(`${SUBDIR}/${r.dir}/review.json`, null);
+    if (!R) { err(w, 'review.json 없음'); continue; }
+    if (R.id !== r.id) err(w, `id가 units.json(${r.id})과 다름`);
+    if (!nonEmpty(R.memory)) err(w, '노트에 쓸 것(memory) 없음');
+    const want = units.filter((u) => u.grade === r.grade && u.term === r.term).map((u) => u.id);
+    if (want.join() !== (r.units ?? []).join()) err(w, `단원 목록은 그 학기 단원 전부여야 함: ${want.join(', ')}`);
+    const RQ = R.questions ?? [];
+    if (RQ.length !== 20) err(w, `새 문제는 20개 (지금 ${RQ.length}개)`);
+    checkUnique(w, [...RQ, ...unitQs].map((q) => q.id), '문제 id');
+    checkUnique(w, RQ.map((q) => plain(q.prompt)), '문제');
+    const n = (r.units ?? []).map((id) => RQ.filter((q) => q.unit === id).length);
+    if (Math.max(...n) - Math.min(...n) > 1) err(w, `단원마다 고르게: ${n.join('·')}`);
+    const FU = new Map((r.units ?? []).map((id) => [id, new Map(readJson(`${SUBDIR}/${units.find((u) => u.id === id)?.dir}/facts.json`, []).map((f) => [f.id, f]))]));
+    for (const q of RQ) {
+      const qw = `${w} ${q.id}`;
+      if (!FU.has(q.unit)) { err(qw, `없는 단원 ${q.unit}`); continue; }
+      if (!BASIC.has(q.type)) err(qw, `기초 개념 유형(${[...BASIC].join('·')})만`);
+      if (!nonEmpty(q.prompt) || !nonEmpty(q.explain)) err(qw, '문제(prompt)·해설(explain) 필요');
+      if (unitQs.some((x) => plain(x.prompt) === plain(q.prompt))) err(qw, '단원 문제와 똑같은 문제');
+      checkFactRefs(qw, q.facts, FU.get(q.unit));
+      checkByType(qw, q);
+      counts.questions++;
+    }
+  }
+
   // 진도
   const sch = readJson(`${SUBDIR}/g4/schedule.json`, null);
   if (sch) {
