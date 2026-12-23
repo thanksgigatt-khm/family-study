@@ -228,6 +228,7 @@ section{padding-block:22px}
 .choice .n{font:700 18px var(--f);flex:0 0 auto;color:var(--sub)}
 .choice.right,.opt.right{background:rgba(63,184,113,.18);border-color:var(--green);color:var(--ink)}
 .choice.wrong,.opt.tried{opacity:.45}
+.choice.mine{border:2px dashed #ffd27a;background:rgba(255,210,122,.12)}.choice .picked{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:700;color:#ffd27a}.choice.right .picked{color:var(--green)}
 .result{padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
 .result img{width:84px}.result h3{font-size:22px}
 /* 탐험 */
@@ -288,10 +289,10 @@ html.on-boss .tabs{display:none}
 .bboard .army{bottom:31%;width:56%;z-index:2}
 .bboard .arrows{bottom:42%}
 .bboard .banner2{top:47%;transform:translate(-50%,-50%);font-size:clamp(20px,5.5vw,30px);box-shadow:0 4px 0 var(--out)}
-.btitle{position:absolute;left:4%;right:4%;bottom:55%;text-align:center;z-index:5;font:clamp(34px,10vw,58px)/1.15 var(--f-title);color:#fff;text-shadow:0 3px 0 var(--out),0 0 22px rgba(0,0,0,.65);pointer-events:none;animation:titleIn .5s ease-out}
-.btitle.held{color:var(--accent)}
-.btitle.dim{color:#cfd6ff;font-size:clamp(28px,8vw,44px)}
-.btitle.fall{color:#ffd9a0;letter-spacing:.04em}
+.btitle{position:absolute;left:0;right:0;bottom:55%;padding:8px 4% 10px;background:linear-gradient(90deg,rgba(8,10,28,.5),rgba(8,10,28,.8) 18%,rgba(8,10,28,.8) 82%,rgba(8,10,28,.5));text-align:center;z-index:5;font:clamp(34px,10vw,58px)/1.15 var(--f-title);color:#fff;text-shadow:0 3px 0 var(--out);pointer-events:none;animation:titleIn .5s ease-out}
+.btitle.held{color:#ffe27a}
+.btitle.dim{color:#fff;font-size:clamp(28px,8vw,44px)}
+.btitle.fall{color:#ffe9c4;letter-spacing:.04em}
 @keyframes titleIn{from{opacity:0;transform:translateY(15%) scale(.92)}to{opacity:1;transform:none}}
 .bq{position:absolute;left:8px;right:8px;top:8px;z-index:6;background:rgba(13,19,48,.84);border:1px solid var(--line);border-radius:14px;padding:9px 12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .bmeta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);margin-bottom:2px}
@@ -479,6 +480,14 @@ a.rm-lv{color:var(--ink)}
 .fam-how,.fam-hints{text-align:left;padding-left:24px;margin:0 0 16px;line-height:1.6}.fam-hints{font-size:18px;font-weight:600}
 .fam-pass img{width:130px}.fam-turn{margin:0;color:var(--accent);font-weight:700;font-size:18px}
 .fam-in{width:100%;box-sizing:border-box;font:600 22px var(--f);text-align:center;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+/* 글자판이 올라와 화면이 낮아지면(famFit) 남은 자리에 문제·답 칸·버튼을 모두 붙잡아 둔다. 문제가 길면 문제만 스크롤 */
+.fam-w.kb{position:fixed;left:0;right:0;z-index:30;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.fam-w.kb .fam-head{display:none}.fam-w.kb .fam-card{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none;padding:6px 12px 8px}
+.fam-w.kb .fam-q{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}.fam-w.kb .prompt{font-size:17px;line-height:1.4;margin:auto 0}
+.fam-w.kb .fam-hints{font-size:15px;line-height:1.4;margin:auto 0 4px}.fam-w.kb .fam-hints+.prompt{font-size:15px;margin:0 0 auto}
+.fam-w.kb .fam-turn{font-size:15px}.fam-w.kb #fsec{position:absolute;right:14px;top:6px;margin:0!important;font-size:15px}.fam-w.kb .rq-bar{margin:6px 0!important}
+.fam-w.kb .fam-in{font-size:18px;padding:7px}.fam-w.kb form .row{flex-wrap:nowrap;gap:8px}.fam-w.kb form .btn{flex:1 1 auto;padding:8px 10px;font-size:15px;min-height:44px;white-space:nowrap}
+.fam-w.kb.low form{display:flex;gap:8px;align-items:center}.fam-w.kb.low .rq-bar{display:none}.fam-w.kb.low .fam-in{flex:1;min-width:0}
 .fam-ans{margin:10px 0;font-size:18px}.fam-ans b{color:var(--accent);font-size:24px;margin-left:6px}
 .fam-list{display:grid;gap:8px;margin:0 0 10px}.fam-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font:16px var(--f);color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
 .fam-row b{font-size:18px;overflow-wrap:anywhere}.fam-row.ok{border-color:var(--green)}.fam-row i{font-style:normal;color:var(--green);white-space:nowrap}.fam-row svg{width:16px;height:16px;vertical-align:-2px}
@@ -2961,7 +2970,7 @@ function reviewView(no) {
 function startReview(no) {
   stopPlay();
   const box = $('#rvbox'), all = bossPool(SCHED.reviews[no - 1].scenes), list = [...all.filter(q => q.from !== '시험형'), ...all.filter(q => q.from === '시험형')], N = list.length;
-  let i = 0, right = 0;
+  let i = 0;
   const show = () => {
     if (i >= list.length) { finish(); return; }
     const q = list[i];
@@ -2972,9 +2981,8 @@ function startReview(no) {
     box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const v = +b.dataset.c, ok = v === q.answer;
       SFX.play(ok ? 'correct' : 'think');
-      if (ok && !q.again) right++;
       if (!ok && !q.again) list.push({ ...q, again: true });
-      box.querySelectorAll('[data-c]').forEach(x => { x.disabled = true; const n = +x.dataset.c; if (n === q.answer) x.classList.add('right'); else if (n === v) x.classList.add('wrong'); });
+      box.querySelectorAll('[data-c]').forEach(x => { x.disabled = true; const n = +x.dataset.c; const tag = s => x.insertAdjacentHTML('beforeend', `<b class="picked">${s}</b>`); if (n === q.answer) { x.classList.add('right'); if (!ok) tag('정답'); } else if (n === v) { x.classList.add('mine'); tag('내가 고른 답'); } });
       $('#rvres').innerHTML = `<div class="card result" style="margin-top:6px"><img src="${img(ok ? 'char_guide_haechi_proud' : 'char_guide_haechi_thinking')}" alt=""><div><h3 style="color:${ok ? 'var(--green)' : 'var(--ink)'}">${ok ? '정답이에요!' : `정답은 ${NUM[q.answer - 1]}`}</h3><p style="margin:6px 0 0">${q.explain ? esc(q.explain) : ok ? '' : `${esc(q.choices[q.answer - 1])}${q.again ? '' : ' · 끝에 한 번 더 나와요'}`}</p></div></div>
         <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="rnext">${i + 1 < list.length ? '다음 문제' : '다 풀었어요'}</button></div>`;
       const nb = $('#rnext'); nb.onclick = () => { i++; show(); window.scrollTo(0, 0); }; nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest' });
@@ -2985,7 +2993,7 @@ function startReview(no) {
     if (pl.state === 'open' && pl.next.id === id) markPortion(id);
     SFX.play('clear'); $('#rvbar').style.width = '100%'; $('#rvn').textContent = '완료';
     const last = no === SCHED.reviews.length && !TEST_ALL;
-    box.innerHTML = `<div class="card lockcard"><img src="${img('char_guide_haechi_proud')}" alt="" style="width:120px"><h3>${last ? '1장을 모두 마쳤어요!' : '총복습 완료!'}</h3><p>처음에 ${right}/${N}문제를 맞혔어요. ${right < N ? '틀린 문제도 한 번 더 풀었어요.' : '모두 맞혔어요!'}<br>${esc(runsText())}</p>
+    box.innerHTML = `<div class="card lockcard"><img src="${img('char_guide_haechi_proud')}" alt="" style="width:120px"><h3>${last ? '1장을 모두 마쳤어요!' : '총복습 완료!'}</h3><p>${N}문제를 모두 다시 풀었어요.${list.length > N ? ' 헷갈린 문제는 한 번 더 풀었어요.' : ''}<br>${esc(runsText())}</p>
       <div class="row" style="justify-content:center">${runsLeft() > 0 ? '<a class="btn" href="#run">달리기</a>' : ''}<a class="btn white" href="#home">홈으로</a></div></div>`;
   };
   show();
@@ -3006,15 +3014,26 @@ function famPick() {
   const chain = some('chain', 1), same = q => chain.some(c => c.answer === q.answer); // 연상 문제와 답이 같은 기본 문제는 뺌
   return [...some('basic', 6).filter(q => !same(q)).slice(0, 5), ...chain, ...some('master', 1)];
 }
+// 글자판이 올라오면 보이는 자리(visualViewport)만 쓰게 맞춘다. 돌려주는 함수를 부르면 원래대로
+function famFit(el) {
+  const vv = window.visualViewport; if (!vv) return null;
+  const fit = () => {
+    const kb = vv.scale < 1.05 && vv.height < 520;
+    el.classList.toggle('kb', kb); el.classList.toggle('low', kb && vv.height < 230);
+    el.style.top = kb ? vv.offsetTop + 'px' : ''; el.style.height = kb ? vv.height + 'px' : '';
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+  return () => { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); };
+}
 function familyView() {
   return `<section class="fam"><h2 class="pg-title title-font">가족 퀴즈</h2><div id="fam"></div></section>`;
 }
 function startFamily() {
   stopPlay();
   const box = $('#fam'), qs = famPick(), g = play = { raf: 0, kd: () => {}, ku: () => {}, tm: 0 };
-  g.stop = () => clearInterval(g.tm);
+  g.stop = () => { clearInterval(g.tm); g.fit && g.fit(); g.fit = null; };
   let who = [], qi = 0, score = 0, right = 0, ans = [], lvl = 0; // ans[i] = { text, lvl(몇 번째 힌트에서 썼나) }
-  const html = s => { clearInterval(g.tm); box.innerHTML = s; window.scrollTo(0, 0); };
+  const html = s => { g.stop(); box.innerHTML = s; window.scrollTo(0, 0); };
   const head = q => `<div class="row fam-head"><span class="muted">${q.stage === 'basic' ? '기본 문제' : q.stage === 'chain' ? '연상 문제' : '한국사 달인 도전'} · ${qi + 1}/${qs.length}</span><span class="spacer"></span><b>가족 점수 ${score}</b></div>`;
   const ask = q => q.stage === 'chain' ? `<ol class="fam-hints">${q.hints.slice(0, lvl + 1).map(h => `<li>${esc(h)}</li>`).join('')}</ol><h2 class="prompt">나는 누구, 무엇일까요?</h2>` : `<h2 class="prompt">${esc(q.prompt)}</h2>`;
   function setup() {
@@ -3038,9 +3057,10 @@ function startFamily() {
   }
   function write(i, rest) {
     const q = qs[qi]; let t = FAM_SEC;
-    html(`${head(q)}<div class="card fam-card"><p class="fam-turn">${who[i]}</p>${ask(q)}<form id="ff" autocomplete="off"><input id="fa" class="fam-in" type="text" name="a${qi}-${i}-${lvl}" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="답 쓰기" aria-label="답 쓰기">
+    html(`<div class="fam-w" id="fw">${head(q)}<div class="card fam-card"><p class="fam-turn">${who[i]}</p><div class="fam-q">${ask(q)}</div><form id="ff" autocomplete="off"><input id="fa" class="fam-in" type="text" name="a${qi}-${i}-${lvl}" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="답 쓰기" aria-label="답 쓰기">
       <div class="rq-bar" style="margin:10px 0"><i id="fbar"></i></div><p class="muted" id="fsec" style="margin:0 0 10px">${t}초</p>
-      <div class="row" style="justify-content:center"><button class="btn" type="submit">다 썼어요</button><button class="btn white" type="button" id="fskip">${q.stage === 'chain' && lvl < 2 ? '다음 힌트 기다리기' : '잘 모르겠어요'}</button></div></form></div>`);
+      <div class="row" style="justify-content:center"><button class="btn" type="submit">다 썼어요</button><button class="btn white" type="button" id="fskip">${q.stage === 'chain' && lvl < 2 ? '다음 힌트 기다리기' : '잘 모르겠어요'}</button></div></form></div></div>`);
+    g.fit = famFit($('#fw'));
     let gone = false;
     const done = skip => { if (gone) return; gone = true; const v = $('#fa').value.trim(); $('#fa').blur(); if (v && !skip) ans[i] = { text: v, lvl }; pass(rest); };
     $('#ff').onsubmit = e => { e.preventDefault(); if ($('#fa').value.trim()) done(); else $('#fa').focus(); };
