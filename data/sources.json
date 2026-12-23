@@ -4244,5 +4244,86 @@
     "title": "신석기 시대의 사회",
     "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0030_0010_0020_0050",
     "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0001942",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "거친무늬거울",
+    "url": "https://encykorea.aks.ac.kr/Article/E0001942",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0048159",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "잔무늬거울",
+    "url": "https://encykorea.aks.ac.kr/Article/E0048159",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0024420",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "부여 송국리 선사 취락지",
+    "url": "https://encykorea.aks.ac.kr/Article/E0024420",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0065002",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "환웅",
+    "url": "https://encykorea.aks.ac.kr/Article/E0065002",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-ta_m71_0020_0010_0030_0010",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "청동기의 보급(중학교)",
+    "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m71_0020_0010_0030_0010",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-ta_h71_0030_0020_0010_0030",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "청동기·철기 시대의 생활",
+    "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0030_0020_0010_0030",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-kc_r000500",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "세형동검",
+    "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_r000500&code=kc_age_10",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-kc_r001200",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "진주 대평리 유적",
+    "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_r001200&code=kc_age_10",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-woori-hm_001_0010",
+    "institution": "nihk",
+    "institutionName": "국사편찬위원회",
+    "site": "우리역사넷",
+    "title": "사료로 본 한국사: 단군왕검의 건국",
+    "url": "https://contents.history.go.kr/front/hm/view.do?treeId=010101&tabId=01&levelId=hm_001_0010",
+    "checkedAt": "2026-12-23"
   }
 ]

@@ -401,10 +401,12 @@ for (const subj of subjectsDoc?.subjects ?? []) {
         if (g.lv) { const n = (g.choices ?? []).filter((c) => joke.test(c)).length; if (n > (g.lv === 1 ? 1 : 0)) err(w, `장난스러운 보기 ${n}개(1레벨 1개까지, 2·3레벨 0개)`); }
         if (g.later) {
           checkFactRefs(w, g.later, facts);
-          const next = { paleolithic: '신석기', neolithic: '청동기' }[g.stage];
+          const next = { paleolithic: '신석기', neolithic: '청동기', bronze: '철기' }[g.stage];
           if (g.later.length !== 1 || !(facts.get(g.later[0])?.era ?? '').startsWith(next)) err(w, `later는 ${next} 시대 사실 1개`);
           if (!g.explain.includes(next)) err(w, `해설에 '${next}' 한 줄 필요`);
         }
+        // 자료마다 다른 연도는 묻지 않음
+        if (['bronze', 'gojoseon', 'time'].includes(g.stage) && /기원전|\d{3,4}\s*년/.test([g.q, ...(g.choices ?? []), ...(g.clues ?? [])].join(' '))) err(w, '연도를 묻지 않음');
         if (g.lv && !g.isTurn && !g.turn) err(w, '틀린 다음 날 바꿔 물을 말(turn) 필요');
         if (!g.isTurn) counts.runner = (counts.runner ?? 0) + 1;
       }
@@ -431,22 +433,25 @@ for (const subj of subjectsDoc?.subjects ?? []) {
       stages.forEach((S, i) => {
         const w = `${dir}/runner stages.${S.id}`, all = (runner.gates ?? []).filter((g) => g.stage === S.id);
         if (S.ready) {
-          const seen = [...stages.slice(0, i).flatMap((x) => x.scenes), S.scenes[0]], known = new Set(seen.flatMap((id) => day1[id]?.facts ?? []));
+          const time = S.id === 'time', upTo = stages.slice(0, i).flatMap((x) => x.scenes);
+          const seen = time ? upTo : [...upTo, S.scenes[0]], seenAll = [...upTo, ...S.scenes], known = new Set(seen.flatMap((id) => day1[id]?.facts ?? []));
           const first = all.filter((g) => g.facts.every((id) => known.has(id)));
           if (first.length < R.gates * 2) err(w, `열리는 날 낼 수 있는 문제 ${first.length}개(${R.gates * 2}개 이상)`);
           // 레벨마다 그 레벨에만 나오는 문제 8개 이상, 물음+단서+정답이 겹치지 않게, 3레벨에 핵심 사실이 모두(마스터를 끝낼 수 있게)
-          const lvN = [1, 2, 3].map((n) => first.filter((g) => g.lv === n));
+          const byLv = (list) => [1, 2, 3].map((n) => list.filter((g) => g.lv === n)), lvN = byLv(all);
           lvN.forEach((a, n) => { if (a.length < 8) err(w, `${n + 1}레벨 문제 ${a.length}개(8개 이상)`); });
-          if (first.some((g) => ![1, 2, 3].includes(g.lv))) err(w, '레벨(lv 1~3)이 없는 문제');
-          checkUnique(w, first.map((g) => `${g.q}|${(g.clues ?? []).join()}|${g.pic?.src ?? g.pic?.icon ?? ''}`), '문제');
+          // 여러 장면으로 된 시대는 첫 장면만 배운 날에도 1레벨 8개, 2·3레벨 5개 이상
+          byLv(first).forEach((a, n) => { if (a.length < (n ? 5 : 8)) err(w, `열리는 날 ${n + 1}레벨 문제 ${a.length}개`); });
+          if (all.some((g) => ![1, 2, 3].includes(g.lv))) err(w, '레벨(lv 1~3)이 없는 문제');
+          checkUnique(w, all.map((g) => `${g.q}|${(g.clues ?? []).join()}|${g.pic?.src ?? g.pic?.icon ?? ''}`), '문제');
           for (const id of S.core) if (!lvN[2].some((g) => g.facts[0] === id)) err(w, `${id}: 3레벨 문제가 없음`);
           for (const id of S.core) {
             if (S.scenes.length === 1 && first.filter((g) => g.facts[0] === id).length < 2) err(w, `${id}: 열리는 날 문제가 2개보다 적음`);
             if (!S.scenes.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없음`);
           }
-          for (const id of new Set(first.flatMap((g) => g.facts))) if (!seen.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없는데 문제에 나옴`);
-          if (!(runner.odd ?? []).some((o) => o.eras.includes(S.id) && (o.facts ?? []).every((id) => known.has(id)))) err(w, '열리는 날 나올 시간 혼란 물건이 없음');
-          if (!S.obstacles?.length || !S.note?.length) err(w, '장애물(obstacles)·노트(note) 필요');
+          for (const id of new Set(all.flatMap((g) => g.facts))) if (!seenAll.some((x) => day1[x]?.got.has(id))) err(w, `${id}: 첫째 날 대사에 없는데 문제에 나옴`);
+          if (!time && !(runner.odd ?? []).some((o) => o.eras.includes(S.id) && (o.facts ?? []).every((id) => known.has(id)))) err(w, '열리는 날 나올 시간 혼란 물건이 없음');
+          if (time ? !(S.openWeek >= 1 && S.goals?.length === 3 && runner.chapterNote?.items?.length) : !S.obstacles?.length || !S.note?.length) err(w, '장애물(obstacles)·노트(note) 필요');
           table.push(`${S.short} ${lvN.map((a) => a.length).join('+')}(열리는 날 ${first.length})`);
         } else table.push(`${S.short} ${all.length}(준비 중)`);
       });

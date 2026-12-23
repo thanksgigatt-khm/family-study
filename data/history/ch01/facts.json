@@ -134,7 +134,7 @@
     "checkedAt": "2026-11-27",
     "status": "verified",
     "recheck": "passed",
-    "note": "재검사: 뼈바늘로 옷을 지은 일은 우역에만 있음. 출처 문장과 비슷해 새로 씀",
+    "note": "재검사: 뼈바늘로 옷을 지은 일은 우역에만 있음. 출처 문장과 비슷해 새로 씀 청동기 이후에도 씀 → 쓴 시대를 물을 때는 \"처음\"을 붙임(\"신석기 때부터\"는 민백에서 확인).",
     "keys": [
       "가락바퀴"
     ]
@@ -1063,6 +1063,368 @@
     "note": "민백 신석기시대(E0033063)는 일부 장신구를 특정한 신분이나 역할을 맡은 소수가 했을 것이라고 봄 → 장신구와 신분은 묻지 않음. 민백 한국(E0061008)은 신석기 말기에 사유재산과 불평등이 나타났다고 봄 → 말기·무덤·재산 차이는 묻지 않음",
     "keys": [
       "평등"
+    ]
+  },
+  {
+    "id": "F56",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대를 대표하는 토기는 겉에 무늬를 새기지 않은 민무늬 토기다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-ta_h71_0030_0020_0010_0010",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "민백은 \"무문토기\"라고 씀",
+    "keys": [
+      "민무늬 토기"
+    ]
+  },
+  {
+    "id": "F57",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대에도 농사에는 돌과 나무로 만든 도구를 썼다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0010_0030_0010",
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "\"농기구는 돌과 나무뿐이었다\"로 단정하지 않음",
+    "keys": [
+      "돌과 나무"
+    ]
+  },
+  {
+    "id": "F58",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "거푸집은 청동 녹인 물을 부어 물건 모양을 만드는 틀이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0056357",
+      "S-ency-E0058604"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "거푸집"
+    ]
+  },
+  {
+    "id": "F59",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "고인돌 가운데에는 받침돌 위에 크고 무거운 덮개돌을 얹은 것이 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0003901"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "받침돌 없는 개석식이 가장 많다고 민백이 씀 → \"모두·많다\"로 쓰지 않음",
+    "keys": [
+      "덮개돌",
+      "받침돌"
+    ]
+  },
+  {
+    "id": "F60",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "부여 송국리는 청동기 시대 유적이고, 비파형 동검이 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-kc_r000300",
+      "S-ency-E0024420"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "큰 마을·무덤에서 나왔다는 말은 민백만 확인 → 쓰지 않음. 나무 울타리(목책)도 다시 보는 의견이 있어 쓰지 않음",
+    "keys": [
+      "송국리"
+    ]
+  },
+  {
+    "id": "F61",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대 사람들도 땅을 파서 만든 움집에 살았다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-ta_h71_0030_0020_0010_0030",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "우역: 점차 땅 위의 집으로 바뀜. 모양(네모·둥근)은 묻지 않음",
+    "keys": [
+      "움집"
+    ]
+  },
+  {
+    "id": "F62",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "청동기 시대에는 청동으로 칼 같은 무기와 의식에 쓰는 거울을 만들었다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "칼",
+      "거울"
+    ]
+  },
+  {
+    "id": "F63",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "농사는 신석기 시대보다 청동기 시대에 더 발달했다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-ta_h71_0030_0020_0010_0030",
+      "S-ency-E0028740"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "밭농사·벼농사 비중(F11)은 자료마다 달라 묻지 않음",
+    "keys": [
+      "농사"
+    ]
+  },
+  {
+    "id": "F64",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "거친무늬 거울은 청동기 시대에 만든 청동 거울이다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-ta_h71_0030_0020_0010_0010",
+      "S-ency-E0001942"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "거친무늬 거울"
+    ]
+  },
+  {
+    "id": "F65",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "진주 대평리에서는 둘레에 도랑을 판 청동기 시대 마을 자취가 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r001200",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "도랑(환호)을 판 까닭은 방어·의례 등 여러 의견 → 까닭은 묻지 않음",
+    "keys": [
+      "대평리",
+      "도랑"
+    ]
+  },
+  {
+    "id": "F66",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "세형 동검을 만들던 거푸집이 여러 곳에서 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r000500",
+      "S-woori-ta_h71_0030_0020_0010_0020",
+      "S-ency-E0058604"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "\"그래서 직접 만들었음을 안다\"는 말은 민백만 확인 → 쓰지 않음",
+    "keys": [
+      "거푸집"
+    ]
+  },
+  {
+    "id": "F67",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "세형 동검과 함께 잔무늬 거울이 나오는 일이 많다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r000500",
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0048159"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "잔무늬 거울의 시대는 청동기 후기·초기 철기로 자료마다 다름 → 시대는 묻지 않음",
+    "keys": [
+      "잔무늬 거울"
+    ]
+  },
+  {
+    "id": "F68",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "창원 다호리 유적의 널무덤에서는 쇠도끼 같은 쇠 도구도 나왔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-kc_r001300",
+      "S-ency-E0056111"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "널무덤은 나무 널에 넣어 묻은 무덤",
+    "keys": [
+      "널무덤",
+      "쇠도끼"
+    ]
+  },
+  {
+    "id": "F69",
+    "subject": "history",
+    "chapter": 1,
+    "era": "철기 시대",
+    "text": "쇠를 쓰기 시작한 뒤에도 세형 동검 같은 청동 물건을 함께 썼다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-woori-kc_r000500",
+      "S-ency-E0056111"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "세형 동검"
+    ]
+  },
+  {
+    "id": "F72",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "단군왕검이 고조선을 세운 이야기는 『삼국유사』에 실려 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0020",
+      "S-woori-hm_001_0010",
+      "S-ency-E0065002"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "제왕운기 등 다른 책에도 있음 → \"이 책에만\"으로 묻지 않음",
+    "keys": [
+      "삼국유사"
+    ]
+  },
+  {
+    "id": "F73",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "고조선 건국 이야기에는 환웅과, 사람이 되고 싶어 한 곰과 호랑이가 나온다. 쑥과 마늘을 먹고 여인이 된 곰과 환웅 사이에서 단군이 태어났다고 한다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ehkk-tong-II-05",
+      "S-woori-ta_h31_0040_0020_0010",
+      "S-ency-E0065002"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "신화(전해 오는 이야기)로만 말함. 실제 일처럼 묻지 않음",
+    "keys": [
+      "환웅",
+      "곰"
+    ]
+  },
+  {
+    "id": "F74",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "위만은 왕이 되기 전에 준왕의 믿음을 얻어 고조선의 서쪽 변경을 지켰다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h71_0030_0020_0010_0060",
+      "S-woori-ta_h61_0030_0020_0020",
+      "S-ency-E0041137",
+      "S-ency-E0003937"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "위만이 올 때 입은 옷은 사료마다 다름(상투·조선옷 / 호복) → 쓰지 않음",
+    "keys": [
+      "서쪽 변경"
+    ]
+  },
+  {
+    "id": "F75",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "우거왕은 위만의 손자다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_m71_0020_0020_0010_0020",
+      "S-ency-E0039783",
+      "S-ency-E0041138"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "",
+    "keys": [
+      "손자"
     ]
   }
 ]
