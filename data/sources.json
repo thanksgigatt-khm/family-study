@@ -4325,5 +4325,41 @@
     "title": "사료로 본 한국사: 단군왕검의 건국",
     "url": "https://contents.history.go.kr/front/hm/view.do?treeId=010101&tabId=01&levelId=hm_001_0010",
     "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nmk-gojoseon",
+    "institution": "nmk",
+    "institutionName": "국립중앙박물관",
+    "site": "국립중앙박물관",
+    "title": "보도 자료: 고조선실",
+    "url": "https://museum.go.kr/MUSEUM/contents/M0701040000.do?arcId=3194&catCustomType=post&catId=93&cp=268&schM=view&sv=",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nahf-wiman",
+    "institution": "nahf",
+    "institutionName": "동북아역사재단",
+    "site": "동북아역사넷",
+    "title": "위만의 성장(동아시아의 역사 자료)",
+    "url": "https://contents.nahf.or.kr/item/level.do?levelId=edeao.d_0001_0040_0020",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0019964",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "미송리형토기",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019964",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-ency-E0028073",
+    "institution": "aks",
+    "institutionName": "한국학중앙연구원",
+    "site": "한국민족문화대백과사전",
+    "title": "서울특별시(청동기 시대 부분)",
+    "url": "https://encykorea.aks.ac.kr/Contents/Item/E0028073",
+    "checkedAt": "2026-12-23"
   }
 ]

@@ -629,15 +629,20 @@
     "subject": "history",
     "chapter": 1,
     "era": "청동기 시대",
-    "text": "청동기 시대에 사유 재산 제도가 나타났다",
+    "text": "청동기 시대에 사유 재산(개인이 가진 재산)이 생겼다",
     "level": "기본",
     "sources": [
-      "S-woori-ta_h61_0030_0020_0010"
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0028073",
+      "S-ency-E0033021"
     ],
-    "checkedAt": "2026-11-27",
-    "status": "single",
-    "recheck": "pending",
-    "note": "F12에서 나눔"
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "F12에서 나눔. 2026-12-23 민백(서울특별시, 청동기 부분)에서 두 번째로 확인. 신석기 말기로 보는 글도 있음 → \"신석기에는 없었다\"로 묻지 않음",
+    "keys": [
+      "사유 재산"
+    ]
   },
   {
     "id": "F34",
@@ -693,12 +698,19 @@
     "level": "기본",
     "sources": [
       "S-woori-ta_m71_0020_0020_0010_0020",
-      "S-woori-ta_h71_0030_0020_0010_0010"
+      "S-woori-ta_h71_0030_0020_0010_0010",
+      "S-nmk-gojoseon",
+      "S-ency-E0019964",
+      "S-woori-ta_h61_0030_0020_0020"
     ],
-    "checkedAt": "2026-11-27",
-    "status": "single",
-    "recheck": "pending",
-    "note": "F24에서 나눔. 민백은 비파형 동검만 고조선과 관련지음"
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "F24에서 나눔. 2026-12-23 국립중앙박물관 고조선실 자료에서 두 번째로 확인. 분포한 곳이 모두 고조선 땅이었다고 말하지 않음(짐작)",
+    "keys": [
+      "탁자식 고인돌",
+      "미송리식 토기"
+    ]
   },
   {
     "id": "F38",
@@ -1425,6 +1437,64 @@
     "note": "",
     "keys": [
       "손자"
+    ]
+  },
+  {
+    "id": "F76",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "고조선은 청동기 문화를 바탕으로 세워졌다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0020",
+      "S-nmk-gojoseon"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "고조선이 철기 시대 다음에 생겼다고 오해하지 않게 이야기와 문제에서 짚어 줌",
+    "keys": [
+      "청동기 문화"
+    ]
+  },
+  {
+    "id": "F77",
+    "subject": "history",
+    "chapter": 1,
+    "era": "고조선",
+    "text": "위만 조선은 철기 문화를 바탕으로 힘을 키우고 주변으로 세력을 넓혔다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0020",
+      "S-nahf-wiman",
+      "S-woori-ta_m71_0020_0020_0010_0020"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "위만 전에도 철기는 있었음 → \"철기를 처음 썼다\"로 쓰지 않음",
+    "keys": [
+      "철기 문화"
+    ]
+  },
+  {
+    "id": "F78",
+    "subject": "history",
+    "chapter": 1,
+    "era": "청동기 시대",
+    "text": "고인돌을 만들려면 많은 사람의 힘이 필요했다. 그래서 고인돌로 많은 사람을 움직일 힘을 가진 지배자가 있었음을 짐작할 수 있다",
+    "level": "기본",
+    "sources": [
+      "S-woori-ta_h61_0030_0020_0010",
+      "S-ency-E0056357"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "note": "모든 고인돌이 지배자의 무덤이라고 말하지 않음(짐작)",
+    "keys": [
+      "지배자"
     ]
   }
 ]
