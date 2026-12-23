@@ -3856,5 +3856,276 @@
     "url": "https://www.kwater.or.kr/website/sihwanet/sub02_03.do",
     "checkedAt": "2026-12-23",
     "note": "1986. 12. 시화공단 조성공사 착수 / 주거와 생산이 함께하는 자족신도시 / 시화신도시 현재입주인구 14만명"
+  },
+  {
+    "id": "S-stdict-ko-eutteum",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "으뜸꼴",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%BC%EB%9C%B8%EA%BC%B4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-jimjak",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "짐작",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%90%EC%9E%91",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-umkyeo",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "움켜쥐다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9B%80%EC%BC%9C%EC%A5%90%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-heogi",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "허기",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%97%88%EA%B8%B0",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-naengkeum",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "냉큼",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%83%89%ED%81%BC",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-biseut",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "비슷한말",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B9%84%EC%8A%B7%ED%95%9C%EB%A7%90",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-bandae",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "반대말",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%98%EB%8C%80%EB%A7%90",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-sangui",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "상의어",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%81%EC%9D%98%EC%96%B4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-daui",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "다의어",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%A4%EC%9D%98%EC%96%B4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-dongeum",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "동음이의어",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8F%99%EC%9D%8C%EC%9D%B4%EC%9D%98%EC%96%B4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-dari",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "다리",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%A4%EB%A6%AC",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-bae",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "배",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%B0",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-chaekbang",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "책방",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%B1%85%EB%B0%A9",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-seojeom",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "서점",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9C%EC%A0%90",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-olla",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "올라가다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%98%AC%EB%9D%BC%EA%B0%80%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-naeryeo",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "내려가다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%82%B4%EB%A0%A4%EA%B0%80%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-gwail",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "과일",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B3%BC%EC%9D%BC",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-subuk",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "수북하다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%98%EB%B6%81%ED%95%98%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-seomeok",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "서먹하다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9C%EB%A8%B9%ED%95%98%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-ssonsal",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "쏜살같이",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%8F%9C%EC%82%B4%EA%B0%99%EC%9D%B4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-yalda",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "얇다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%96%87%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-dukkeop",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "두껍다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%91%90%EA%BB%8D%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-hagyong",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "학용품",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%99%EC%9A%A9%ED%92%88",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-dalgyal",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "달걀",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%AC%EA%B1%80",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-gyeran",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "계란",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B3%84%EB%9E%80",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-utda",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "웃다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EC%9B%83%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-stdict-ko-nopda",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "높다",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EB%86%92%EB%8B%A4",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-nikl-matchumbeop-4",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "한국어 어문 규범",
+    "title": "한글 맞춤법 제4항 [붙임 2] 사전에 올릴 적의 자모 순서",
+    "url": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "S-moe-kor2022",
+    "institution": "moe",
+    "institutionName": "교육부",
+    "site": "교육부 고시 제2022-33호 [별책 5]",
+    "title": "국어과 교육과정 (2022 개정) — 초등학교 3~4학년",
+    "url": "https://www.cku.ac.kr/bbs/korean/907/167753/artclView.do",
+    "checkedAt": "2026-12-23",
+    "note": "고시 원문 PDF(가톨릭관동대 국어교육과 게시본)"
+  },
+  {
+    "id": "S-stdict-ko-gugeosajeon",
+    "institution": "nikl",
+    "institutionName": "국립국어원",
+    "site": "표준국어대사전",
+    "title": "국어사전",
+    "url": "https://kdict.korean.go.kr/standard/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%AD%EC%96%B4%EC%82%AC%EC%A0%84",
+    "checkedAt": "2026-12-23"
   }
 ]

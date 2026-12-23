@@ -1,0 +1,25 @@
+{
+  "_note": "국어 차례 순서. 과학·사회와 같은 방식(날짜를 정하지 않고 끝낸 순서대로 열림). start·studyDays·weeklyGoal·restWeeks는 참고용.",
+  "start": "2026-12-28",
+  "studyDays": [
+    "월",
+    "화",
+    "수",
+    "목",
+    "금",
+    "토"
+  ],
+  "weeklyGoal": 4,
+  "sessionsPerUnit": 4,
+  "restWeeks": [],
+  "weeks": [
+    "g4-1",
+    "g4-2",
+    "g4-3",
+    "g4-4",
+    "g4-5",
+    "g4-6",
+    "g4-7",
+    "g4-8"
+  ]
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "KA01",
+    "unit": "g4-1",
+    "text": "모르는 낱말이 나오면 앞뒤 문장을 살펴 뜻을 짐작한다.",
+    "keys": [
+      "앞뒤 문장",
+      "짐작"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-jimjak",
+      "S-moe-kor2022"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {},
+    "note": "교육과정 '읽기' 적용 시 고려 사항: 문맥을 고려하여 모르는 단어의 의미를 짐작하도록 지도."
+  },
+  {
+    "id": "KA02",
+    "unit": "g4-1",
+    "text": "짐작한 뒤에는 국어사전에서 뜻을 확인한다.",
+    "keys": [
+      "국어사전",
+      "확인"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-gugeosajeon",
+      "S-moe-kor2022"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "국어사전": "국어를 모아 일정한 순서로 배열하여 의미"
+    },
+    "note": "같은 곳: 우선 학습자가 단어의 의미를 짐작한 후 그 의미를 확인하게 한다. 국어사전을 활용하여 모르는 단어를 찾도록 지도."
+  },
+  {
+    "id": "KA03",
+    "unit": "g4-1",
+    "text": "글에 나온 낱말의 뜻: 움켜쥐다, 허기, 냉큼, 수북하다, 서먹하다, 쏜살같이",
+    "keys": [
+      "움켜쥐다"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-umkyeo",
+      "S-stdict-ko-heogi",
+      "S-stdict-ko-naengkeum",
+      "S-stdict-ko-subuk",
+      "S-stdict-ko-seomeok",
+      "S-stdict-ko-ssonsal"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "움켜쥐다": "손가락을 우그리어 손안에 꽉 잡고 놓지 아니하다",
+      "허기": "몹시 굶어서 배고픈 느낌",
+      "냉큼": "머뭇거리지 않고 가볍게 빨리",
+      "수북하다": "쌓이거나 담긴 물건 따위가 불룩하게 많다",
+      "서먹하다": "낯이 설거나 친하지 아니하여 어색하다",
+      "쏜살같이": "쏜 화살과 같이 매우 빠르게"
+    },
+    "note": ""
+  },
+  {
+    "id": "KA04",
+    "unit": "g4-1",
+    "text": "모양이 바뀌는 낱말은 바뀌지 않는 부분에 ‘-다’를 붙인 기본형으로 사전에 실린다.",
+    "keys": [
+      "기본형",
+      "-다"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-eutteum",
+      "S-stdict-ko-utda",
+      "S-stdict-ko-nopda",
+      "S-moe-kor2022"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "으뜸꼴": "활용하는 단어에서 활용형의 기본이 되는 형태. 국어에서는 어간에 어미 ‘-다’를 붙인다"
+    },
+    "note": "표준국어대사전 '으뜸꼴'(=기본형). 교육과정 [4국04-02] 해설: 동사와 형용사의 기본형과 활용형을 구분. 웃다·높다가 사전 표제어로 실림. ㅂ·ㄷ 불규칙처럼 줄기가 바뀌는 낱말은 예로 쓰지 않음."
+  },
+  {
+    "id": "KA05",
+    "unit": "g4-1",
+    "text": "국어사전에서는 첫소리, 가운뎃소리, 끝소리 순서로 낱말을 찾는다.",
+    "keys": [
+      "첫소리",
+      "가운뎃소리",
+      "끝소리"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-nikl-matchumbeop-4",
+      "S-moe-kor2022"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {},
+    "note": "한글 맞춤법 제4항 [붙임 2] 사전에 올릴 적의 자모 순서. 자음: ㄱ ㄲ ㄴ ㄷ ㄸ ㄹ ㅁ ㅂ ㅃ ㅅ ㅆ ㅇ ㅈ ㅉ ㅊ ㅋ ㅌ ㅍ ㅎ / 모음: ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅘ ㅙ ㅚ ㅛ ㅜ ㅝ ㅞ ㅟ ㅠ ㅡ ㅢ ㅣ"
+  },
+  {
+    "id": "KA06",
+    "unit": "g4-1",
+    "text": "뜻이 여럿인 낱말이 있고, 소리만 같고 뜻은 다른 낱말도 있다.",
+    "keys": [
+      "뜻이 여럿",
+      "소리만 같고"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-daui",
+      "S-stdict-ko-dongeum",
+      "S-stdict-ko-dari",
+      "S-stdict-ko-bae",
+      "S-moe-kor2022"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "다의어": "두 가지 이상의 뜻을 가진 단어",
+      "동음이의어": "소리는 같으나 뜻이 다른 단어",
+      "다리": "물을 건너거나 또는 한편의 높은 곳에서 다른 편의 높은 곳으로 건너다닐 수 있도록 만든 시설물",
+      "배": "사람이나 짐 따위를 싣고 물 위로 떠다니도록"
+    },
+    "note": "'다의어' 뜻풀이의 예가 사람 다리와 책상 다리. 건너는 다리는 '다리2'로 따로 실림."
+  },
+  {
+    "id": "KA07",
+    "unit": "g4-1",
+    "text": "비슷한말은 뜻이 서로 비슷한 말이다.",
+    "keys": [
+      "뜻이 서로 비슷한"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-biseut",
+      "S-stdict-ko-chaekbang",
+      "S-stdict-ko-seojeom",
+      "S-stdict-ko-dalgyal",
+      "S-stdict-ko-gyeran"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "비슷한말": "뜻이 서로 비슷한 말",
+      "책방": "책을 갖추어 놓고 팔거나 사는 가게",
+      "서점": "책을 갖추어 놓고 팔거나 사는 가게",
+      "달걀": "닭이 낳은 알",
+      "계란": "닭이 낳은 알"
+    },
+    "note": "책방=서점, 달걀=계란은 사전에 같은 말로 이어져 있음."
+  },
+  {
+    "id": "KA08",
+    "unit": "g4-1",
+    "text": "반대말은 뜻이 서로 정반대인 말이다.",
+    "keys": [
+      "정반대"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-bandae",
+      "S-stdict-ko-olla",
+      "S-stdict-ko-naeryeo",
+      "S-stdict-ko-yalda",
+      "S-stdict-ko-dukkeop"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "반대말": "그 뜻이 서로 정반대되는 관계에 있는 말",
+      "올라가다": "낮은 곳에서 높은 곳으로 또는 아래에서 위로 가다",
+      "내려가다": "높은 곳에서 낮은 곳으로 또는 위에서 아래로 가다",
+      "얇다": "두께가 두껍지 아니하다",
+      "두껍다": "두께가 보통의 정도보다 크다"
+    },
+    "note": "'크다/작다'는 '반대말' 뜻풀이의 예."
+  },
+  {
+    "id": "KA09",
+    "unit": "g4-1",
+    "text": "포함하는 말은 여러 낱말을 묶어 부르는 더 넓은 말이다.",
+    "keys": [
+      "더 넓은 말"
+    ],
+    "level": "기본",
+    "sources": [
+      "S-stdict-ko-sangui",
+      "S-stdict-ko-gwail",
+      "S-stdict-ko-hagyong"
+    ],
+    "checkedAt": "2026-12-23",
+    "status": "verified",
+    "recheck": "passed",
+    "quotes": {
+      "상의어": "어떤 말보다 일반적이고 포괄적인 뜻이 있는 말",
+      "과일": "사과, 배, 포도, 귤, 감, 밤 따위가 있다",
+      "학용품": "필기도구, 공책 따위를 통틀어 이른다"
+    },
+    "note": "'포함하는 말'은 사전의 상의어(상위어)를 쉬운 말로 쓴 것."
+  }
+]

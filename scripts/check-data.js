@@ -418,7 +418,7 @@ for (const subj of subjectsDoc?.subjects ?? []) {
 // ── 자기주도 과학·사회 (docs/과학_자기주도_기획.md 7~9장) ──────────
 //   단원 목록 data/science/units.json, 진도 data/science/g4/schedule.json,
 //   단원 폴더마다 facts·lessons·questions·wrapup.json
-for (const SUBDIR of ['science', 'social']) {
+for (const SUBDIR of ['science', 'social', 'korean']) {
   if (!fs.existsSync(path.join(DATA, SUBDIR, 'units.json'))) continue;
   const unitsDoc = readJson(`${SUBDIR}/units.json`, null);
   const units = unitsDoc?.units ?? [];
@@ -430,7 +430,7 @@ for (const SUBDIR of ['science', 'social']) {
     if (unitIds.has(u.id)) err(w, 'id 중복');
     unitIds.add(u.id);
     if (!nonEmpty(u.name)) err(w, '단원 이름 없음');
-    for (const s of u.standards ?? []) if (!/^\d(과|사)\d{2}-\d{2}$/.test(s.code ?? '') || !nonEmpty(s.text)) err(w, `성취기준 형식 오류: ${s.code}`);
+    for (const s of u.standards ?? []) if (!/^\d(과|사|국)\d{2}-\d{2}$/.test(s.code ?? '') || !nonEmpty(s.text)) err(w, `성취기준 형식 오류: ${s.code}`);
     if (u.status !== 'ready') continue;
     const dir = `${SUBDIR}/${u.dir}`;
     if (!fs.existsSync(path.join(DATA, dir))) { err(w, '단원 폴더 없음'); continue; }
@@ -449,7 +449,8 @@ for (const SUBDIR of ['science', 'social']) {
       if (!isDate(f.checkedAt)) err(fw, '확인일 없음');
       const insts = new Set();
       for (const sid of f.sources ?? []) { const s = sources.get(sid); if (!s) err(fw, `없는 출처 ${sid}`); else insts.add(s.institution); }
-      if (f.status === 'verified' && insts.size < 2) err(fw, `verified인데 출처 기관이 ${insts.size}곳 (서로 다른 기관 2곳 이상 필요)`);
+      // 국어: 낱말 뜻·맞춤법은 국립국어원(표준국어대사전·한글 맞춤법) 한 곳으로 인정(12/23 혜미 결정)
+      if (f.status === 'verified' && insts.size < 2 && !(SUBDIR === 'korean' && insts.has('nikl'))) err(fw, `verified인데 출처 기관이 ${insts.size}곳 (서로 다른 기관 2곳 이상 필요)`);
       if (f.keys !== undefined) {
         if (!Array.isArray(f.keys) || f.keys.length === 0 || f.keys.length > 3) err(fw, '핵심어(keys)는 1~3개');
         else for (const k of f.keys) if (!f.text.includes(k)) err(fw, `핵심어 '${k}'가 사실 문장에 없음`);
@@ -478,6 +479,9 @@ for (const SUBDIR of ['science', 'social']) {
         // 핵심어 노란 표시: 설명에 근거 사실의 핵심어가 하나 이상 들어 있어야 함
         if (nonEmpty(t.explain) && !(t.facts ?? []).some((id) => (facts.get(id)?.keys ?? []).some((k) => t.explain.includes(k)))) err(tw, '설명에 노란 표시될 핵심어가 없음(근거 사실 keys 중 하나를 설명에 넣기)');
       }
+      // 국어: 읽기 글과 짐작 카드
+      if (l.passage && (!nonEmpty(l.passage.title) || !Array.isArray(l.passage.text) || l.passage.text.length < 5 || l.passage.text.some((s) => !nonEmpty(s)))) err(lw, '읽기 글(passage)은 제목과 5문장 이상');
+      for (const t of l.terms ?? []) if (t.guess && !['ask', 'word', 'answer'].every((k) => nonEmpty(t.guess[k]))) err(`${lw} '${t.term}'`, '짐작 카드(guess)는 ask·word·answer 필요');
       if (!l.think || !KINDS.has(l.think.kind) || !nonEmpty(l.think.text)) err(lw, `생각 질문(think) 종류는 ${[...KINDS].join('·')}`);
       else if (l.think.facts) checkFactRefs(`${lw} 생각 질문`, l.think.facts, facts);
     });
